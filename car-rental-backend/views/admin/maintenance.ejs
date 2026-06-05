@@ -1,0 +1,90 @@
+<%- include('partials/header') %>
+
+<% if (success) { %>
+  <div class="alert alert-success alert-banner"><i class="fas fa-check-circle me-2"></i><%= success %></div>
+<% } %>
+
+<div class="row g-4">
+  <!-- Add Maintenance Form -->
+  <div class="col-lg-4">
+    <div class="data-card">
+      <div class="data-card-header">
+        <span class="data-card-title"><i class="fas fa-plus-circle me-2" style="color:#e94560;"></i>Log Maintenance</span>
+      </div>
+      <div style="padding:24px;">
+        <form method="POST" action="/admin-panel/maintenance/add">
+          <div class="mb-3">
+            <label class="form-label">Vehicle *</label>
+            <select name="vehicleId" class="form-select" required>
+              <option value="">Select Vehicle</option>
+              <% vehicles.forEach(v => { %>
+                <option value="<%= v._id %>"><%= v.make %> <%= v.model %> (<%= v.year %>)</option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description *</label>
+            <textarea name="description" class="form-control" rows="3" placeholder="e.g. Oil change + tire check" required></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Performed On *</label>
+            <input type="date" name="performedOn" class="form-control" required/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Performed By *</label>
+            <input type="text" name="performedBy" class="form-control" placeholder="e.g. AutoCare Garage" required/>
+          </div>
+          <button type="submit" class="btn-primary-custom w-100">
+            <i class="fas fa-tools me-1"></i> Add Log
+          </button>
+        </form>
+        <small class="text-muted d-block mt-2">Note: Vehicle will be marked unavailable after logging.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logs Table -->
+  <div class="col-lg-8">
+    <div class="data-card">
+      <div class="data-card-header">
+        <span class="data-card-title"><i class="fas fa-history me-2" style="color:#e94560;"></i>Maintenance Logs (<%= logs.length %>)</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Description</th>
+              <th>Performed On</th>
+              <th>Performed By</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (logs.length === 0) { %>
+              <tr><td colspan="5" class="text-center text-muted py-4">No maintenance logs yet</td></tr>
+            <% } %>
+            <% logs.forEach(log => { %>
+              <tr>
+                <td><strong><%= log.vehicle ? log.vehicle.make + ' ' + log.vehicle.model : 'N/A' %></strong></td>
+                <td><%= log.description %></td>
+                <td><%= new Date(log.performedOn).toLocaleDateString('en-IN') %></td>
+                <td><%= log.performedBy %></td>
+                <td>
+                  <form method="POST" action="/admin-panel/maintenance/<%= log._id %>/delete"
+                    onsubmit="return confirm('Delete this log?')">
+                    <button class="btn-sm-action" style="background:#fde8e8;color:#dc3545;border:1px solid #f5c6cb;">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

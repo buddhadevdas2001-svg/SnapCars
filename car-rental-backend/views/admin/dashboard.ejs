@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+
+<!-- Stat Cards -->
+<div class="row g-4 mb-4">
+  <div class="col-xl-3 col-md-6">
+    <div class="stat-card">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="stat-value"><%- stats.totalUsers %></div>
+          <div class="stat-label">Total Customers</div>
+        </div>
+        <div class="stat-icon" style="background:rgba(13,110,253,0.1);color:#0d6efd;"><i class="fas fa-users"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-6">
+    <div class="stat-card">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="stat-value"><%- stats.availableVehicles %> / <%- stats.totalVehicles %></div>
+          <div class="stat-label">Vehicles Available</div>
+        </div>
+        <div class="stat-icon" style="background:rgba(40,167,69,0.1);color:#28a745;"><i class="fas fa-car"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-6">
+    <div class="stat-card">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="stat-value"><%- stats.totalBookings %></div>
+          <div class="stat-label">Total Bookings</div>
+        </div>
+        <div class="stat-icon" style="background:rgba(255,152,0,0.1);color:#ff9800;"><i class="fas fa-calendar-check"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-md-6">
+    <div class="stat-card">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="stat-value">₹<%= stats.totalRevenue.toLocaleString('en-IN') %></div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-icon" style="background:rgba(233,69,96,0.1);color:#e94560;"><i class="fas fa-rupee-sign"></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Status Summary -->
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card text-center">
+      <div class="stat-value" style="color:#28a745;"><%= statusMap.confirmed || 0 %></div>
+      <div class="stat-label"><i class="fas fa-check-circle me-1" style="color:#28a745;"></i>Confirmed Bookings</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card text-center">
+      <div class="stat-value" style="color:#0d6efd;"><%= statusMap.completed || 0 %></div>
+      <div class="stat-label"><i class="fas fa-flag-checkered me-1" style="color:#0d6efd;"></i>Completed Bookings</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card text-center">
+      <div class="stat-value" style="color:#dc3545;"><%= statusMap.cancelled || 0 %></div>
+      <div class="stat-label"><i class="fas fa-times-circle me-1" style="color:#dc3545;"></i>Cancelled Bookings</div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Bookings Table -->
+<div class="data-card">
+  <div class="data-card-header">
+    <span class="data-card-title"><i class="fas fa-clock me-2" style="color:#e94560;"></i>Recent Bookings</span>
+    <a href="/admin-panel/bookings" class="btn-primary-custom" style="text-decoration:none;font-size:13px;padding:7px 16px;">View All</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Vehicle</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (recentBookings.length === 0) { %>
+          <tr><td colspan="6" class="text-center text-muted py-4">No bookings yet</td></tr>
+        <% } %>
+        <% recentBookings.forEach(b => { %>
+          <tr>
+            <td><strong><%= b.user?.userName || 'N/A' %></strong></td>
+            <td><%= b.vehicle ? b.vehicle.make + ' ' + b.vehicle.model : 'N/A' %></td>
+            <td><%= new Date(b.startDate).toLocaleDateString('en-IN') %></td>
+            <td><%= new Date(b.endDate).toLocaleDateString('en-IN') %></td>
+            <td><strong>₹<%= b.totalAmount?.toLocaleString('en-IN') %></strong></td>
+            <td>
+              <span class="badge-status badge-<%= b.status %>"><%= b.status %></span>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

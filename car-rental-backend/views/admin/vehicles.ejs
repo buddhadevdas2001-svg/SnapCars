@@ -1,0 +1,154 @@
+<%- include('partials/header') %>
+
+<% if (success) { %>
+  <div class="alert alert-success alert-banner"><i class="fas fa-check-circle me-2"></i><%= success %></div>
+<% } %>
+<% if (error) { %>
+  <div class="alert alert-danger alert-banner"><i class="fas fa-exclamation-triangle me-2"></i><%= error %></div>
+<% } %>
+
+<div class="data-card">
+  <div class="data-card-header">
+    <span class="data-card-title"><i class="fas fa-car me-2" style="color:#e94560;"></i>Vehicle Fleet (<%= vehicles.length %>)</span>
+    <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#addVehicleModal">
+      <i class="fas fa-plus me-1"></i> Add Vehicle
+    </button>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Vehicle</th>
+          <th>Type</th>
+          <th>Year</th>
+          <th>Fuel</th>
+          <th>Seats</th>
+          <th>Location</th>
+          <th>Rate/Day</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (vehicles.length === 0) { %>
+          <tr><td colspan="10" class="text-center text-muted py-5"><i class="fas fa-car fa-2x mb-2 d-block" style="color:#ddd;"></i>No vehicles added yet</td></tr>
+        <% } %>
+        <% vehicles.forEach(v => { %>
+          <tr>
+            <td>
+              <% if (v.vehicleImage) { %>
+                <img src="<%= v.vehicleImage %>" alt="vehicle" class="vehicle-img"/>
+              <% } else { %>
+                <div class="vehicle-placeholder"><i class="fas fa-car"></i></div>
+              <% } %>
+            </td>
+            <td><strong><%= v.make %> <%= v.model %></strong></td>
+            <td><span class="badge bg-secondary"><%= v.type %></span></td>
+            <td><%= v.year %></td>
+            <td><%= v.fuelType %></td>
+            <td><%= v.seatingCapacity %></td>
+            <td><%= v.location %></td>
+            <td><strong>₹<%= v.dailyRate?.toLocaleString('en-IN') %></strong></td>
+            <td>
+              <span class="badge-status <%= v.isAvailable ? 'badge-available' : 'badge-unavailable' %>">
+                <%= v.isAvailable ? 'Available' : 'Unavailable' %>
+              </span>
+            </td>
+            <td>
+              <div class="d-flex gap-1 flex-wrap">
+                <form method="POST" action="/admin-panel/vehicles/<%= v._id %>/toggle" style="display:inline;">
+                  <button type="submit" class="btn-sm-action btn-sm <%= v.isAvailable ? 'btn-warning' : 'btn-success' %>"
+                    style="background:<%= v.isAvailable ? '#fff3cd' : '#d4edda' %>;color:<%= v.isAvailable ? '#856404' : '#155724' %>;border:1px solid <%= v.isAvailable ? '#ffc107' : '#28a745' %>;">
+                    <i class="fas fa-toggle-<%= v.isAvailable ? 'on' : 'off' %>"></i>
+                  </button>
+                </form>
+                <form method="POST" action="/admin-panel/vehicles/<%= v._id %>/delete" style="display:inline;"
+                  onsubmit="return confirm('Delete this vehicle?')">
+                  <button type="submit" class="btn-sm-action" style="background:#fde8e8;color:#dc3545;border:1px solid #f5c6cb;">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Add Vehicle Modal -->
+<div class="modal fade" id="addVehicleModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-car me-2"></i>Add New Vehicle</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST" action="/admin-panel/vehicles/add" enctype="multipart/form-data">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Make *</label>
+              <input type="text" name="make" class="form-control" placeholder="e.g. Toyota" required/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Model *</label>
+              <input type="text" name="model" class="form-control" placeholder="e.g. Innova" required/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Type *</label>
+              <select name="type" class="form-select" required>
+                <option value="">Select Type</option>
+                <option value="SUV">SUV</option>
+                <option value="Sedan">Sedan</option>
+                <option value="Hatchback">Hatchback</option>
+                <option value="Bike">Bike</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Year *</label>
+              <input type="number" name="year" class="form-control" min="1990" max="2026" placeholder="2022" required/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Fuel Type *</label>
+              <select name="fuelType" class="form-select" required>
+                <option value="">Select Fuel</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Electric">Electric</option>
+                <option value="CNG">CNG</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Seating Capacity *</label>
+              <input type="number" name="seatingCapacity" class="form-control" min="1" max="20" placeholder="5" required/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Location *</label>
+              <input type="text" name="location" class="form-control" placeholder="e.g. Kolkata" required/>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Daily Rate (₹) *</label>
+              <input type="number" name="dailyRate" class="form-control" min="1" placeholder="2500" required/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Vehicle Image *</label>
+              <input type="file" name="vehicleImage" class="form-control" accept="image/*" required/>
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-2 justify-content-end">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn-primary-custom">
+              <i class="fas fa-plus me-1"></i> Add Vehicle
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

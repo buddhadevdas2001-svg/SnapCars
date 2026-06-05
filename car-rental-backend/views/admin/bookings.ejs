@@ -1,0 +1,79 @@
+<%- include('partials/header') %>
+
+<!-- Filter Tabs -->
+<div class="mb-4 d-flex gap-2 flex-wrap">
+  <a href="/admin-panel/bookings" class="btn btn-sm <%= !statusFilter ? 'btn-dark' : 'btn-outline-secondary' %>">All</a>
+  <a href="/admin-panel/bookings?status=confirmed" class="btn btn-sm <%= statusFilter === 'confirmed' ? 'btn-success' : 'btn-outline-success' %>">Confirmed</a>
+  <a href="/admin-panel/bookings?status=completed" class="btn btn-sm <%= statusFilter === 'completed' ? 'btn-primary' : 'btn-outline-primary' %>">Completed</a>
+  <a href="/admin-panel/bookings?status=cancelled" class="btn btn-sm <%= statusFilter === 'cancelled' ? 'btn-danger' : 'btn-outline-danger' %>">Cancelled</a>
+</div>
+
+<div class="data-card">
+  <div class="data-card-header">
+    <span class="data-card-title"><i class="fas fa-calendar-check me-2" style="color:#e94560;"></i>
+      Bookings (<%= bookings.length %>)<%= statusFilter ? ' — ' + statusFilter : '' %>
+    </span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Booking ID</th>
+          <th>Customer</th>
+          <th>Vehicle</th>
+          <th>Start</th>
+          <th>End</th>
+          <th>Amount</th>
+          <th>Booked At</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (bookings.length === 0) { %>
+          <tr><td colspan="9" class="text-center text-muted py-5">No bookings found</td></tr>
+        <% } %>
+        <% bookings.forEach(b => { %>
+          <tr>
+            <td><code style="font-size:11px;"><%= String(b._id).slice(-8) %></code></td>
+            <td>
+              <strong><%= b.user?.userName || 'N/A' %></strong><br/>
+              <small class="text-muted"><%= b.user?.email || '' %></small>
+            </td>
+            <td>
+              <%= b.vehicle ? b.vehicle.make + ' ' + b.vehicle.model : 'N/A' %><br/>
+              <small class="text-muted"><%= b.vehicle?.type || '' %></small>
+            </td>
+            <td><%= new Date(b.startDate).toLocaleDateString('en-IN') %></td>
+            <td><%= new Date(b.endDate).toLocaleDateString('en-IN') %></td>
+            <td><strong>₹<%= b.totalAmount?.toLocaleString('en-IN') %></strong></td>
+            <td><%= new Date(b.bookedAt).toLocaleDateString('en-IN') %></td>
+            <td><span class="badge-status badge-<%= b.status %>"><%= b.status %></span></td>
+            <td>
+              <% if (b.status === 'confirmed') { %>
+                <div class="d-flex gap-1 flex-wrap">
+                  <form method="POST" action="/admin-panel/bookings/<%= b._id %>/status">
+                    <input type="hidden" name="status" value="completed"/>
+                    <button class="btn-sm-action" style="background:#d4edda;color:#155724;border:1px solid #28a745;">
+                      <i class="fas fa-flag-checkered"></i> Complete
+                    </button>
+                  </form>
+                  <form method="POST" action="/admin-panel/bookings/<%= b._id %>/status">
+                    <input type="hidden" name="status" value="cancelled"/>
+                    <button class="btn-sm-action" style="background:#fde8e8;color:#dc3545;border:1px solid #f5c6cb;">
+                      <i class="fas fa-times"></i> Cancel
+                    </button>
+                  </form>
+                </div>
+              <% } else { %>
+                <span class="text-muted" style="font-size:12px;">—</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+
+<% if (success) { %>
+  <div class="alert alert-success alert-banner"><i class="fas fa-check-circle me-2"></i><%= success %></div>
+<% } %>
+
+<div class="row g-4">
+  <!-- Add Pricing Rule Form -->
+  <div class="col-lg-4">
+    <div class="data-card">
+      <div class="data-card-header">
+        <span class="data-card-title"><i class="fas fa-plus-circle me-2" style="color:#e94560;"></i>Add Pricing Rule</span>
+      </div>
+      <div style="padding:24px;">
+        <form method="POST" action="/admin-panel/pricing-rules/add">
+          <div class="mb-3">
+            <label class="form-label">Vehicle Type *</label>
+            <select name="vehicleType" class="form-select" required>
+              <option value="">Select Type</option>
+              <option value="SUV">SUV</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="Bike">Bike</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Season Name *</label>
+            <input type="text" name="season" class="form-control" placeholder="e.g. Monsoon, Summer" required/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">From Date *</label>
+            <input type="date" name="fromDate" class="form-control" required/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">To Date *</label>
+            <input type="date" name="toDate" class="form-control" required/>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Price Multiplier *</label>
+            <input type="number" name="multiplier" class="form-control" step="0.01" min="0.1" max="5" placeholder="e.g. 1.2 = 20% markup" required/>
+            <small class="text-muted">1.0 = base price, 1.2 = 20% extra, 0.8 = 20% off</small>
+          </div>
+          <button type="submit" class="btn-primary-custom w-100">
+            <i class="fas fa-tags me-1"></i> Add Rule
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Table -->
+  <div class="col-lg-8">
+    <div class="data-card">
+      <div class="data-card-header">
+        <span class="data-card-title"><i class="fas fa-tags me-2" style="color:#e94560;"></i>Pricing Rules (<%= rules.length %>)</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Vehicle Type</th>
+              <th>Season</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Multiplier</th>
+              <th>Effect</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (rules.length === 0) { %>
+              <tr><td colspan="7" class="text-center text-muted py-4">No pricing rules yet</td></tr>
+            <% } %>
+            <% rules.forEach(r => { %>
+              <tr>
+                <td><span class="badge bg-secondary"><%= r.vehicleType %></span></td>
+                <td><strong><%= r.season %></strong></td>
+                <td><%= new Date(r.fromDate).toLocaleDateString('en-IN') %></td>
+                <td><%= new Date(r.toDate).toLocaleDateString('en-IN') %></td>
+                <td><strong>× <%= r.multiplier %></strong></td>
+                <td>
+                  <% const pct = Math.round((r.multiplier - 1) * 100); %>
+                  <% if (pct > 0) { %>
+                    <span style="color:#dc3545;font-weight:600;font-size:13px;">+<%= pct %>% markup</span>
+                  <% } else if (pct < 0) { %>
+                    <span style="color:#28a745;font-weight:600;font-size:13px;"><%= pct %>% discount</span>
+                  <% } else { %>
+                    <span class="text-muted font-size:13px;">Base price</span>
+                  <% } %>
+                </td>
+                <td>
+                  <form method="POST" action="/admin-panel/pricing-rules/<%= r._id %>/delete"
+                    onsubmit="return confirm('Delete this pricing rule?')">
+                    <button class="btn-sm-action" style="background:#fde8e8;color:#dc3545;border:1px solid #f5c6cb;">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

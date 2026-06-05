@@ -1,0 +1,1548 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "🚗 Online Car Rental System API",
+    "version": "1.0.0",
+    "description": "Complete REST API for the Online Car Rental System.\n\n## Authentication\nMost endpoints require a **Bearer JWT** token. Use `POST /api/v1/user/login` or `POST /api/v1/admin/login` to obtain tokens, then click **Authorize** above and paste your `accessToken`.\n\n## User Flow\n`Register` → `Verify OTP` → `Login` → `Upload License` → `Browse & Book`\n\n## Admin Flow\n`Admin Register` → `Admin Login` → `Manage Everything`\n\n## Notes\n- All joins use MongoDB **aggregation** (`$lookup`), not `populate`\n- Access tokens expire in **15 minutes**; use refresh token to renew\n- Users **cannot login** until email is OTP-verified\n- Users **cannot book** until admin verifies their driving license",
+    "contact": {
+      "name": "Car Rental System",
+      "email": "admin@carrental.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4009",
+      "description": "Local Development"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Paste your `accessToken` from the login response here."
+      }
+    },
+    "schemas": {
+      "SuccessResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": true },
+          "message": { "type": "string" }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "message": { "type": "string" }
+        }
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "message": { "type": "string", "example": "Validation failed" },
+          "errors": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "TokenPair": {
+        "type": "object",
+        "properties": {
+          "accessToken": { "type": "string", "description": "JWT – expires in 15 minutes" },
+          "refreshToken": { "type": "string", "description": "JWT – expires in 7 days" }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string", "example": "664f1a2b3c4d5e6f7a8b9c0d" },
+          "userName": { "type": "string", "example": "Soham Roy" },
+          "email": { "type": "string", "example": "soham@example.com" },
+          "licenseNumber": { "type": "string", "example": "WB123456789", "nullable": true },
+          "licenseFile": { "type": "string", "example": "https://res.cloudinary.com/demo/image/upload/license.png", "nullable": true },
+          "isLicenseVerified": { "type": "boolean", "example": false },
+          "isEmailVerified": { "type": "boolean", "example": true },
+          "isActive": { "type": "string", "enum": ["Active", "Inactive"], "example": "Active" },
+          "role": { "type": "string", "enum": ["customer"], "example": "customer" },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Admin": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "adminName": { "type": "string", "example": "Super Admin" },
+          "email": { "type": "string", "example": "admin@carrental.com" },
+          "phone": { "type": "string", "example": "9876543210" },
+          "role": { "type": "string", "enum": ["admin"] },
+          "isActive": { "type": "string", "enum": ["Active", "Inactive"] }
+        }
+      },
+      "Vehicle": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string", "example": "664f1a2b3c4d5e6f7a8b9c0e" },
+          "make": { "type": "string", "example": "Toyota" },
+          "model": { "type": "string", "example": "Innova" },
+          "type": { "type": "string", "enum": ["SUV", "Sedan", "Hatchback", "Bike"] },
+          "year": { "type": "integer", "example": 2022 },
+          "vehicleImage": { "type": "string", "example": "https://res.cloudinary.com/demo/image/upload/innova.jpg" },
+          "fuelType": { "type": "string", "enum": ["Petrol", "Diesel", "Electric", "CNG", "Hybrid"] },
+          "seatingCapacity": { "type": "integer", "example": 7 },
+          "location": { "type": "string", "example": "Kolkata" },
+          "isAvailable": { "type": "boolean", "example": true },
+          "dailyRate": { "type": "number", "example": 2500 },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "userId": { "type": "string" },
+          "vehicleId": { "type": "string" },
+          "startDate": { "type": "string", "format": "date", "example": "2025-07-20" },
+          "endDate": { "type": "string", "format": "date", "example": "2025-07-23" },
+          "totalAmount": { "type": "number", "example": 7500 },
+          "status": { "type": "string", "enum": ["confirmed", "cancelled", "completed"] },
+          "bookedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "BookingWithDetails": {
+        "allOf": [
+          { "$ref": "#/components/schemas/Booking" },
+          {
+            "type": "object",
+            "properties": {
+              "vehicle": {
+                "type": "object",
+                "properties": {
+                  "make": { "type": "string" },
+                  "model": { "type": "string" },
+                  "type": { "type": "string" },
+                  "vehicleImage": { "type": "string" },
+                  "location": { "type": "string" },
+                  "dailyRate": { "type": "number" }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "MaintenanceLog": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "vehicleId": { "type": "string" },
+          "description": { "type": "string", "example": "Oil change + tire check" },
+          "performedOn": { "type": "string", "format": "date", "example": "2025-07-10" },
+          "performedBy": { "type": "string", "example": "AutoCare Garage" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "PricingRule": {
+        "type": "object",
+        "properties": {
+          "_id": { "type": "string" },
+          "vehicleType": { "type": "string", "enum": ["SUV", "Sedan", "Hatchback", "Bike"] },
+          "season": { "type": "string", "example": "Monsoon" },
+          "fromDate": { "type": "string", "format": "date", "example": "2025-07-01" },
+          "toDate": { "type": "string", "format": "date", "example": "2025-08-31" },
+          "multiplier": { "type": "number", "example": 1.2, "description": "1.0 = base, 1.2 = 20% markup, 0.8 = 20% off" }
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Access token missing or invalid",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ErrorResponse" },
+            "example": { "success": false, "message": "Access token missing" }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Authenticated but not permitted (wrong role or unverified)",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ErrorResponse" }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource not found",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ErrorResponse" },
+            "example": { "success": false, "message": "Resource not found" }
+          }
+        }
+      },
+      "ValidationError": {
+        "description": "Request body validation failed",
+        "content": {
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/ValidationError" }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    { "name": "User Auth",            "description": "Register, OTP verification, login, token refresh" },
+    { "name": "User – Profile",       "description": "Profile info and driving license upload" },
+    { "name": "User – Vehicles",      "description": "Browse and filter available vehicles" },
+    { "name": "User – Bookings",      "description": "Create, view and cancel own bookings" },
+    { "name": "Admin Auth",           "description": "Admin registration, login, token refresh" },
+    { "name": "Admin – Dashboard",    "description": "System-wide statistics" },
+    { "name": "Admin – Users",        "description": "Customer management and license approval" },
+    { "name": "Admin – Vehicles",     "description": "Full vehicle fleet CRUD" },
+    { "name": "Admin – Bookings",     "description": "View and update all booking statuses" },
+    { "name": "Admin – Maintenance",  "description": "Vehicle maintenance log management" },
+    { "name": "Admin – Pricing",      "description": "Seasonal pricing rule management" },
+    { "name": "Admin – Analytics",    "description": "Revenue and booking analytics" }
+  ],
+  "paths": {
+
+    "/api/v1/user/register": {
+      "post": {
+        "tags": ["User Auth"],
+        "summary": "Register a new customer",
+        "description": "Creates a new customer account and sends a 6-digit OTP to the provided email. The user **must verify the OTP** before they can log in.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["userName", "email", "password"],
+                "properties": {
+                  "userName":      { "type": "string",  "example": "Soham Roy",          "minLength": 2 },
+                  "email":         { "type": "string",  "example": "soham@example.com",  "format": "email" },
+                  "password":      { "type": "string",  "example": "securePass123",       "minLength": 6 },
+                  "licenseNumber": { "type": "string",  "example": "WB123456789",         "description": "Optional at registration" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User registered — OTP sent to email",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string",  "example": "Registered successfully. OTP sent to email. Verify to login." },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "userId":   { "type": "string" },
+                        "userName": { "type": "string" },
+                        "email":    { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": { "description": "Email already registered" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+
+    "/api/v1/user/verify-otp": {
+      "post": {
+        "tags": ["User Auth"],
+        "summary": "Verify email OTP",
+        "description": "Verifies the 6-digit OTP sent during registration. OTP expires after 10 minutes. Once verified the user can log in.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "otp"],
+                "properties": {
+                  "email": { "type": "string", "example": "soham@example.com", "format": "email" },
+                  "otp":   { "type": "string", "example": "847361", "minLength": 6, "maxLength": 6, "description": "6-digit numeric OTP from email" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Email verified successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string",  "example": "Email verified successfully. You can now login." }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "OTP invalid, already used, or expired" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+
+    "/api/v1/user/resend-otp": {
+      "post": {
+        "tags": ["User Auth"],
+        "summary": "Resend OTP to email",
+        "description": "Generates a fresh OTP and re-sends it to the given email. Only works for unverified accounts.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email"],
+                "properties": {
+                  "email": { "type": "string", "example": "soham@example.com", "format": "email" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "OTP resent to email" },
+          "400": { "description": "Email already verified — no OTP needed" },
+          "404": { "description": "No user found with this email" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+
+    "/api/v1/user/login": {
+      "post": {
+        "tags": ["User Auth"],
+        "summary": "Customer login",
+        "description": "Authenticate with email and password. Returns a short-lived **accessToken** (15 min) and a long-lived **refreshToken** (7 days). Email must be verified first.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email":    { "type": "string", "example": "soham@example.com" },
+                  "password": { "type": "string", "example": "securePass123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string",  "example": "Login successful" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "userId":   { "type": "string" },
+                        "userName": { "type": "string" },
+                        "email":    { "type": "string" },
+                        "role":     { "type": "string", "example": "customer" }
+                      }
+                    },
+                    "tokens": { "$ref": "#/components/schemas/TokenPair" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid email or password" },
+          "403": { "description": "Email not verified or account inactive" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+
+    "/api/v1/user/refresh-token": {
+      "post": {
+        "tags": ["User Auth"],
+        "summary": "Refresh user access token",
+        "description": "Exchange a valid refreshToken for a new accessToken without re-login.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["refreshToken"],
+                "properties": {
+                  "refreshToken": { "type": "string", "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New access token issued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success":     { "type": "boolean", "example": true },
+                    "accessToken": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid or expired refresh token" }
+        }
+      }
+    },
+
+    "/api/v1/user/profile": {
+      "get": {
+        "tags": ["User – Profile"],
+        "summary": "Get logged-in user profile",
+        "description": "Returns the full profile of the currently authenticated customer. Password and refresh token are excluded.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "User profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data":    { "$ref": "#/components/schemas/User" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/user/upload-license": {
+      "post": {
+        "tags": ["User – Profile"],
+        "summary": "Upload driving license",
+        "description": "Upload a driving license image (JPEG/PNG/WebP). The file is stored on Cloudinary. After upload, an admin must verify the license before the user can make bookings.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["licenseFile"],
+                "properties": {
+                  "licenseFile":   { "type": "string", "format": "binary", "description": "License image file (jpg/png/webp/avif)" },
+                  "licenseNumber": { "type": "string", "example": "WB123456789" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "License uploaded — pending admin verification",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string", "example": "License uploaded. Pending admin verification." },
+                    "data":    { "$ref": "#/components/schemas/User" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "No file uploaded" },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+
+    "/api/v1/user/vehicles": {
+      "get": {
+        "tags": ["User – Vehicles"],
+        "summary": "Browse available vehicles",
+        "description": "Returns all available vehicles. Supports filtering by type, location, fuel type, daily rate range, and date range (excludes vehicles booked on those dates).",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "type",      "in": "query", "schema": { "type": "string", "enum": ["SUV","Sedan","Hatchback","Bike"] }, "description": "Filter by vehicle type" },
+          { "name": "location",  "in": "query", "schema": { "type": "string" }, "example": "Kolkata", "description": "Case-insensitive partial match on location" },
+          { "name": "fuelType",  "in": "query", "schema": { "type": "string", "enum": ["Petrol","Diesel","Electric","CNG","Hybrid"] } },
+          { "name": "minRate",   "in": "query", "schema": { "type": "number" }, "example": 1000, "description": "Minimum daily rate (₹)" },
+          { "name": "maxRate",   "in": "query", "schema": { "type": "number" }, "example": 3000, "description": "Maximum daily rate (₹)" },
+          { "name": "startDate", "in": "query", "schema": { "type": "string", "format": "date" }, "example": "2025-07-20", "description": "Availability range start — excludes already-booked vehicles" },
+          { "name": "endDate",   "in": "query", "schema": { "type": "string", "format": "date" }, "example": "2025-07-25", "description": "Availability range end" }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of matching available vehicles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "count":   { "type": "integer" },
+                    "data":    { "type": "array", "items": { "$ref": "#/components/schemas/Vehicle" } }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+
+    "/api/v1/user/vehicles/{id}": {
+      "get": {
+        "tags": ["User – Vehicles"],
+        "summary": "Get vehicle details by ID",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "example": "664f1a2b3c4d5e6f7a8b9c0e" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vehicle detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data":    { "$ref": "#/components/schemas/Vehicle" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/user/bookings": {
+      "post": {
+        "tags": ["User – Bookings"],
+        "summary": "Create a new booking",
+        "description": "Books a vehicle for the specified date range. Requirements:\n- User's **email must be verified**\n- User's **license must be admin-verified**\n- No existing booking conflicts on selected dates\n\nTotal amount = `dailyRate × days`. A confirmation email is sent on success.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["vehicleId", "startDate", "endDate"],
+                "properties": {
+                  "vehicleId":  { "type": "string",            "example": "664f1a2b3c4d5e6f7a8b9c0e" },
+                  "startDate":  { "type": "string", "format": "date", "example": "2025-07-20" },
+                  "endDate":    { "type": "string", "format": "date", "example": "2025-07-23" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Booking confirmed — confirmation email sent",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string",  "example": "Booking confirmed!" },
+                    "data":    { "$ref": "#/components/schemas/Booking" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Vehicle unavailable or dates already booked" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "description": "License not yet verified by admin" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      },
+      "get": {
+        "tags": ["User – Bookings"],
+        "summary": "Get my booking history",
+        "description": "Returns all bookings (confirmed, completed, cancelled) for the logged-in user, with embedded vehicle info via aggregation.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "User's booking list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "count":   { "type": "integer" },
+                    "data":    { "type": "array", "items": { "$ref": "#/components/schemas/BookingWithDetails" } }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+
+    "/api/v1/user/bookings/{id}/cancel": {
+      "patch": {
+        "tags": ["User – Bookings"],
+        "summary": "Cancel a booking",
+        "description": "Cancels a `confirmed` booking owned by the logged-in user. Frees availability slots so the vehicle can be rebooked.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "example": "664f1a2b3c4d5e6f7a8b9c0f" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Booking cancelled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string", "example": "Booking cancelled successfully" },
+                    "data":    { "$ref": "#/components/schemas/Booking" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Booking is not in `confirmed` state" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/register": {
+      "post": {
+        "tags": ["Admin Auth"],
+        "summary": "Register a new admin",
+        "description": "Creates an admin account. No OTP verification required for admins.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["adminName", "email", "password", "phone"],
+                "properties": {
+                  "adminName": { "type": "string",  "example": "Super Admin" },
+                  "email":     { "type": "string",  "example": "admin@carrental.com", "format": "email" },
+                  "password":  { "type": "string",  "example": "admin123", "minLength": 6 },
+                  "phone":     { "type": "string",  "example": "9876543210" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Admin registered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" },
+                    "data":    { "$ref": "#/components/schemas/Admin" }
+                  }
+                }
+              }
+            }
+          },
+          "409": { "description": "Email already registered" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+
+    "/api/v1/admin/login": {
+      "post": {
+        "tags": ["Admin Auth"],
+        "summary": "Admin login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email":    { "type": "string", "example": "admin@carrental.com" },
+                  "password": { "type": "string", "example": "admin123" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login successful",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string" },
+                    "data":    { "$ref": "#/components/schemas/Admin" },
+                    "tokens":  { "$ref": "#/components/schemas/TokenPair" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid credentials" },
+          "403": { "description": "Admin account inactive" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+
+    "/api/v1/admin/refresh-token": {
+      "post": {
+        "tags": ["Admin Auth"],
+        "summary": "Refresh admin access token",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["refreshToken"],
+                "properties": {
+                  "refreshToken": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "New access token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success":     { "type": "boolean" },
+                    "accessToken": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid or expired refresh token" }
+        }
+      }
+    },
+
+    "/api/v1/admin/dashboard": {
+      "get": {
+        "tags": ["Admin – Dashboard"],
+        "summary": "Get system dashboard statistics",
+        "description": "Returns total counts for users, vehicles (available vs total), bookings, total revenue, and the 5 most recent bookings with user and vehicle info.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Dashboard stats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "totalUsers":         { "type": "integer", "example": 42 },
+                        "totalVehicles":      { "type": "integer", "example": 15 },
+                        "availableVehicles":  { "type": "integer", "example": 11 },
+                        "totalBookings":      { "type": "integer", "example": 128 },
+                        "totalRevenue":       { "type": "number",  "example": 384000 },
+                        "recentBookings":     { "type": "array", "items": { "$ref": "#/components/schemas/BookingWithDetails" } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+
+    "/api/v1/admin/users": {
+      "get": {
+        "tags": ["Admin – Users"],
+        "summary": "Get all customers",
+        "description": "Returns all registered customers (role = customer). Passwords and refresh tokens are excluded.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Customer list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "count":   { "type": "integer" },
+                    "data":    { "type": "array", "items": { "$ref": "#/components/schemas/User" } }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" }
+        }
+      }
+    },
+
+    "/api/v1/admin/users/{id}": {
+      "get": {
+        "tags": ["Admin – Users"],
+        "summary": "Get customer by ID",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Customer detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data":    { "$ref": "#/components/schemas/User" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/users/{id}/verify-license": {
+      "patch": {
+        "tags": ["Admin – Users"],
+        "summary": "Verify customer driving license",
+        "description": "Marks a customer's driving license as verified. After this, the customer can make bookings.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "License verified",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string", "example": "License verified successfully" },
+                    "data":    { "$ref": "#/components/schemas/User" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/users/{id}/toggle-status": {
+      "patch": {
+        "tags": ["Admin – Users"],
+        "summary": "Activate or deactivate a customer",
+        "description": "Toggles the customer's `isActive` field between `Active` and `Inactive`. Inactive users cannot log in.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status toggled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success":  { "type": "boolean" },
+                    "message":  { "type": "string", "example": "User Inactive" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "isActive": { "type": "string", "enum": ["Active", "Inactive"] }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/vehicles": {
+      "get": {
+        "tags": ["Admin – Vehicles"],
+        "summary": "Get all vehicles",
+        "description": "Returns all vehicles. Supports optional filters.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "type",        "in": "query", "schema": { "type": "string", "enum": ["SUV","Sedan","Hatchback","Bike"] } },
+          { "name": "location",    "in": "query", "schema": { "type": "string" }, "example": "Mumbai" },
+          { "name": "isAvailable", "in": "query", "schema": { "type": "boolean" }, "description": "Filter by availability" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vehicle list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "count":   { "type": "integer" },
+                    "data":    { "type": "array", "items": { "$ref": "#/components/schemas/Vehicle" } }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      },
+      "post": {
+        "tags": ["Admin – Vehicles"],
+        "summary": "Add a new vehicle",
+        "description": "Creates a new vehicle listing. Image is uploaded to Cloudinary.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["make","model","type","year","fuelType","seatingCapacity","location","dailyRate","vehicleImage"],
+                "properties": {
+                  "make":            { "type": "string",  "example": "Toyota" },
+                  "model":           { "type": "string",  "example": "Innova" },
+                  "type":            { "type": "string",  "enum": ["SUV","Sedan","Hatchback","Bike"] },
+                  "year":            { "type": "integer", "example": 2022 },
+                  "fuelType":        { "type": "string",  "enum": ["Petrol","Diesel","Electric","CNG","Hybrid"] },
+                  "seatingCapacity": { "type": "integer", "example": 7 },
+                  "location":        { "type": "string",  "example": "Kolkata" },
+                  "dailyRate":       { "type": "number",  "example": 2500 },
+                  "vehicleImage":    { "type": "string",  "format": "binary", "description": "Vehicle photo (jpg/png/webp)" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Vehicle added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string", "example": "Vehicle added successfully" },
+                    "data":    { "$ref": "#/components/schemas/Vehicle" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Image file is required" },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+
+    "/api/v1/admin/vehicles/{id}": {
+      "get": {
+        "tags": ["Admin – Vehicles"],
+        "summary": "Get vehicle by ID",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vehicle detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data":    { "$ref": "#/components/schemas/Vehicle" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "put": {
+        "tags": ["Admin – Vehicles"],
+        "summary": "Update vehicle details",
+        "description": "Updates one or more vehicle fields. All fields are optional — only provided fields are updated. Optionally replace the image.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "make":            { "type": "string" },
+                  "model":           { "type": "string" },
+                  "type":            { "type": "string", "enum": ["SUV","Sedan","Hatchback","Bike"] },
+                  "year":            { "type": "integer" },
+                  "fuelType":        { "type": "string", "enum": ["Petrol","Diesel","Electric","CNG","Hybrid"] },
+                  "seatingCapacity": { "type": "integer" },
+                  "location":        { "type": "string" },
+                  "dailyRate":       { "type": "number" },
+                  "isAvailable":     { "type": "boolean" },
+                  "vehicleImage":    { "type": "string", "format": "binary" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Vehicle updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string", "example": "Vehicle updated" },
+                    "data":    { "$ref": "#/components/schemas/Vehicle" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "delete": {
+        "tags": ["Admin – Vehicles"],
+        "summary": "Delete a vehicle",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Vehicle deleted" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/vehicles/{id}/toggle-availability": {
+      "patch": {
+        "tags": ["Admin – Vehicles"],
+        "summary": "Toggle vehicle availability",
+        "description": "Flips `isAvailable` between `true` and `false`. Unavailable vehicles won't appear in customer search results.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Availability toggled",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success":  { "type": "boolean" },
+                    "message":  { "type": "string", "example": "Vehicle marked as Unavailable" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "isAvailable": { "type": "boolean" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/bookings": {
+      "get": {
+        "tags": ["Admin – Bookings"],
+        "summary": "Get all bookings",
+        "description": "Returns all bookings with embedded user and vehicle info via `$lookup` aggregation. Filterable by status.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["confirmed","cancelled","completed"] } }
+        ],
+        "responses": {
+          "200": {
+            "description": "All bookings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "count":   { "type": "integer" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "allOf": [
+                          { "$ref": "#/components/schemas/Booking" },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "user": {
+                                "type": "object",
+                                "properties": {
+                                  "_id":           { "type": "string" },
+                                  "userName":      { "type": "string" },
+                                  "email":         { "type": "string" },
+                                  "licenseNumber": { "type": "string" }
+                                }
+                              },
+                              "vehicle": {
+                                "type": "object",
+                                "properties": {
+                                  "_id":      { "type": "string" },
+                                  "make":     { "type": "string" },
+                                  "model":    { "type": "string" },
+                                  "type":     { "type": "string" },
+                                  "location": { "type": "string" }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+
+    "/api/v1/admin/bookings/{id}/status": {
+      "patch": {
+        "tags": ["Admin – Bookings"],
+        "summary": "Update booking status",
+        "description": "Updates a booking's status. Setting to `cancelled` or `completed` frees the vehicle's availability slots.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["status"],
+                "properties": {
+                  "status": { "type": "string", "enum": ["confirmed","cancelled","completed"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Status updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string", "example": "Booking status updated" },
+                    "data":    { "$ref": "#/components/schemas/Booking" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid status value" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/maintenance": {
+      "get": {
+        "tags": ["Admin – Maintenance"],
+        "summary": "Get all maintenance logs",
+        "description": "Returns all maintenance records with embedded vehicle info. Filter by `vehicleId` to see logs for a specific vehicle.",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "vehicleId", "in": "query", "schema": { "type": "string" }, "description": "Filter logs for a specific vehicle ID" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Maintenance log list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "count":   { "type": "integer" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "allOf": [
+                          { "$ref": "#/components/schemas/MaintenanceLog" },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "vehicle": {
+                                "type": "object",
+                                "properties": {
+                                  "_id":   { "type": "string" },
+                                  "make":  { "type": "string" },
+                                  "model": { "type": "string" },
+                                  "type":  { "type": "string" }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      },
+      "post": {
+        "tags": ["Admin – Maintenance"],
+        "summary": "Add a maintenance log",
+        "description": "Logs a maintenance event for a vehicle. The vehicle is automatically marked **unavailable** (`isAvailable: false`) after logging.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["vehicleId","description","performedOn","performedBy"],
+                "properties": {
+                  "vehicleId":   { "type": "string", "example": "664f1a2b3c4d5e6f7a8b9c0e" },
+                  "description": { "type": "string", "example": "Oil change + tire check" },
+                  "performedOn": { "type": "string", "format": "date", "example": "2025-07-10" },
+                  "performedBy": { "type": "string", "example": "AutoCare Garage" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Log added and vehicle marked unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string", "example": "Maintenance log added" },
+                    "data":    { "$ref": "#/components/schemas/MaintenanceLog" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "description": "Vehicle not found" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+
+    "/api/v1/admin/maintenance/{id}": {
+      "delete": {
+        "tags": ["Admin – Maintenance"],
+        "summary": "Delete a maintenance log",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Log deleted" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/pricing-rules": {
+      "get": {
+        "tags": ["Admin – Pricing"],
+        "summary": "Get all pricing rules",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Pricing rule list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "count":   { "type": "integer" },
+                    "data":    { "type": "array", "items": { "$ref": "#/components/schemas/PricingRule" } }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      },
+      "post": {
+        "tags": ["Admin – Pricing"],
+        "summary": "Create a pricing rule",
+        "description": "Adds a seasonal pricing multiplier for a vehicle type. A multiplier of `1.2` means 20% price increase; `0.8` means 20% discount.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["vehicleType","season","fromDate","toDate","multiplier"],
+                "properties": {
+                  "vehicleType": { "type": "string", "enum": ["SUV","Sedan","Hatchback","Bike"], "example": "SUV" },
+                  "season":      { "type": "string", "example": "Monsoon" },
+                  "fromDate":    { "type": "string", "format": "date", "example": "2025-07-01" },
+                  "toDate":      { "type": "string", "format": "date", "example": "2025-08-31" },
+                  "multiplier":  { "type": "number", "example": 1.2, "minimum": 0.1 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Pricing rule created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "message": { "type": "string", "example": "Pricing rule added" },
+                    "data":    { "$ref": "#/components/schemas/PricingRule" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "422": { "$ref": "#/components/responses/ValidationError" }
+        }
+      }
+    },
+
+    "/api/v1/admin/pricing-rules/{id}": {
+      "put": {
+        "tags": ["Admin – Pricing"],
+        "summary": "Update a pricing rule",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vehicleType": { "type": "string", "enum": ["SUV","Sedan","Hatchback","Bike"] },
+                  "season":      { "type": "string" },
+                  "fromDate":    { "type": "string", "format": "date" },
+                  "toDate":      { "type": "string", "format": "date" },
+                  "multiplier":  { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Pricing rule updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data":    { "$ref": "#/components/schemas/PricingRule" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "delete": {
+        "tags": ["Admin – Pricing"],
+        "summary": "Delete a pricing rule",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Pricing rule deleted" },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    },
+
+    "/api/v1/admin/analytics/revenue": {
+      "get": {
+        "tags": ["Admin – Analytics"],
+        "summary": "Get revenue analytics",
+        "description": "Returns revenue data in two breakdowns:\n- **monthly**: revenue and booking count grouped by year + month\n- **byVehicleType**: revenue and booking count grouped by vehicle type (SUV, Sedan, etc.)\n\nOnly `confirmed` and `completed` bookings are counted.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Revenue analytics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "monthly": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "_id":     { "type": "object", "properties": { "year": { "type": "integer" }, "month": { "type": "integer" } } },
+                              "revenue": { "type": "number" },
+                              "count":   { "type": "integer" }
+                            }
+                          }
+                        },
+                        "byVehicleType": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "_id":     { "type": "string", "description": "Vehicle type" },
+                              "revenue": { "type": "number" },
+                              "count":   { "type": "integer" }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    }
+
+  }
+}
