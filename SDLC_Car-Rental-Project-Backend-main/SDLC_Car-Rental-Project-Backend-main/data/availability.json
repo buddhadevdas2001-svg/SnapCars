@@ -39,37 +39,37 @@
     "_id": "d5618ba8d1af880f11c0da92",
     "vehicleId": "car_2",
     "date": "2026-06-10T04:30:00.000Z",
-    "isBooked": true,
-    "bookingId": "28d870d1a7e765ce63cb31a6",
+    "isBooked": false,
+    "bookingId": null,
     "createdAt": "2026-06-09T05:44:16.679Z",
-    "updatedAt": "2026-06-09T05:44:16.679Z"
+    "updatedAt": "2026-06-09T23:04:05.408Z"
   },
   {
     "_id": "0ca836ea50dbd5cee1d4120f",
     "vehicleId": "car_2",
     "date": "2026-06-11T04:30:00.000Z",
-    "isBooked": true,
-    "bookingId": "28d870d1a7e765ce63cb31a6",
+    "isBooked": false,
+    "bookingId": null,
     "createdAt": "2026-06-09T05:44:16.679Z",
-    "updatedAt": "2026-06-09T05:44:16.679Z"
+    "updatedAt": "2026-06-09T23:04:05.408Z"
   },
   {
     "_id": "da685751547e1facc4277e71",
     "vehicleId": "car_2",
     "date": "2026-06-12T04:30:00.000Z",
-    "isBooked": true,
-    "bookingId": "28d870d1a7e765ce63cb31a6",
+    "isBooked": false,
+    "bookingId": null,
     "createdAt": "2026-06-09T05:44:16.679Z",
-    "updatedAt": "2026-06-09T05:44:16.679Z"
+    "updatedAt": "2026-06-09T23:04:05.408Z"
   },
   {
     "_id": "c02e7c3266dc06e99000424a",
     "vehicleId": "car_2",
     "date": "2026-06-13T04:30:00.000Z",
-    "isBooked": true,
-    "bookingId": "28d870d1a7e765ce63cb31a6",
+    "isBooked": false,
+    "bookingId": null,
     "createdAt": "2026-06-09T05:44:16.679Z",
-    "updatedAt": "2026-06-09T05:44:16.679Z"
+    "updatedAt": "2026-06-09T23:04:05.408Z"
   },
   {
     "_id": "7d16eb43732853b4845eb819",
