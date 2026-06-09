@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Booking</title>
+
+    <!-- title img -->
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+</head>
+
+<body>
+    <!-- header part start -->
+    <header>
+        <!-- NAVBAR -->
+        <nav class="bg-black fixed z-50 w-full shadow-lg shadow-white/10">
+            <div class="mx-6 sm:mx-6 md:mx-6 lg:mx-6 xl:mx-6 ">
+
+                <div class="flex items-center justify-between h-16">
+
+                    <!-- LEFT: LOGO -->
+                    <div class="logo">
+                        <a href="#Home">
+                            <img src="../img/logo.png" alt="logo" class="h-12 w-auto object-contain">
+                        </a>
+                    </div>
+
+                    <!-- CENTER: MENU -->
+                    <div class="hidden md:flex space-x-8 text-[11px]">
+                        <a href="../index.html" class="text-gray-300 hover:text-white">Home</a>
+                        <a href="./cars.html" class="text-gray-300 hover:text-white">Cars</a>
+                        <a href="./my_booking.html" class="text-[#0080B4] border-b-2 border-[#0080B4] pb-1">My
+                            Booking</a>
+                        <a href="./contact.html" class="text-gray-300 hover:text-white">Contact</a>
+                        <a href="./about.html" class="text-gray-300 hover:text-white">About</a>
+                    </div>
+
+                    <!-- RIGHT: ACTIONS -->
+                    <div class="hidden md:flex items-center space-x-4 pr-2">
+
+                        <!-- SEARCH ICON -->
+                        <button class="text-white text-lg">
+                            <img src="../img/search.png" alt="Search" class="h-6 w-6">
+                        </button>
+
+                        <!-- LOGIN -->
+                        <a href="#"
+                            class="border border-white text-white px-4 py-2 rounded-md hover:bg-white hover:text-black transition text-[11px]">
+                            Log In
+                        </a>
+
+                        <!-- SIGN UP -->
+                        <a href="#"
+                            class="bg-white text-black px-4 py-2 rounded-md hover:bg-gray-200 transition text-[11px] shadow-lg shadow-white/20">
+                            Sign Up
+                        </a>
+                    </div>
+
+                    <!-- MOBILE MENU BUTTON -->
+                    <div class="md:hidden">
+                        <button id="menu-btn" class="text-white text-2xl">
+                            ☰
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MOBILE MENU -->
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-3 bg-black">
+                <a href="#" class="block text-[#0080B4]">Home</a>
+                <a href="#" class="block text-gray-300">Cars</a>
+                <a href="#" class="block text-gray-300">My Booking</a>
+                <a href="#" class="block text-gray-300">Contact</a>
+                <a href="#" class="block text-gray-300">About</a>
+
+                <div class="pt-3 space-y-2">
+                    <a href="#" class="block border border-white text-white text-center py-2 rounded-md">Log In</a>
+                    <a href="#" class="block bg-white text-black text-center py-2 rounded-md">Sign Up</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- TOGGLE SCRIPT -->
+        <script>
+            const btn = document.getElementById('menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        </script>
+    </header>
+    <!-- header part end -->
+
+    <!-- main part start -->
+    <main>
+        <!-- BOOKING CHECKOUT & VERIFICATION DASHBOARD -->
+        <section class="w-full bg-[#000000] py-8 px-4 sm:px-6 lg:px-8 text-white font-sans selection:bg-[#0082C4]/30">
+            <div class="max-w-7xl mx-auto space-y-8 mt-14">
+
+                <!-- 1. BREADCRUMBS NAVIGATION -->
+                <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-400 select-none">
+                    <a href="../index.html" class="hover:text-white transition-colors">Home</a>
+                    <img src="../img/weui_arrow-outlined.png" alt="corser" class="h-4 w-2">
+                    <a href="./cars.html" class="hover:text-white transition-colors">Cars</a>
+                    <img src="../img/weui_arrow-outlined.png" alt="corser" class="h-4 w-2">
+                    <a href="./car_details.html" class="hover:text-white transition-colors">Car details</a>
+                    <img src="../img/weui_arrow-outlined.png" alt="corser" class="h-4 w-2">
+                    <span class="text-[#0082C4] font-semibold">Booking</span>
+                </nav>
+
+                <!-- 2. WORKFLOW STEP PROGRESS BAR TRACK -->
+                <div class="max-w-xl flex items-center justify-between relative pr-4">
+                    <!-- Step 1: Active -->
+                    <div class="flex flex-col items-center space-y-2 relative z-10">
+                        <div
+                            class="w-8 h-8 rounded-full bg-white text-[#050b16] font-bold text-sm flex items-center justify-center ring-4 ring-[#0082C4]/20">
+                            1
+                        </div>
+                        <span class="text-xs font-bold text-[#0082C4] tracking-wide">Trip Details</span>
+                    </div>
+
+                    <!-- Connector Line 1-2 -->
+                    <div class="flex-1 h-0.5 bg-gray-700 mx-4 relative -top-3">
+                        <div class="absolute inset-y-0 left-0 w-1/2 bg-[#0082C4]"></div>
+                    </div>
+
+                    <!-- Step 2: Pending -->
+                    <div class="flex flex-col items-center space-y-2 relative z-10">
+                        <div
+                            class="w-8 h-8 rounded-full border-2 border-gray-500 text-gray-400 font-bold text-sm flex items-center justify-center bg-[#050b16]">
+                            2
+                        </div>
+                        <span class="text-xs font-medium text-gray-400 tracking-wide">Verification</span>
+                    </div>
+
+                    <!-- Connector Line 2-3 -->
+                    <div class="flex-1 h-0.5 bg-gray-700 mx-4 relative -top-3"></div>
+
+                    <!-- Step 3: Pending -->
+                    <div class="flex flex-col items-center space-y-2 relative z-10">
+                        <div
+                            class="w-8 h-8 rounded-full border-2 border-gray-500 text-gray-400 font-bold text-sm flex items-center justify-center bg-[#050b16]">
+                            3
+                        </div>
+                        <span class="text-xs font-medium text-gray-400 tracking-wide">Payment</span>
+                    </div>
+                </div>
+
+                <!-- 3. MAIN WORKSPACE ASYMMETRIC GRID SYSTEM -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- LEFT MODULE COLUMN: BOOKING SUMMARY RECEIPT PANEL (Takes 6/12 layout) -->
+                    <div
+                        class="lg:col-span-6 bg-transparent rounded-2xl p-6 border border-[#0082C4]/30 space-y-6 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                            <h2 class="text-xl font-semibold tracking-tight text-white">Booking Summary</h2>
+                            <a href="./car_booking.html"
+                                class="text-xs font-bold text-gray-400 hover:text-white transition-colors">Edit
+                                booking</a>
+                        </div>
+
+                        <!-- Vehicle Metadata Profile Block -->
+                        <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+                            <div
+                                class="w-full sm:w-44 aspect-16/10 bg-[#0a1120] border border-white/5 rounded-xl overflow-hidden shadow-md shrink-0">
+                                <img src="../img/card99.png"
+                                    alt="Tata Nexon Booking Thumbnail"
+                                    class="w-full h-full object-cover filter brightness-95" />
+                            </div>
+
+                            <div class="space-y-3 w-full">
+                                <h3 class="text-2xl font-semibold tracking-tight text-white">Tata Nexon</h3>
+
+                                <div class="space-y-2 text-xs sm:text-sm">
+                                    <div class="flex items-start gap-2.5 text-gray-300">
+                                        <span class="text-gray-400 mt-0.5"><img src="../img/map-pin.png" alt="map pointer"></span>
+                                        <div>
+                                            <p class="text-[10px] uppercase tracking-wider text-gray-500 font-bold">
+                                                Pickup Location</p>
+                                            <p class="font-semibold text-white">Salt Lake , Kolkata</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-4 pt-1">
+                                        <div class="flex items-start gap-2 text-gray-300">
+                                            <span class="text-gray-400 mt-0.5"><img src="../img/calendar(5)1.png" alt="calander" class="h-5 w-5"></span>
+                                            <div>
+                                                <p class="text-[9px] uppercase tracking-wider text-gray-500 font-bold">
+                                                    Pickup Date & time</p>
+                                                <p class="text-xs font-bold text-white whitespace-nowrap">28 May 2026 ,
+                                                    10:00AM</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-2 text-gray-300">
+                                            <span class="text-gray-400 mt-0.5"><img src="../img/calendar(5)1.png" alt="calander" class="h-5 w-5"></span>
+                                            <div>
+                                                <p class="text-[9px] uppercase tracking-wider text-gray-500 font-bold">
+                                                    Return Date & time</p>
+                                                <p class="text-xs font-bold text-white whitespace-nowrap">10 June 2026 ,
+                                                    11:00AM</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Line Item Statement Calculation Breakdown Block -->
+                        <div
+                            class="space-y-3 pt-4 border-t border-white/5 text-xs sm:text-sm font-semibold text-gray-400">
+                            <div class="flex justify-between items-center">
+                                <span>Rental (3 days x ₹100)</span>
+                                <span class="text-[#0082C4] font-semibold">₹4200.00</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Airport Fees</span>
+                                <span class="text-[#0082C4] font-bold">₹50.00</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>Taxes (GST 18%)</span>
+                                <span class="text-[#0082C4] font-bold">₹14.00</span>
+                            </div>
+
+                            <div
+                                class="border-t border-white/20 pt-4 mt-2 flex justify-between items-center text-sm sm:text-base font-black text-white">
+                                <span class="text-xs sm:text-sm font-bold text-gray-200">Estimated Total</span>
+                                <span class="text-lg sm:text-xl font-semibold tracking-tight">₹4264.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT MODULE COLUMN: VERIFICATION CARDS TRACK (Takes 6/12 layout width) -->
+                    <div class="lg:col-span-6 space-y-6 w-full">
+
+                        <!-- MODULE CARD 02: DRIVING LICENSE VERIFICATION LAYER -->
+                        <div
+                            class="bg-transparent rounded-2xl p-4 sm:p-6 border-2 border-[#0082C4]/30 space-y-6 shadow-2xl relative">
+                            <!-- Numerical Branding Accent Identifier -->
+                            <div
+                                class="absolute top-6 right-6 text-3xl font-black text-white/5 tracking-tighter select-none pointer-events-none sm:text-4xl">
+                                02
+                            </div>
+
+                            <div class="space-y-1 max-w-md">
+                                <h2 class="text-xl font-bold tracking-tight text-white flex items-center gap-3">
+                                    <span class="text-xl font-bold text-[#0082C4] lg:hidden">02</span>
+                                    Driving License Verification
+                                </h2>
+                                <p class="text-xs text-gray-400 font-medium">Upload clear images of your valid driving
+                                    license</p>
+                            </div>
+
+                            <!-- Upload Drop Zone Container Grid Matrix -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+
+                                <!-- Upload Panel Front Side Card -->
+                                <div
+                                    class="bg-white text-gray-900 rounded-xl p-5 border border-transparent hover:border-[#0082C4]/40 transition-all flex flex-col justify-between items-center text-center space-y-4 group min-h-55 cursor-pointer shadow-md">
+                                    <div class="space-y-2 flex flex-col items-center">
+                                        <div class="text-gray-500 group-hover:text-[#0082C4] transition-colors">
+                                            <img src="../img/Margin(1).png" alt="margin">
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-gray-800">Click or drag front side</p>
+                                            <p class="text-[10px] text-gray-400 font-medium mt-0.5">PNG, JPG or PDF up
+                                                to 10MB</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Blueprint Mask Graphic Asset Placeholder Preview -->
+                                    <div
+                                        class="w-full aspect-video bg-gray-100 rounded-lg overflow-hidden relative border border-gray-200/60 shadow-inner flex items-center justify-center group-hover:brightness-95 transition-all">
+                                        <div
+                                            class="absolute inset-0 opacity-20 bg-[radial-gradient(#000_1px,transparent_1px)] bg-size-[8px_8px]">
+                                        </div>
+                                        <span
+                                            class="bg-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded shadow-sm text-gray-500 z-10 border border-gray-200/50">Front
+                                            Preview</span>
+                                    </div>
+                                </div>
+
+                                <!-- Upload Panel Back Side Card -->
+                                <div
+                                    class="bg-white text-gray-900 rounded-xl p-5 border border-transparent hover:border-[#0082C4]/40 transition-all flex flex-col justify-between items-center text-center space-y-4 group min-h-55 cursor-pointer shadow-md">
+                                    <div class="space-y-2 flex flex-col items-center">
+                                        <div class="text-gray-500 group-hover:text-[#0082C4] transition-colors">
+                                            <img src="../img/Margin.png" alt="margin">
+                                        </div>
+                                        <div>
+                                            <p class="text-xs font-bold text-gray-800">Click or drag back side</p>
+                                            <p class="text-[10px] text-gray-400 font-medium mt-0.5">Ensure barcode is
+                                                clearly visible</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Blueprint Mask Graphic Asset Placeholder Preview -->
+                                    <div
+                                        class="w-full aspect-video bg-gray-100 rounded-lg overflow-hidden relative border border-gray-200/60 shadow-inner flex items-center justify-center group-hover:brightness-95 transition-all">
+                                        <div
+                                            class="absolute inset-0 opacity-20 bg-[radial-gradient(#000_1px,transparent_1px)] bg-size-[8px_8px]">
+                                        </div>
+                                        <span
+                                            class="bg-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded shadow-sm text-gray-500 z-10 border border-gray-200/50">Back
+                                            Preview</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADD-ONS SELECTION & PAYMENT DETAILS SECTION -->
+        <section class="w-full bg-[#000000] px-4 sm:px-6 lg:px-8 text-white font-sans selection:bg-[#0082C4]/30">
+            <div class="max-w-7xl mx-auto">
+
+                <!-- MAIN ASYMMETRIC GRID SYSTEM -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- LEFT MODULE COLUMN: CONCIERGE & ADD-ONS (Takes 7/12 layout width) -->
+                    <div class="lg:col-span-7 space-y-6 w-full">
+
+                        <!-- CONCIERGE ASSISTANCE HELP BANNER -->
+                        <div
+                            class="bg-[#d2edf9] text-slate-800 rounded-xl p-4 flex items-center gap-4 border border-sky-200/20 max-w-xl shadow-md">
+                            <div
+                                class="shrink-0 w-12 h-12 rounded-full overflow-hidden border-2 border-white/60 shadow-sm">
+                                <img src="../img/assictant.png"
+                                    alt="Concierge Agent Thumbnail" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="space-y-0.5">
+                                <h4 class="text-sm font-extrabold text-[#050b16] tracking-wide">Need assistance?</h4>
+                                <p class="text-xs text-slate-600 font-medium leading-tight">Our concierge is ready to
+                                    help with your booking.</p>
+                            </div>
+                        </div>
+
+                        <!-- ADD-ON SELECTION CARD GRID -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                            <!-- Add-on 1: Premium Coverage -->
+                            <label
+                                class="bg-[#000000] hover:bg-[#0d1627] rounded-xl p-5 border border-white/5 flex flex-col justify-between min-h-42.5 transition-all relative cursor-pointer group shadow-lg select-none">
+                                <div class="flex justify-between items-start gap-4">
+                                    <div
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-white/5 text-[#0082C4] border border-white/5">
+                                        <img src="../img/Container.png" alt="shild">
+                                    </div>
+                                    <input type="checkbox"
+                                        class="w-5 h-5 rounded border-gray-700 bg-gray-900 text-[#0082C4] focus:ring-[#0082C4] focus:ring-offset-gray-900 cursor-pointer accent-[#0082C4]" />
+                                </div>
+                                <div class="space-y-1 mt-4">
+                                    <h4 class="text-sm font-bold text-white tracking-wide">Premium Coverage</h4>
+                                    <p class="text-[11px] text-gray-400 font-normal leading-relaxed">Zero excess on
+                                        damage, glass, and tires. Full roadside assistance included.</p>
+                                </div>
+                                <div class="flex items-baseline justify-between border-t border-white/5 pt-3 mt-3">
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Daily
+                                        price</span>
+                                    <span class="text-base font-bold text-white">₹500.00</span>
+                                </div>
+                            </label>
+
+                            <!-- Add-on 2: Child Safety Seat -->
+                            <label
+                                class="bg-[#000000] hover:bg-[#0d1627] rounded-xl p-5 border border-white/5 flex flex-col justify-between min-h-42.5 transition-all relative cursor-pointer group shadow-lg select-none">
+                                <div class="flex justify-between items-start gap-4">
+                                    <div
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-white/5 text-[#0082C4] border border-white/5">
+                                        <img src="../img/Container(1).png" alt="child">
+                                    </div>
+                                    <input type="checkbox"
+                                        class="w-5 h-5 rounded border-gray-700 bg-gray-900 text-[#0082C4] focus:ring-[#0082C4] focus:ring-offset-gray-900 cursor-pointer accent-[#0082C4]" />
+                                </div>
+                                <div class="space-y-1 mt-4">
+                                    <h4 class="text-sm font-bold text-white tracking-wide">Child Safety Seat</h4>
+                                    <p class="text-[11px] text-gray-400 font-normal leading-relaxed">ISOFIX compatible
+                                        premium seats for ages 0-4 years old.</p>
+                                </div>
+                                <div class="flex items-baseline justify-between border-t border-white/5 pt-3 mt-3">
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Per
+                                        rental</span>
+                                    <span class="text-base font-bold text-white">₹680.00</span>
+                                </div>
+                            </label>
+
+                            <!-- Add-on 3: Additional Driver -->
+                            <label
+                                class="bg-[#000000] hover:bg-[#0d1627] rounded-xl p-5 border border-white/5 flex flex-col justify-between min-h-42.5 transition-all relative cursor-pointer group shadow-lg select-none">
+                                <div class="flex justify-between items-start gap-4">
+                                    <div
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-white/5 text-[#0082C4] border border-white/5">
+                                        <img src="../img/Container(2).png" alt="people">
+                                    </div>
+                                    <input type="checkbox"
+                                        class="w-5 h-5 rounded border-gray-700 bg-gray-900 text-[#0082C4] focus:ring-[#0082C4] focus:ring-offset-gray-900 cursor-pointer accent-[#0082C4]" />
+                                </div>
+                                <div class="space-y-1 mt-4">
+                                    <h4 class="text-sm font-bold text-white tracking-wide">Additional Driver</h4>
+                                    <p class="text-[11px] text-gray-400 font-normal leading-relaxed">Share the drive
+                                        with a friend or colleague. Must provide license at pickup.</p>
+                                </div>
+                                <div class="flex items-baseline justify-between border-t border-white/5 pt-3 mt-3">
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Daily
+                                        price</span>
+                                    <span class="text-base font-bold text-white">₹750.00</span>
+                                </div>
+                            </label>
+
+                            <!-- Add-on 4: 4G Wi-Fi Hotspot -->
+                            <label
+                                class="bg-[#000000] hover:bg-[#0d1627] rounded-xl p-5 border border-white/5 flex flex-col justify-between min-h-42.5 transition-all relative cursor-pointer group shadow-lg select-none">
+                                <div class="flex justify-between items-start gap-4">
+                                    <div
+                                        class="flex items-center justify-center w-8 h-8 rounded-full bg-white/5 text-[#0082C4] border border-white/5">
+                                        <img src="../img/Container(3).png" alt="wifi">
+                                    </div>
+                                    <input type="checkbox"
+                                        class="w-5 h-5 rounded border-gray-700 bg-gray-900 text-[#0082C4] focus:ring-[#0082C4] focus:ring-offset-gray-900 cursor-pointer accent-[#0082C4]" />
+                                </div>
+                                <div class="space-y-1 mt-4">
+                                    <h4 class="text-sm font-bold text-white tracking-wide">4G Wi-Fi Hotspot</h4>
+                                    <p class="text-[11px] text-gray-400 font-normal leading-relaxed">Unlimited data for
+                                        up to 5 devices throughout your rental period.</p>
+                                </div>
+                                <div class="flex items-baseline justify-between border-t border-white/5 pt-3 mt-3">
+                                    <span class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Daily
+                                        price</span>
+                                    <span class="text-base font-bold text-white">₹450.00</span>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <!-- RIGHT MODULE COLUMN: SECURE PAYMENT GATEWAY CARD (Takes 5/12 width) -->
+                    <div class="lg:col-span-5 space-y-5 w-full">
+
+                        <!-- MAIN GATEWAY PANEL FRAME -->
+                        <div
+                            class="bg-[#000000] rounded-2xl p-6 sm:p-8 border-2 border-[#0082C4]/30 space-y-6 shadow-2xl relative">
+
+                            <!-- Section Identifier Label Block -->
+                            <div class="flex items-start justify-between">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-3">
+                                        <span class="text-2xl font-black text-[#0082C4] tracking-tight">03</span>
+                                        <h2 class="text-xl font-bold tracking-tight text-white">Payment Details</h2>
+                                    </div>
+
+                                    <!-- Card Badge Network Group -->
+                                    <div class="flex items-center gap-2 text-[10px] text-gray-400 font-medium pt-1">
+                                        <span>We accept</span>
+                                        <div
+                                            class="flex items-center gap-1 bg-white/5 p-1 rounded border border-white/5">
+
+                                            <img src="../img/Vector78.jpg" alt="visa">
+                                            <img src="../img/Group168.jpg" alt="group">
+                                            <img src="../img/Group.jpg" alt="group">
+                                    
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FORM INPUTS WRAPPER -->
+                            <form class="space-y-4" onsubmit="event.preventDefault();">
+
+                                <!-- Input 1: Card Number -->
+                                <div class="space-y-1.5">
+                                    <label class="block text-xs font-bold text-gray-300 tracking-wide uppercase">Card
+                                        Number</label>
+                                    <div class="relative">
+                                        <span
+                                            class="absolute inset-y-0 left-4 flex items-center text-gray-500"><img src="../img/credit-card.png" alt="card"></span>
+                                        <input type="text" placeholder="0000 0000 0000 0000"
+                                            class="w-full bg-[#f0f0f2] text-gray-900 placeholder-gray-400 font-mono text-sm rounded-xl py-3.5 pl-11 pr-4 font-bold border-none focus:outline-none focus:ring-2 focus:ring-[#0082C4] shadow-inner transition-all" />
+                                    </div>
+                                </div>
+
+                                <!-- Double Input Fields Matrix Grid -->
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+
+                                    <!-- Input 2: Cardholder Name -->
+                                    <div class="space-y-1.5 sm:col-span-6">
+                                        <label
+                                            class="block text-xs font-bold text-gray-300 tracking-wide uppercase">Card
+                                            holder Name</label>
+                                        <input type="text" 
+                                            class="w-full bg-[#f0f0f2] text-gray-900 placeholder-gray-400 text-sm rounded-xl py-3.5 px-4 font-bold border-none focus:outline-none focus:ring-2 focus:ring-[#0082C4] shadow-inner transition-all" />
+                                    </div>
+
+                                    <!-- Input 3: Expiry Date -->
+                                    <div class="space-y-1.5 sm:col-span-3">
+                                        <label
+                                            class="block text-xs font-bold text-gray-300 tracking-wide uppercase">Expiry</label>
+                                        <input type="text" placeholder="MM/YY"
+                                            class="w-full bg-[#f0f0f2] text-gray-900 placeholder-gray-400 text-sm rounded-xl py-3.5 px-4 font-bold text-center border-none focus:outline-none focus:ring-2 focus:ring-[#0082C4] shadow-inner transition-all" />
+                                    </div>
+
+                                    <!-- Input 4: CVC Code -->
+                                    <div class="space-y-1.5 sm:col-span-3">
+                                        <label
+                                            class="block text-xs font-bold text-gray-300 tracking-wide uppercase">CVC</label>
+                                        <input type="password" maxLength="3" placeholder="•••"
+                                            class="w-full bg-[#f0f0f2] text-gray-900 placeholder-gray-400 text-sm rounded-xl py-3.5 px-4 font-bold text-center border-none focus:outline-none focus:ring-2 focus:ring-[#0082C4] shadow-inner transition-all" />
+                                    </div>
+
+                                </div>
+
+                                <!-- CRYPTOGRAPHIC SSL ENCRYPTION STATEMENT BANNER -->
+                                <div
+                                    class="bg-emerald-900/40 border border-emerald-500/20 text-emerald-400 rounded-xl p-3.5 flex items-start gap-3 mt-2">
+                                    <span class="text-emerald-400 text-base mt-0.5 select-none"><img src="../img/Vector76.png" alt="secour"></span>
+                                    <div class="space-y-0.5">
+                                        <p class="text-xs font-extrabold text-white leading-none">Your Payment
+                                            Information is Secure</p>
+                                        <p class="text-[10px] text-emerald-400/80 font-medium leading-relaxed">We use
+                                            256-bit SSL encryption to protect your data</p>
+                                    </div>
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                        <!-- OUTSIDE CTA FOR PROCESSING STAGE -->
+                        <button
+                            class="w-full bg-[#0082C4] hover:bg-[#0074b0] text-white font-bold text-sm sm:text-base py-4 rounded-xl transition-all shadow-lg shadow-sky-500/10 cursor-pointer tracking-wide flex items-center justify-center gap-2">
+                            Continue to Payment
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+    </main>
+    <!-- main part end -->
+
+    <!-- footer part start -->
+    <footer class="bg-[#000000] text-gray-400 text-xs font-semibold font-sans relative overflow-hidden">
+
+        <div class="absolute bottom-0 left-1/2 
+              w-300 h-40 bg-[#0080B4] 
+              opacity-15 blur-3xl 
+              rounded-full -translate-x-1/2 my-15">
+        </div>
+
+        <div class=" w-full px-6 md:px-8 lg:px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-6  relative z-10">
+
+            <div class="flex flex-col space-y-8">
+                <a href="#" class="text-white text-2xl font-black tracking-wider flex items-center gap-1">
+                    <img src="../img/logo.png" alt="SnapCars" class="w-30 h-15">
+                </a>
+                <p class="text-gray-400 leading-relaxed max-w-xs">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas diam nisi, commodo quis orci
+                    quis, iaculis porta felis.
+                </p>
+            </div>
+
+
+            <div class="flex flex-col space-y-6 pl-0 md:pl-0 lg:pl-20">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Quick Link</h3>
+                <ul class="space-y-3">
+                    <li><a href="../index.html" class="hover:text-white transition-colors text-xs">Home</a></li>
+                    <li><a href="./cars.html" class="hover:text-white transition-colors text-xs">Cars</a></li>
+                    <li><a href="./my_booking.html" class="hover:text-white transition-colors text-xs whitespace-nowrap">My booking</a>
+                    </li>
+                    <li><a href="./contact.html" class="hover:text-white transition-colors text-xs">Contact</a></li>
+                    <li><a href="./about.html" class="hover:text-white transition-colors text-xs">About</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Contact Us</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <img src="../img/typcn_location.png" alt="location" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs leading-relaxed whitespace-nowrap">45 Park Street,<br
+                                class="hidden md:block lg:hidden"> Kolkata - 700016</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/ic_baseline-phone.png" alt="phone" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">+91 9123456789</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/mingcute_mail-line.png" alt="mail" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">first@lane.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Follow Us</h3>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://www.facebook.com/" class="duration-300">
+                        <img src="./img/uil_facebook.png" alt="facebook" class="h-6 w-6">
+                    </a>
+                    <a href="https://x.com/" class="duration-300">
+                        <img src="./img/Vector2.png" alt="twitter" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.linkedin.com/" class="duration-300">
+                        <img src="./img/Vector(1).png" alt="linkedin" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.instagram.com/" class="duration-300">
+                        <img src="./img/Vector(2).png" alt="insta" class="h-6 w-6">
+                    </a>
+                </div>
+
+                <form class="flex gap-2">
+                    <div class="relative max-w-sm">
+                        <input type="email" placeholder="Join Our newsletter"
+                            class="w-full bg-[#111827] border border-white/10 rounded-lg py-2.5 px-4 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-all" />
+                    </div>
+                    <button type="submit"
+                        class="px-3 py-2.5 bg-[#0080B4] text-white font-medium text-xs rounded-lg hover:bg-sky-500 transition-colors duration-300 shadow-lg">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-[#0080B4] flex justify-between px-6 md:px-8 lg:px-6">
+            <div class="text-white text-center py-4 text-xs">
+                &copy; 2026 <a href="#">SnapCars. </a> All rights reserved.
+            </div>
+            <div class="text-white text-center py-4 text-xs flex gap-2">
+                <a href="./html/privacy_policy.html" class="flex whitespace-nowrap gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Privacy Policy</a>
+                <a href="./html/about.html#blog" class="flex gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Blogs</a>
+            </div>
+        </div>
+    </footer>
+    <!-- footer part end -->
+
+</body>
+
+</html>

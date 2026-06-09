@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+
+    <!-- title img -->
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+
+
+    
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org/", 
+  "@type": "BreadcrumbList", 
+  "itemListElement": [{
+    "@type": "ListItem", 
+    "position": 1, 
+    "name": "HOME PAGE:",
+    "item": "https://www.snapcars.in/"  
+  },{
+    "@type": "ListItem", 
+    "position": 2, 
+    "name": "ABOUT-US PAGE:",
+    "item": "https://www.snapcars.in/about-us/"  
+  }]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/", 
+  "@type": "BreadcrumbList", 
+  "itemListElement": [{
+    "@type": "ListItem", 
+    "position": 1, 
+    "name": "HOME PAGE:",
+    "item": "https://www.snapcars.in/"  
+  },{
+    "@type": "ListItem", 
+    "position": 2, 
+    "name": "CONTACT PAGE:",
+    "item": "https://www.snapcars.in/contact/"  
+  }]
+}
+</script>
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "How can I book a car?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can easily book a car through the SnapCars website by selecting your location, pickup date, return date, and preferred vehicle, then clicking the 'Book Now' button."
+    }
+  },{
+    "@type": "Question",
+    "name": "What documents are required?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, you need these documents to book or rent a car:
+Valid Driving License, Government ID proof (Aadhaar, PAN, Passport, Voter ID),
+Address proof (sometimes required), Credit/Debit card for security deposit, Passport & Visa for international travelers."
+    }
+  },{
+    "@type": "Question",
+    "name": "Can I cancel my booking?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, SnapCars allows booking cancellations up to 24–48 hours before the pickup time. 
+Cancellation and refund policies may apply, while late cancellations or no-shows could incur additional charges."
+    }
+  },{
+    "@type": "Question",
+    "name": "Is fuel included in the rental price?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fuel charges are generally not included in the rental price unless specifically mentioned during booking."
+    }
+  },{
+    "@type": "Question",
+    "name": "Do you provide doorstep delivery?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, SnapCars provides doorstep delivery and pickup services for added convenience. Cars can be delivered to your preferred location, including homes, offices, hotels, and airports, depending on service availability."
+    }
+  }]
+}
+</script>
+
+
+</head>
+
+<body>
+    <!-- header part start -->
+    <header>
+        <!-- NAVBAR -->
+        <nav class="bg-black fixed z-50 w-full shadow-lg shadow-white/10">
+            <div class="mx-6 sm:mx-6 md:mx-6 lg:mx-6 xl:mx-6 ">
+
+                <div class="flex items-center justify-between h-16">
+
+                    <!-- LEFT: LOGO -->
+                    <div class="logo">
+                        <a href="#Home">
+                            <img src="../img/logo.png" alt="logo" class="h-12 w-auto object-contain">
+                        </a>
+                    </div>
+
+                    <!-- CENTER: MENU -->
+                    <div class="hidden md:flex space-x-8 text-[11px]">
+                        <a href="../index.html" class="text-gray-300 hover:text-white">Home</a>
+                        <a href="./cars.html" class="text-gray-300 hover:text-white">Cars</a>
+                        <a href="./my_booking.html" class="text-gray-300 hover:text-white">My
+                            Booking</a>
+                        <a href="#" class="text-[#0080B4] border-b-2 border-[#0080B4] pb-1">Contact</a>
+                        <a href="./about.html" class="text-gray-300 hover:text-white">About</a>
+                    </div>
+
+                    <!-- RIGHT: ACTIONS -->
+                    <div class="hidden md:flex items-center space-x-4 pr-2">
+
+                        <!-- SEARCH ICON -->
+                        <button class="text-white text-lg">
+                            <img src="../img/search.png" alt="Search" class="h-6 w-6">
+                        </button>
+
+                        <!-- LOGIN -->
+                        <a href="#"
+                            class="border border-white text-white px-4 py-2 rounded-md hover:bg-white hover:text-black transition text-[11px]">
+                            Log In
+                        </a>
+
+                        <!-- SIGN UP -->
+                        <a href="#"
+                            class="bg-white text-black px-4 py-2 rounded-md hover:bg-gray-200 transition text-[11px] shadow-lg shadow-white/20">
+                            Sign Up
+                        </a>
+                    </div>
+
+                    <!-- MOBILE MENU BUTTON -->
+                    <div class="md:hidden">
+                        <button id="menu-btn" class="text-white text-2xl">
+                            ☰
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MOBILE MENU -->
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-3 bg-black">
+                <a href="#" class="block text-[#0080B4]">Home</a>
+                <a href="#" class="block text-gray-300">Cars</a>
+                <a href="#" class="block text-gray-300">My Booking</a>
+                <a href="#" class="block text-gray-300">Contact</a>
+                <a href="#" class="block text-gray-300">About</a>
+
+                <div class="pt-3 space-y-2">
+                    <a href="#" class="block border border-white text-white text-center py-2 rounded-md">Log In</a>
+                    <a href="#" class="block bg-white text-black text-center py-2 rounded-md">Sign Up</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- TOGGLE SCRIPT -->
+        <script>
+            const btn = document.getElementById('menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        </script>
+        
+    </header>
+    <!-- header part end -->
+
+    <!-- main part start -->
+    <main>
+        <section
+            class="w-full min-h-100 lg:min-h-120 bg-[#060A12] relative overflow-hidden flex items-center  py-12 ">
+
+            <img src="../img/banner_img.png"
+                alt="Decorative background asset"
+                class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-0 bg-cover"
+                loading="lazy"/>
+
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 items-center gap-8 relative z-10">
+
+                <div
+                    class="col-span-1 md:col-span-6 lg:col-span-5 flex flex-col space-y-4 text-left order-2 md:order-1">
+
+                    <span class="text-sm font-semibold tracking-wider text-[#0082C4] ">
+                        Contact Us
+                    </span>
+
+                    <h1
+                        class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.15] tracking-tight">
+                        We're here to <br class="hidden sm:inline" />
+                        <span class="text-[#0082C4]">help you</span>
+                    </h1>
+
+                    <p class="text-[11px] sm:text-[11px] text-white font-medium leading-relaxed max-w-sm">
+                        Have questions about cars or services ? <br />
+                        Our team is ready to assist you.
+                    </p>
+
+                </div>
+
+                <!-- <div
+                    class="col-span-1 md:col-span-6 lg:col-span-7 relative flex items-center justify-center md:justify-end order-1 md:order-2 h-65 sm:h-87.5 md:h-full min-h-70">
+
+                    <img src="../img/banner_img.png"
+                        alt="Snap Cars Premium Fleet Showpiece"
+                        class="w-full max-w-105 sm:max-w-135 lg:max-w-full object-contain relative z-10 drop-shadow-[0_20px_30px_rgba(0,130,196,0.15)] filter brightness-[0.85] contrast-[1.1]" />
+
+                    <div
+                        class="absolute bottom-2 left-1/4 right-0 h-8 bg-linear-to-t from-[#060A12] to-transparent z-20">
+                    </div>
+
+                </div> -->
+
+            </div>
+        </section>
+
+        <div class="w-full bg-[#000000] py-4 px-4 sm:px-6 lg:px-8 font-sans">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div
+                    class="bg-linear-to-b from-[#000000] border border-cyan-500/20 rounded-xl p-6 flex flex-col justify-between shadow-xl min-h-55 relative overflow-hidden">
+
+                    <!-- GLOW -->
+                        <div
+                            class="absolute left-0 top-1/2 -translate-x-1 w-full h-1/2 bg-[#004a68] opacity-40 blur-2xl">
+                        </div>
+
+                    <div class="space-y-4">
+                        <div
+                            class="w-12 h-12 bg-linear-to-br from-[#0c2445] to-[#07162c] border border-cyan-500/30 rounded-xl flex items-center justify-center shadow-md">
+                            <img src="../img/boxicons_location-filled.png" alt="map">
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-xl font-semibold text-white tracking-wide">Our Location</h3>
+                            <p class="text-xs text-gray-400 font-normal leading-relaxed">
+                                6th Avenue, Kolkata - 700001 <br />
+                                West Bengal, India
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 relative">
+                        <a href="#"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-500 hover:text-cyan-400 transition-colors group">
+                            View on Map
+                            <img src="../img/weui_arrow-filled.png" alt="cerser" class="h-4 w-3 transform group-hover:translate-x-0.5 transition-transform" fill="none">
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-linear-to-b from-[#000000] border border-cyan-500/20 rounded-xl p-6 flex flex-col justify-between shadow-xl min-h-55 relative overflow-hidden">
+
+                    <!-- GLOW -->
+                        <div
+                            class="absolute left-0 top-1/2 -translate-x-1 w-full h-1/2 bg-[#004a68] opacity-40 blur-2xl">
+                        </div>
+                    <div class="space-y-4">
+                        <div
+                            class="w-12 h-12 bg-linear-to-br from-[#0c2445] to-[#07162c] border border-cyan-500/30 rounded-xl flex items-center justify-center shadow-md">
+                            <img src="../img/ic_baseline-phone.png" alt="phone">
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-xl font-semibold text-white tracking-wide">Phone Number</h3>
+                            <p class="text-xs text-gray-400 font-normal leading-relaxed tracking-wider">
+                                +91 4567930098 <br />
+                                033 23456987
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 relative">
+                        <a href="#"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-500 hover:text-cyan-400 transition-colors group">
+                            Call Us Now
+                            <img src="../img/weui_arrow-filled.png" alt="cerser" class="h-4 w-3 transform group-hover:translate-x-0.5 transition-transform" fill="none">
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-linear-to-b from-[#000000] border border-cyan-500/20 rounded-xl p-6 flex flex-col justify-between shadow-xl min-h-55 relative overflow-hidden">
+
+                    <!-- GLOW -->
+                        <div
+                            class="absolute left-0 top-1/2 -translate-x-1 w-full h-1/2 bg-[#004a68] opacity-40 blur-2xl">
+                        </div>
+                    <div class="space-y-4">
+                        <div
+                            class="w-12 h-12 bg-linear-to-br from-[#0c2445] to-[#07162c] border border-cyan-500/30 rounded-xl flex items-center justify-center shadow-md">
+                            <img src="../img/line-md_email.png" alt="email">
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-xl font-semibold text-white tracking-wide">Email Address</h3>
+                            <p class="text-xs text-gray-400 font-normal leading-relaxed">
+                                info@snapcars.com <br />
+                                support@snapcars.com
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 relative">
+                        <a href="#"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-500 hover:text-cyan-400 transition-colors group">
+                            Send Email
+                            <img src="../img/weui_arrow-filled.png" alt="cerser" class="h-4 w-3 transform group-hover:translate-x-0.5 transition-transform" fill="none">
+                        </a>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-linear-to-b from-[#000000]  border border-cyan-500/20 rounded-xl p-6 flex flex-col justify-between shadow-xl min-h-55 relative overflow-hidden">
+
+                    <!-- GLOW -->
+                        <div
+                            class="absolute left-0 top-1/2 -translate-x-1 w-full h-1/2 bg-[#004a68] opacity-40 blur-2xl">
+                        </div>
+                    <div class="space-y-4">
+                        <div
+                            class="w-12 h-12 bg-linear-to-br from-[#0c2445] to-[#07162c] border border-cyan-500/30 rounded-xl flex items-center justify-center shadow-md">
+                            <img src="../img/tdesign_time-filled.png" alt="clock">
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="text-xl font-semibold text-white tracking-wide">Working Hours</h3>
+                            <p class="text-xs text-gray-400 font-normal leading-relaxed">
+                                Mon - Sat: 8:00 AM - 10:00 PM <br />
+                                Sun: 9:00 AM - 8:00 PM
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 relative">
+                        <a href="#"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-500 hover:text-cyan-400 transition-colors group">
+                            View on Map
+                            <img src="../img/weui_arrow-filled.png" alt="cerser" class="h-4 w-3 transform group-hover:translate-x-0.5 transition-transform" fill="none">
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CONTACT US FORM & SOCIAL CHANNELS SECTION -->
+        <div class="w-full bg-[#000000] py-4 px-4 sm:px-6 lg:px-8 text-white font-sans">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                <!-- LEFT PANEL: "Send us a message" FORM BLOCK (Takes 7/12 width on large desktops) -->
+                <div
+                    class="lg:col-span-7 bg-[#000000] border border-[#0080B44D] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+                    <div class="space-y-6">
+                        <!-- Section Header -->
+                        <div class="space-y-1.5">
+                            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Send us a message</h2>
+                            <p class="text-xs sm:text-sm text-gray-400 font-normal">
+                                Fill out the form and our team will get back to you as soon as possible
+                            </p>
+                        </div>
+
+                        <!-- Inputs Form Grid -->
+                        <form class="space-y-4" onsubmit="event.preventDefault();">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Your Name -->
+                                <input type="text" placeholder="Your Name"
+                                    class="w-full bg-black/40 border border-white/40 rounded-xl px-4 py-3 text-sm placeholder-gray-500 text-white focus:outline-none focus:border-cyan-500/50 transition-colors" />
+                                <!-- Your Email -->
+                                <input type="email" placeholder="Your Email"
+                                    class="w-full bg-black/40 border border-white/40 rounded-xl px-4 py-3 text-sm placeholder-gray-500 text-white focus:outline-none focus:border-cyan-500/50 transition-colors" />
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Phone Number -->
+                                <input type="tel" placeholder="Phone Number"
+                                    class="w-full bg-black/40 border border-white/40 rounded-xl px-4 py-3 text-sm placeholder-gray-500 text-white focus:outline-none focus:border-cyan-500/50 transition-colors" />
+                                <!-- Subject Custom Dropdown Menu Container -->
+                                <div class="relative">
+                                    <select
+                                        class="w-full appearance-none bg-black border border-white/40 rounded-xl px-4 py-3 text-sm text-white/40 focus:outline-none focus:border-cyan-500/50 transition-colors cursor-pointer">
+                                        <option value=" disabled selected">Subject</option>
+                                        <option value="booking">Booking Query</option>
+                                        <option value="support">Technical Support</option>
+                                        <option value="feedback">General Feedback</option>
+                                    </select>
+                                    <div
+                                        class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-gray-400">
+                                        <img src="../img/chevron-down.png" alt="carser" class="h-4 w-4">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Message Body Input Block -->
+                            <div>
+                                <textarea rows="5" placeholder="Your message"
+                                    class="w-full bg-black/40 border border-white/40 rounded-xl p-4 text-sm placeholder-gray-500 text-white focus:outline-none focus:border-cyan-500/50 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <!-- Privacy Acceptance & Action Submission Layer -->
+                            <div
+                                class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
+                                <!-- Privacy Checkbox Indicator -->
+                                <label class="flex items-center gap-3 cursor-pointer group select-none">
+                                    <input type="checkbox" class="hidden peer" />
+                                    <div
+                                        class="w-4 h-4 rounded border border-cyan-500/30 bg-black/20 flex items-center justify-center peer-checked:bg-cyan-500 peer-checked:border-cyan-500 transition-all">
+                                    </div>
+                                    <span class="text-xs text-gray-400 font-medium">
+                                        I agree to the <a href="./privacy_policy.html" class="text-cyan-500 hover:underline">Privacy
+                                        Policy</a>.
+                                    </span>
+                                </label>
+
+                                <!-- Send Message Button Layer -->
+                                <button type="submit"
+                                    class="w-full sm:w-auto bg-[#0082C4] hover:bg-[#0072ad] text-white text-xs sm:text-sm font-semibold px-8 py-3.5 rounded-xl transition-colors inline-flex items-center justify-center gap-2 shadow-lg shadow-sky-500/10 cursor-pointer">
+                                    Send Message
+                                    <img src="../img/tabler_send.png" alt="tabler" class="h-4 w-4">
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL: "Get in touch instantly" MEDIA CHANNELS (Takes 5/12 width) -->
+                <div
+                    class="lg:col-span-5 bg-[#000000] border border-[#0080B44D] rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+                    <div class="space-y-6">
+                        <!-- Section Header -->
+                        <div class="space-y-1.5">
+                            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Get in touch instantly</h2>
+                            <p class="text-xs sm:text-sm text-gray-400 font-normal">
+                                Reach out to us through our social channels
+                            </p>
+                        </div>
+
+                        <!-- Social Channels Stack List -->
+                        <div class="space-y-4">
+
+                            <!-- WhatsApp Link -->
+                            <a href="#"
+                                class="flex items-center justify-between p-1 rounded-xl hover:bg-white/5 transition-colors group">
+                                <div class="flex items-center gap-4">
+                                    <img src="../img/Rectangle99.png"
+                                        alt="WhatsApp Icon" class="w-10 h-10 object-contain" />
+                                    <div>
+                                        <h4 class="text-sm font-bold text-white tracking-wide">WhatsApp</h4>
+                                        <p class="text-xs text-gray-400 font-medium">Chat with us on WhatsApp</p>
+                                    </div>
+                                </div>
+                                <img src="../img/weui_arrow-outlined.png" alt="right arrow">
+                            </a>
+
+                            <!-- Facebook Link -->
+                            <a href="#"
+                                class="flex items-center justify-between p-1 rounded-xl hover:bg-white/5 transition-colors group">
+                                <div class="flex items-center gap-4">
+                                    <img src="../img/Rectangle99(1).png"
+                                        alt="Facebook Icon" class="w-10 h-10 object-contain" />
+                                    <div>
+                                        <h4 class="text-sm font-bold text-white tracking-wide">facebook</h4>
+                                        <p class="text-xs text-gray-400 font-medium">Message us on Facebook</p>
+                                    </div>
+                                </div>
+                                <img src="../img/weui_arrow-outlined.png" alt="right arrow">
+                            </a>
+
+                            <!-- Instagram Link -->
+                            <a href="#"
+                                class="flex items-center justify-between p-1 rounded-xl hover:bg-white/5 transition-colors group">
+                                <div class="flex items-center gap-4">
+                                    <!-- Inline simulated clean Instagram gradient svg box -->
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-linear-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] flex items-center justify-center">
+                                        <img src="../img/Rectangle99(2).png" alt="imstagram">
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-white tracking-wide">Instagram</h4>
+                                        <p class="text-xs text-gray-400 font-medium">Send us a DM on Instagram</p>
+                                    </div>
+                                </div>
+                                <img src="../img/weui_arrow-outlined.png" alt="right arrow">
+                            </a>
+
+                            <!-- Live Chat Link -->
+                            <a href="#"
+                                class="flex items-center justify-between p-1 rounded-xl hover:bg-white/5 transition-colors group">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-linear-to-b from-sky-400 to-sky-600 flex items-center justify-center">
+                                        <img src="../img/Rectangle99(3).png" alt="live chat">
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-bold text-white tracking-wide">Live Chat</h4>
+                                        <p class="text-xs text-gray-400 font-medium">Chat Live with support team</p>
+                                    </div>
+                                </div>
+                                <img src="../img/weui_arrow-outlined.png" alt="right arrow">
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM BANNER MODULE: 24/7 Customer Support Banner -->
+                    <div
+                        class="mt-4 bg-linear-to-r from-[#07162c] to-[#030a14] border border-cyan-500/20 rounded-xl p-2 flex items-center gap-4 shadow-inner">
+                        <div
+                            class="w-12 h-12 bg-linear-to-br from-[#0c2445] to-[#07162c] border border-cyan-500/30 rounded-xl flex items-center justify-center shrink-0 shadow-md">
+                            <img src="../img/material-symbols_support-agent.png" alt="call center" class="w-8 h-8">
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white tracking-wide">24/7 Customer Support</h4>
+                            <p class="text-[11px] text-gray-400 leading-normal font-medium">
+                                Our support team is available 24/7 to assist you with your booking query.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FIND US ON MAP SECTION -->
+        <section class="w-full bg-[#000000] py-12 px-4 sm:px-6 lg:px-8 text-white font-sans">
+            <div class="max-w-7xl mx-auto space-y-6">
+
+                <!-- HEADER SECTION -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div class="space-y-1">
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Find us on map</h2>
+                        <p class="text-xs sm:text-sm text-gray-400 font-normal">
+                            Visit our office or find our nearest rental location
+                        </p>
+                    </div>
+
+                    <!-- Get Direction Button -->
+                    <div class="shrink-0">
+                        <a href="#"
+                            class="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white/40 bg-transparent text-xs sm:text-sm text-white font-medium px-5 py-2.5 rounded-xl transition-all group">
+                            Get Direction
+                            <img src="../img/weui_arrow-outlined.png" alt="right arrow">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MAP CONTAINER INTERACTION LAYER -->
+                <div
+                    class="relative w-full h-87.5 sm:h-112.5 lg:h-130 rounded-2xl overflow-hidden border border-white/5 ">
+
+                    <!-- Note: In production, replace this backdrop with a dark-styled Mapbox/Google Maps instance -->
+                    <div class="absolute inset-0 bg-cover bg-center opacity-85 select-none pointer-events-none"
+                        style="background-image: url('../img/Rectangle100.png'); ">
+                    </div>
+
+                    <!-- MAP INTERACTION BLOCK / AMBIENT TINTH -->
+                    <div
+                        class="absolute inset-0 bg-linear-to-t from-[#050b16]/40 via-transparent to-transparent pointer-events-none">
+                    </div>
+
+                    <!-- Pin 1: Park Street Main Office -->
+                    <div
+                        class="absolute top-[55%] left-[30%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 z-10 scale-[0.85] sm:scale-100">
+                        <!-- Marker Node -->
+                        <div class="relative flex items-center justify-center">
+                            <span class="absolute inline-flex h-6 w-6 rounded-full bg-red-500/30 animate-ping"></span>
+                            <img src="../img/tdesign_location-filled.png" alt="location" class="w-8 h-8">
+                        </div>
+                        <!-- Tooltip Card Info Window -->
+                        <div
+                            class="bg-black/80 backdrop-blur-md border border-cyan-500/30 rounded-lg p-2.5 shadow-xl text-left min-w-40">
+                            <h4 class="text-xs font-bold text-white tracking-wide">SNAP CARS Office</h4>
+                            <p class="text-[10px] text-gray-400 font-medium">45 Park Street, Kolkata - 700016</p>
+                        </div>
+                    </div>
+
+                    <!-- Pin 2: Sector V Tech Hub Location -->
+                    <div
+                        class="absolute top-[75%] left-[53%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 z-10 scale-[0.85] sm:scale-100">
+                        <div class="relative flex items-center justify-center">
+                            <span class="absolute inline-flex h-6 w-6 rounded-full bg-red-500/30 animate-ping"></span>
+                            <img src="../img/tdesign_location-filled.png" alt="location" class="w-8 h-8">
+                        </div>
+                        <div
+                            class="bg-black/80 backdrop-blur-md border border-cyan-500/30 rounded-lg p-2.5 shadow-xl text-left min-w-40">
+                            <h4 class="text-xs font-bold text-white tracking-wide">SNAP CARS Office</h4>
+                            <p class="text-[10px] text-gray-400 font-medium">Sector V, Kolkata - 700016</p>
+                        </div>
+                    </div>
+
+                    <!-- Pin 3: Rajarhat Node Location -->
+                    <div
+                        class="absolute top-[38%] left-[70%] -translate-x-1/2 -translate-y-1/2 flex items-center gap-3 z-10 scale-[0.85] sm:scale-100">
+                        <div class="relative flex items-center justify-center">
+                            <span class="absolute inline-flex h-6 w-6 rounded-full bg-red-500/30 animate-ping"></span>
+                            <img src="../img/tdesign_location-filled.png" alt="location" class="w-8 h-8">
+                        </div>
+                        <div
+                            class="bg-black/80 backdrop-blur-md border border-cyan-500/30 rounded-lg p-2.5 shadow-xl text-left min-w-40">
+                            <h4 class="text-xs font-bold text-white tracking-wide">SNAP CARS Office</h4>
+                            <p class="text-[10px] text-gray-400 font-medium">Rajarhat, Kolkata - 700016</p>
+                        </div>
+                    </div>
+
+                    <!-- UI CONTROLS WINDOW (Zoom +/- Buttons) -->
+                    <div
+                        class="absolute bottom-6 right-6 flex flex-col bg-black/80 backdrop-blur-md border border-white/10 rounded-xl overflow-hidden shadow-2xl z-20">
+                        <button
+                            class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 transition-colors text-lg font-semibold border-b border-white/5 cursor-pointer">+</button>
+                        <button
+                            class="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5 transition-colors text-lg font-semibold cursor-pointer">−</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FREQUENTLY ASKED QUESTIONS (FAQ) SECTION -->
+        <section class="w-full bg-[#050b16] py-16 px-4 sm:px-6 lg:px-8 text-white font-sans">
+            <div class="max-w-4xl mx-auto space-y-10">
+
+                <!-- SECTION TITLE & SUBTITLE -->
+                <div class="text-center space-y-2">
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Frequently Asked Question</h2>
+                    <p class="text-xs sm:text-sm text-gray-400 font-normal tracking-wide">
+                        Everything you need to know
+                    </p>
+                </div>
+
+                <!-- ACCORDION STACK Container -->
+                <div class="space-y-4">
+
+                    <!-- FAQ Item 1 -->
+                    <details
+                        class="group bg-linear-to-b from-[#07162c] to-[#01070e] border border-cyan-500/10 rounded-xl transition-all duration-300">
+                        <summary
+                            class="flex items-center justify-between p-5 md:p-6 text-sm sm:text-base font-medium text-white tracking-wide cursor-pointer list-none select-none">
+                            <span>How can I book a car?</span>
+                            <span class="text-gray-400 group-open:rotate-180 transition-transform duration-300">
+                                <img src="../img/chevron-down.png" alt="cosour down">
+                            </span>
+                        </summary>
+                        <div
+                            class="px-5 pb-5 md:px-6 md:pb-6 text-xs sm:text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            Booking a ride is simple. Just browse through our premium fleet selection, select your
+                            pickup time, choose your desired duration, and secure your vehicle with our instant online
+                            payment gateway.
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 2 -->
+                    <details
+                        class="group bg-linear-to-b from-[#07162c] to-[#01070e] border border-cyan-500/10 rounded-xl transition-all duration-300">
+                        <summary
+                            class="flex items-center justify-between p-5 md:p-6 text-sm sm:text-base font-medium text-white tracking-wide cursor-pointer list-none select-none">
+                            <span>What documents are required?</span>
+                            <span class="text-gray-400 group-open:rotate-180 transition-transform duration-300">
+                                <img src="../img/chevron-down.png" alt="cosour down">
+                            </span>
+                        </summary>
+                        <div
+                            class="px-5 pb-5 md:px-6 md:pb-6 text-xs sm:text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            To finalize your car delivery, you will need to upload a valid government-issued driver's
+                            license along with a corresponding identity verification card (Passport, National ID, or
+                            Aadhaar card).
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 3 -->
+                    <details
+                        class="group bg-linear-to-b from-[#07162c] to-[#01070e] border border-cyan-500/10 rounded-xl transition-all duration-300">
+                        <summary
+                            class="flex items-center justify-between p-5 md:p-6 text-sm sm:text-base font-medium text-white tracking-wide cursor-pointer list-none select-none">
+                            <span>Can I cancel my booking?</span>
+                            <span class="text-gray-400 group-open:rotate-180 transition-transform duration-300">
+                                <img src="../img/chevron-down.png" alt="cosour down">
+                            </span>
+                        </summary>
+                        <div
+                            class="px-5 pb-5 md:px-6 md:pb-6 text-xs sm:text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            Yes, free cancellations are available up to 24 hours prior to your scheduled pickup time.
+                            Cancellations requested later may incur a minor administrative reservation fee.
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 4 -->
+                    <details
+                        class="group bg-linear-to-b from-[#07162c] to-[#01070e] border border-cyan-500/10 rounded-xl transition-all duration-300">
+                        <summary
+                            class="flex items-center justify-between p-5 md:p-6 text-sm sm:text-base font-medium text-white tracking-wide cursor-pointer list-none select-none">
+                            <span>Is fuel included in the rental price?</span>
+                            <span class="text-gray-400 group-open:rotate-180 transition-transform duration-300">
+                                <img src="../img/chevron-down.png" alt="cosour down">
+                            </span>
+                        </summary>
+                        <div
+                            class="px-5 pb-5 md:px-6 md:pb-6 text-xs sm:text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            Vehicles are typically provided with a full tank of fuel. We kindly request that you return
+                            the vehicle with the equivalent amount of fuel, or select our pre-paid fuel option during
+                            booking.
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 5 -->
+                    <details
+                        class="group bg-linear-to-b from-[#07162c] to-[#01070e] border border-cyan-500/10 rounded-xl transition-all duration-300">
+                        <summary
+                            class="flex items-center justify-between p-5 md:p-6 text-sm sm:text-base font-medium text-white tracking-wide cursor-pointer list-none select-none">
+                            <span>Do you provide doorstep delivery?</span>
+                            <span class="text-gray-400 group-open:rotate-180 transition-transform duration-300">
+                                <img src="../img/chevron-down.png" alt="cosour down">
+                            </span>
+                        </summary>
+                        <div
+                            class="px-5 pb-5 md:px-6 md:pb-6 text-xs sm:text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                            Absolutely! We offer convenient doorstep delivery and vehicle retrieval options directly to
+                            your home, office, or airport terminal location for a hassle-free premium transit
+                            experience.
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <!-- main part end -->
+
+    <!-- footer part start -->
+    <footer class="bg-[#000000] text-gray-400 text-xs font-semibold font-sans relative overflow-hidden">
+
+        <div class="absolute bottom-0 left-1/2 
+              w-300 h-40 bg-[#0080B4] 
+              opacity-15 blur-3xl 
+              rounded-full -translate-x-1/2 my-15">
+        </div>
+
+        <div class=" w-full px-6 md:px-8 lg:px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-6  relative z-10">
+
+            <div class="flex flex-col space-y-8">
+                <a href="#" class="text-white text-2xl font-black tracking-wider flex items-center gap-1">
+                    <img src="../img/logo.png" alt="SnapCars" class="w-30 h-15">
+                </a>
+                <p class="text-gray-400 leading-relaxed max-w-xs">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas diam nisi, commodo quis orci
+                    quis, iaculis porta felis.
+                </p>
+            </div>
+
+
+            <div class="flex flex-col space-y-6 pl-0 md:pl-0 lg:pl-20">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Quick Link</h3>
+                <ul class="space-y-3">
+                    <li><a href="../index.html" class="hover:text-white transition-colors text-xs">Home</a></li>
+                    <li><a href="./cars.html" class="hover:text-white transition-colors text-xs">Cars</a></li>
+                    <li><a href="./my_booking.html" class="hover:text-white transition-colors text-xs whitespace-nowrap">My booking</a>
+                    </li>
+                    <li><a href="#" class="hover:text-white transition-colors text-xs">Contact</a></li>
+                    <li><a href="./about.html" class="hover:text-white transition-colors text-xs">About</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Contact Us</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <img src="../img/typcn_location.png" alt="location" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs leading-relaxed whitespace-nowrap">45 Park Street,<br
+                                class="hidden md:block lg:hidden"> Kolkata - 700016</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/ic_baseline-phone.png" alt="phone" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">+91 9123456789</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/mingcute_mail-line.png" alt="mail" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">first@lane.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Follow Us</h3>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://www.facebook.com/" class="duration-300">
+                        <img src="./img/uil_facebook.png" alt="facebook" class="h-6 w-6">
+                    </a>
+                    <a href="https://x.com/" class="duration-300">
+                        <img src="./img/Vector2.png" alt="twitter" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.linkedin.com/" class="duration-300">
+                        <img src="./img/Vector(1).png" alt="linkedin" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.instagram.com/" class="duration-300">
+                        <img src="./img/Vector(2).png" alt="insta" class="h-6 w-6">
+                    </a>
+                </div>
+
+                <form class="flex gap-2">
+                    <div class="relative max-w-sm">
+                        <input type="email" placeholder="Join Our newsletter"
+                            class="w-full bg-[#111827] border border-white/10 rounded-lg py-2.5 px-4 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-all" />
+                    </div>
+                    <button type="submit"
+                        class="px-3 py-2.5 bg-[#0080B4] text-white font-medium text-xs rounded-lg hover:bg-sky-500 transition-colors duration-300 shadow-lg">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-[#0080B4] flex justify-between px-6 md:px-8 lg:px-6">
+            <div class="text-white text-center py-4 text-xs">
+                &copy; 2026 <a href="#">SnapCars. </a> All rights reserved.
+            </div>
+            <div class="text-white text-center py-4 text-xs flex gap-2">
+                <a href="./html/privacy_policy.html" class="flex whitespace-nowrap gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Privacy Policy</a>
+                <a href="./html/about.html#blog" class="flex gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Blogs</a>
+            </div>
+        </div>
+    </footer>
+    <!-- footer part end -->
+</body>
+
+</html>

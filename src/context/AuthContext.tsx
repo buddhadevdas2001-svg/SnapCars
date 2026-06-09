@@ -46,6 +46,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           console.error('Failed to parse user data from localStorage', e);
           logoutUser();
         }
+      } else {
+        setUser(null);
       }
       setLoading(false);
     };

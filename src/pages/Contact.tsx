@@ -118,7 +118,7 @@ const ContactPage: React.FC<ContactPageProps> = ({
                   onClick={() => onNavigate(key)}
                   className={key === 'contact'
                     ? 'text-[#0080B4] border-b-2 border-[#0080B4] pb-1'
-                    : 'text-gray-300 hover:text-white transition-colors'}
+                    : 'text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors'}
                 >
                   {label}
                 </button>

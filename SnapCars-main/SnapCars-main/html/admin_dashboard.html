@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#050b16]">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snap Cars Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+    <style>
+        /* Custom thin scrollbar layout for data tables */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #0082C4;
+        }
+
+        /* Simple drawer toggle trick using peer */
+        #sidebar-toggle:checked~aside {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body class="h-full text-gray-100 font-sans overflow-hidden flex">
+
+    <!-- COLLAPSIBLE SIDEBAR CONTAINER -->
+
+    <input type="checkbox" id="sidebar-toggle" class="hidden peer" />
+
+    <aside
+        class="fixed inset-y-0 left-0 z-40 w-64 bg-[#01141C] border-r border-white/5 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out lg:static lg:shrink-0">
+        <div class="flex flex-col overflow-y-auto pt-5 pb-4 px-4 space-y-6">
+
+            <!-- BRAND LOGO HEADER -->
+            <div class="flex items-center gap-3 px-2 pl-12">
+                <img src="../img/bg_logo.png" alt="logo" class="h-14 w-26 ">
+            </div>
+
+            <!-- MAIN NAVIGATION MENU -->
+            <nav class="space-y-1">
+                <a href="#"
+                    class="bg-[#0082C4] text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md">
+                    <span><img src="../img/Vector24.png" alt="dashboard"></span> Dashboard
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/Header_Icon.png" alt=""></span> My Bookings
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/Header_Icon(7).png" alt="car"></span> Cars
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/Header_Icon(9).png" alt="Customer"></span> Customer
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/Header_Icon(11).png" alt="Drivers"></span> Drivers
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/HeaderIcon(3)1.png" alt="Payment"></span> Payment
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/Header_Icon(8).png" alt="Coupons"></span> Coupons
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/Header_Icon(12).png" alt="Reports"></span> Reports
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/Header_Icon(13).png" alt=""></span> Review
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/HeaderIcon(6)4.png" alt="Settings"></span> Settings
+                </a>
+                <a href="#"
+                    class="text-gray-400 hover:bg-white/5 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                    <span><img src="../img/Header_Icon(9).png" alt="Users"></span> Users
+                </a>
+            </nav>
+        </div>
+
+        <!-- LOGOUT FOOTER ACTION BUTTON -->
+        <div class="p-4 border-t border-white/5">
+            <a href="#"
+                class="text-rose-400 hover:bg-rose-500/10 flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all">
+                <span><img src="../img/log-out.png" alt=""></span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- MOBILE SIDEBAR BACKDROP SCREEN COVER -->
+    <label for="sidebar-toggle"
+        class="fixed inset-0 z-30 bg-[#01141C] hidden peer-checked:block lg:peer-checked:hidden lg:hidden"></label>
+
+    <!-- CORE DASHBOARD MAIN CONTAINER DESK -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-y-auto relative z-10">
+
+        <!-- 1. TOP GLOBAL APPLICATION HEADER BAR -->
+        <header
+            class="bg-[#01141C] border-b border-white/5 h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 shrink-0 sticky top-0 z-20">
+            <div class="flex items-center gap-4">
+                <!-- Mobile Sidebar Hamburger Toggle Switch Label Trigger -->
+                <label for="sidebar-toggle"
+                    class="p-2 -ml-2 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white lg:hidden cursor-pointer">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </label>
+                <h2 class="text-base sm:text-lg font-bold text-white tracking-wide">Dashboard</h2>
+            </div>
+
+            <!-- User Admin Context Identity Wrapper -->
+            <div class="flex items-center gap-4">
+                <button class="relative p-2 text-gray-400 hover:text-white transition-colors">
+                    <span
+                        class="absolute top-1 right-1.5 w-4 h-4 bg-rose-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center">5</span>
+                    <img src="../img/Vectort534.png" alt="bell">
+                </button>
+                <div class="flex items-center gap-3 pl-2 border-l border-white/10">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-bold text-white leading-tight">Rohit</p>
+                        <p class="text-[10px] text-gray-400 font-medium">rohit123@gmail.com</p>
+                    </div>
+                    <img src="../img/Ellipse183.png" alt="Admin Profile Avatar"
+                        class="w-9 h-9 rounded-full object-cover border border-white/10" />
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. CENTRAL WORKING APPLICATION HUB SPACE -->
+        <div class="p-4 sm:p-6 lg:p-8 space-y-8 max-w-400 w-full mx-auto bg-[#000000]">
+
+            <!-- WELCOME TEXT & DATE CONTROLS HEADER BAR -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="space-y-1">
+                    <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white">Welcome Back, Rohit</h3>
+                    <p class="text-xs text-gray-400 font-medium">Here's What's Happening With Your Car Rental Business
+                        Today.</p>
+                </div>
+                <!-- Global Date Selection Control Picker -->
+                <div
+                    class="bg-[#01141C] border border-white/10 rounded-xl px-4 py-2 flex items-center gap-3 text-xs font-semibold text-gray-300 self-start sm:self-center">
+                    <span><img src="../img/calendar(5)1.png" alt="calander"></span>
+                    <span>April 20 - April 28, 2026</span>
+                    <span><img src="../img/chevron-down.png" alt="carser"></span>
+                </div>
+            </div>
+
+            <!-- 3. METRICS PERFORMANCE RATIO CARDS MATRIX GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
+
+                <!-- Metric Card 1: Bookings -->
+                <div
+                    class="bg-[#01141C] border border-white/5 rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div class="space-y-0.5">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total
+                                Bookings</span>
+                            <p class="text-2xl font-black tracking-tight text-white">1,245</p>
+                        </div>
+                        <div
+                            class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-lg text-sky-400">
+                            <img src="../img/Header_Icon(7).png" alt="car">
+                        </div>
+                    </div>
+                    <div class="text-[11px] font-medium text-emerald-400 flex items-center gap-1">
+                        <span>▲ 12.5%</span> <span class="text-gray-500">vs last week</span>
+                    </div>
+                </div>
+
+                <!-- Metric Card 2: Total Cars -->
+                <div
+                    class="bg-[#01141C] border border-white/5 rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div class="space-y-0.5">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total Cars</span>
+                            <p class="text-2xl font-black tracking-tight text-white">89</p>
+                        </div>
+                        <div
+                            class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-lg text-cyan-400">
+                            <img src="../img/Header_Icon(7).png" alt="car">
+                        </div>
+                    </div>
+                    <div class="text-[11px] font-medium text-emerald-400 flex items-center gap-1">
+                        <span>▲ 12.5%</span> <span class="text-gray-500">vs last week</span>
+                    </div>
+                </div>
+
+                <!-- Metric Card 3: Customers -->
+                <div
+                    class="bg-[#01141C] border border-white/5 rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div class="space-y-0.5">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total
+                                Customers</span>
+                            <p class="text-2xl font-black tracking-tight text-white">2,786</p>
+                        </div>
+                        <div
+                            class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-lg text-purple-400">
+                            <img src="../img/Header_Icon(9).png" alt="icon">
+                        </div>
+                    </div>
+                    <div class="text-[11px] font-medium text-emerald-400 flex items-center gap-1">
+                        <span>▲ 8.5%</span> <span class="text-gray-500">vs last week</span>
+                    </div>
+                </div>
+
+                <!-- Metric Card 4: Total Revenue -->
+                <div
+                    class="bg-[#01141C] border border-white/5 rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div class="space-y-0.5">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Total
+                                Revenue</span>
+                            <p class="text-2xl font-black tracking-tight text-white">$25,456</p>
+                        </div>
+                        <div
+                            class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-lg text-emerald-400">
+                            <img src="../img/badge-indian-rupee.png" alt="rupice">
+                        </div>
+                    </div>
+                    <div class="text-[11px] font-medium text-emerald-400 flex items-center gap-1">
+                        <span>▲ 15.6%</span> <span class="text-gray-500">vs last week</span>
+                    </div>
+                </div>
+
+                <!-- Metric Card 5: Today's Bookings -->
+                <div
+                    class="bg-[#01141C] border border-white/5 rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div class="space-y-0.5">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Today's
+                                Bookings</span>
+                            <p class="text-2xl font-black tracking-tight text-white">45</p>
+                        </div>
+                        <div
+                            class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-lg text-amber-400">
+                            <img src="../img/Header_Icon.png" alt="calander">
+                        </div>
+                    </div>
+                    <div class="text-[11px] font-medium text-emerald-400 flex items-center gap-1">
+                        <span>▲ 5.0%</span> <span class="text-gray-500">vs yesterday</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- analise part -->
+            <section class="w-full bg-[#000000] text-slate-100 font-sans">
+                <div class="max-w-7xl mx-auto">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                        <div
+                            class="bg-[#01141C] border border-slate-800/60 rounded-xl p-5 flex flex-col justify-between min-h-80">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-bold tracking-wide text-slate-200">Bookings Overview</h3>
+                                <div class="relative">
+                                    <select
+                                        class="appearance-none bg-slate-900/80 border border-slate-700/80 text-[11px] font-medium text-slate-300 px-3 py-1 pr-7 rounded-lg focus:outline-none focus:border-sky-500 cursor-pointer">
+                                        <option>This Week</option>
+                                        <option>Last Week</option>
+                                        <option>This Month</option>
+                                    </select>
+                                    <span
+                                        class="absolute right-2.5 top-5 -translate-y-1/2 text-[9px] text-slate-400 pointer-events-none"><img src="../img/chevron-down34.png" alt="downarrow" class="h-4 w-4"></span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 text-[11px] text-slate-400 mb-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#0284c7]"></span>
+                                    <span>This Week</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                                    <span>Last Week</span>
+                                </div>
+                            </div>
+
+                            <div class="relative w-full flex-1 min-h-45">
+                                <canvas id="bookingsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-[#01141C] border border-slate-800/60 rounded-xl p-5 flex flex-col justify-between min-h-80">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-bold tracking-wide text-slate-200">Revenue Overview</h3>
+                                <div class="relative">
+                                    <select
+                                        class="appearance-none bg-slate-900/80 border border-slate-700/80 text-[11px] font-medium text-slate-300 px-3 py-1 pr-7 rounded-lg focus:outline-none focus:border-emerald-500 cursor-pointer">
+                                        <option>This Week</option>
+                                        <option>Last Week</option>
+                                        <option>This Month</option>
+                                    </select>
+                                    <span
+                                        class="absolute right-2.5 top-5 -translate-y-1/2 text-[9px] text-slate-400 pointer-events-none"><img src="../img/chevron-down34.png" alt="downarrow" class="h-4 w-4"></span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 text-[11px] text-slate-400 mb-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#22c55e]"></span>
+                                    <span>This Week</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                                    <span>Last Week</span>
+                                </div>
+                            </div>
+
+                            <div class="relative w-full flex-1 min-h-45">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div
+                            class="bg-[#01141C] border border-slate-800/60 rounded-xl p-5 flex flex-col justify-between min-h-80 md:col-span-2 lg:col-span-1">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-bold tracking-wide text-slate-200">Bookings by Car Type</h3>
+                                <div class="relative">
+                                    <select
+                                        class="appearance-none bg-slate-900/80 border border-slate-700/80 text-[11px] font-medium text-slate-300 px-3 py-1 pr-7 rounded-lg focus:outline-none focus:border-sky-500 cursor-pointer">
+                                        <option>This Week</option>
+                                        <option>Last Week</option>
+                                        <option>This Month</option>
+                                    </select>
+                                    <span
+                                        class="absolute right-2.5 top-5 -translate-y-1/2 text-[9px] text-slate-400 pointer-events-none"><img src="../img/chevron-down34.png" alt="downarrow" class="h-4 w-4"></span>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-row items-center justify-between gap-4 flex-1">
+                                <div class="relative w-1/2 max-w-35 aspect-square mx-auto">
+                                    <canvas id="carTypeChart"></canvas>
+                                </div>
+
+                                <div class="w-1/2 space-y-2 text-[11px] font-medium text-slate-300">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded bg-[#22c55e] block"></span>
+                                            <span>SUV</span>
+                                        </div>
+                                        <span class="font-bold text-slate-400">50%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded bg-[#0b53a3] block"></span>
+                                            <span>Sedan</span>
+                                        </div>
+                                        <span class="font-bold text-slate-400">45%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded bg-[#eab308] block"></span>
+                                            <span>Hatchback</span>
+                                        </div>
+                                        <span class="font-bold text-slate-400">30%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded bg-[#a855f7] block"></span>
+                                            <span>Luxury</span>
+                                        </div>
+                                        <span class="font-bold text-slate-400">25%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-2.5 h-2.5 rounded bg-[#f1aeb5] block"></span>
+                                            <span>Others</span>
+                                        </div>
+                                        <span class="font-bold text-slate-400">5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            <script>
+                // Shared structural configuration parameters configuration options
+                const chartOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+                        y: {
+                            grid: { color: 'rgba(51, 65, 85, 0.2)', drawBorder: false },
+                            ticks: { color: '#94a3b8', font: { size: 10 }, stepSize: 100 }
+                        }
+                    }
+                };
+
+                // --- CHART 1: BOOKINGS OVERVIEW ENGINE INITIALIZATION ---
+                new Chart(document.getElementById('bookingsChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [
+                            { data: [180, 340, 120, 70, 110, 180, 340], borderColor: '#0284c7', backgroundColor: '#0284c7', tension: 0.3, borderWidth: 2, pointRadius: 3 },
+                            { data: [110, 220, 70, 220, 180, 80, 260], borderColor: '#64748b', backgroundColor: '#64748b', tension: 0.3, borderWidth: 2, pointRadius: 3 }
+                        ]
+                    },
+                    options: chartOptions
+                });
+
+                // --- CHART 2: REVENUE OVERVIEW ENGINE INITIALIZATION ---
+                let revenueOptions = JSON.parse(JSON.stringify(chartOptions));
+                revenueOptions.scales.y.ticks.callback = function (value) { return value === 0 ? '₹0' : '₹' + (value / 1000) + 'k'; };
+                revenueOptions.scales.y.ticks.stepSize = 2000;
+
+                new Chart(document.getElementById('revenueChart'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [
+                            { data: [3200, 7000, 3600, 4800, 2800, 3400, 7000], borderColor: '#22c55e', backgroundColor: '#22c55e', tension: 0.3, borderWidth: 2, pointRadius: 3 },
+                            { data: [1400, 5000, 2400, 4000, 2000, 2600, 6000], borderColor: '#64748b', backgroundColor: '#64748b', tension: 0.3, borderWidth: 2, pointRadius: 3 }
+                        ]
+                    },
+                    options: revenueOptions
+                });
+
+                // --- CHART 3: BOOKINGS BY CAR TYPE ENGINE INITIALIZATION (DONUT) ---
+                new Chart(document.getElementById('carTypeChart'), {
+                    type: 'doughnut',
+                    data: {
+                        datasets: [{
+                            data: [50, 45, 30, 25, 5],
+                            backgroundColor: ['#22c55e', '#0b53a3', '#eab308', '#a855f7', '#f1aeb5'],
+                            borderWidth: 0,
+                            weight: 0.5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '65%',
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            </script>
+
+            <!-- 4. DATA MATRIX WRAPPER: MANAGE BOOKINGS GRID LAYOUT CONTAINER -->
+            <div class="bg-[#01141C] rounded-2xl border border-white/5 overflow-hidden shadow-2xl flex flex-col">
+
+                <!-- MANAGE BOOKINGS MAIN INTERACTION FILTER CONTROL HEADER BAR -->
+                <div
+                    class="p-5 border-b border-white/5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <h4 class="text-base font-bold text-white tracking-wide">Manage Bookings</h4>
+
+                    <!-- Actions Control Module Block -->
+                    <div class="flex items-center gap-3 self-end sm:self-center">
+                        <button
+                            class="bg-white/5 hover:bg-white/10 text-gray-300 font-bold text-xs px-4 py-2.5 rounded-xl border border-white/5 transition-colors flex items-center gap-2">
+                            <img src="../img/arrow-down-to-line.png" alt="Export"> Export
+                        </button>
+                        <button
+                            class="bg-[#0082C4] hover:bg-[#0072ad] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2 shadow-md">
+                            <img src="../img/plus2.png" alt="plus"> New Booking
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FILTER MATRIX INPUT FORM BAR -->
+                <div
+                    class="p-5 bg-black/10 border-b border-white/5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+
+                    <!-- Filter 1: Input Text Search Bar -->
+                    <div class="relative xl:col-span-2">
+                        <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-500 text-xs"><img
+                                src="../img/search.png" alt="search" class="h-4 w-4"></span>
+                        <input type="text" placeholder="Search by booking ID, customer or car..."
+                            class="w-full bg-[#050b16] border border-white/10 rounded-xl py-2.5 pl-10 pr-4 text-xs font-medium text-white placeholder-gray-500 focus:outline-none focus:border-[#0082C4]/80 transition-colors" />
+                    </div>
+
+                    <!-- Filter 2: All Status Options Selection Dropdown -->
+                    <div>
+                        <select
+                            class="w-full bg-[#050b16] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-medium text-gray-300 focus:outline-none focus:border-[#0082C4]/80 cursor-pointer appearance-none">
+                            <option>All Status</option>
+                            <option>Confirmed</option>
+                            <option>Upcoming</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter 3: All Payment Status Options Selection Dropdown -->
+                    <div>
+                        <select
+                            class="w-full bg-[#050b16] border border-white/10 rounded-xl py-2.5 px-3 text-xs font-medium text-gray-300 focus:outline-none focus:border-[#0082C4]/80 cursor-pointer appearance-none">
+                            <option>All Payment Status</option>
+                            <option>Paid</option>
+                            <option>Pending</option>
+                        </select>
+                    </div>
+
+                    <!-- Filter 4: Date Picking Tracking Module Input -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-3 flex items-center text-gray-500 text-xs"><img
+                                src="../img/calendar-days.png" alt="calander"></span>
+                        <input type="text" placeholder="From Date" onfocus="(this.type='date')"
+                            class="w-full bg-[#050b16] border border-white/10 rounded-xl py-2.5 pl-9 pr-3 text-xs font-medium text-gray-300 focus:outline-none focus:border-[#0082C4]/80" />
+                    </div>
+
+                    <!-- Filter 5: Date Picking Tracking Module Input -->
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-3 flex items-center text-gray-500 text-xs"><img
+                                src="../img/calendar-days.png" alt="calander"></span>
+                        <input type="text" placeholder="To Date" onfocus="(this.type='date')"
+                            class="w-full bg-[#050b16] border border-white/10 rounded-xl py-2.5 pl-9 pr-3 text-xs font-medium text-gray-300 focus:outline-none focus:border-[#0082C4]/80" />
+                    </div>
+
+                </div>
+
+                <!-- 5. TABULAR SPREADSHEET DATAGRID CONTAINER WITH INLINE HORIZONTAL INTERACTION DECK -->
+                <div class="overflow-x-auto custom-scrollbar">
+                    <table class="w-full text-left border-collapse min-w-250">
+                        <thead>
+                            <tr
+                                class="border-b border-white/5 bg-black/5 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                                <th class="py-4 px-6">Booking ID</th>
+                                <th class="py-4 px-6">Customer</th>
+                                <th class="py-4 px-6">Car</th>
+                                <th class="py-4 px-6">Pickup Date</th>
+                                <th class="py-4 px-6">Return Date</th>
+                                <th class="py-4 px-6">Status</th>
+                                <th class="py-4 px-6">Payment</th>
+                                <th class="py-4 px-6">Total</th>
+                                <th class="py-4 px-6 text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-xs">
+
+                            <!-- Row Item 1 -->
+                            <tr class="hover:bg-white/1 transition-colors">
+                                <td class="py-4 px-6 font-mono font-bold text-gray-400">#BK1247</td>
+                                <td class="py-4 px-6">
+                                    <div class="font-bold text-white">Chandan Das</div>
+                                    <div class="text-[10px] text-gray-500 font-medium">chandandas123@gmail.com</div>
+                                </td>
+                                <td class="py-1 px-1">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-20 h-15 overflow-hidden">
+                                            <img src="../img/image79.png" alt="Toyota Camry Sedan"
+                                                class="w-full h-full object-contain" />
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white">Toyota Camry</div>
+                                            <div class="text-[10px] text-gray-500 font-medium">Sedan</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 26, 2026<br><span
+                                        class="text-[10px] text-gray-500">10:00 AM</span></td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 28, 2026<br><span
+                                        class="text-[10px] text-gray-500">10:00 AM</span></td>
+                                <td class="py-4 px-2">
+                                    <span
+                                        class="bg-emerald-950/60 text-emerald-400 border border-emerald-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Confirmed</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span
+                                        class="bg-sky-950/60 text-sky-400 border border-sky-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Paid</span>
+                                </td>
+                                <td class="py-4 px-6 font-bold text-white text-sm">$250.00</td>
+                                <td class="py-4 px-6 text-center">
+                                    <button
+                                        class="text-gray-500 hover:text-white text-lg font-bold p-1 rounded hover:bg-white/5 transition-all w-8 h-8">⋮</button>
+                                </td>
+                            </tr>
+
+                            <!-- Row Item 2 -->
+                            <tr class="hover:bg-white/1 transition-colors">
+                                <td class="py-4 px-6 font-mono font-bold text-gray-400">#BK1246</td>
+                                <td class="py-4 px-6">
+                                    <div class="font-bold text-white">Trisha Day</div>
+                                    <div class="text-[10px] text-gray-500 font-medium">trishaday345@gmail.com</div>
+                                </td>
+                                <td class="py-1 px-1">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-20 h-15 overflow-hidden">
+                                            <img src="../img/image81.png" alt="Honda CR-V SUV"
+                                                class="w-full h-full object-contain" />
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white">Honda CR-V</div>
+                                            <div class="text-[10px] text-gray-500 font-medium">SUV</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 25, 2026<br><span
+                                        class="text-[10px] text-gray-500">9:00 AM</span></td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 27, 2026<br><span
+                                        class="text-[10px] text-gray-500">9:00 AM</span></td>
+                                <td class="py-4 px-2">
+                                    <span
+                                        class="bg-indigo-950/60 text-indigo-400 border border-indigo-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Upcoming</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span
+                                        class="bg-amber-950/60 text-amber-400 border border-amber-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Pending</span>
+                                </td>
+                                <td class="py-4 px-6 font-bold text-white text-sm">$290.00</td>
+                                <td class="py-4 px-6 text-center">
+                                    <button
+                                        class="text-gray-500 hover:text-white text-lg font-bold p-1 rounded hover:bg-white/5 transition-all w-8 h-8">⋮</button>
+                                </td>
+                            </tr>
+
+                            <!-- Row Item 3 -->
+                            <tr class="hover:bg-white/1 transition-colors">
+                                <td class="py-4 px-6 font-mono font-bold text-gray-400">#BK1245</td>
+                                <td class="py-4 px-6">
+                                    <div class="font-bold text-white">Soumit Das</div>
+                                    <div class="text-[10px] text-gray-500 font-medium">soumitdas123@gmail.com</div>
+                                </td>
+                                <td class="py-1 px-1">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-20 h-15 overflow-hidden">
+                                            <img src="../img/image83.png" alt="BMW 3 Series Luxury"
+                                                class="w-full h-full object-contain" />
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white">BMW 3 Series</div>
+                                            <div class="text-[10px] text-gray-500 font-medium">Luxury</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 24, 2026<br><span
+                                        class="text-[10px] text-gray-500">2:00 PM</span></td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 26, 2026<br><span
+                                        class="text-[10px] text-gray-500">2:00 PM</span></td>
+                                <td class="py-4 px-2">
+                                    <span
+                                        class="bg-emerald-950/60 text-emerald-400 border border-emerald-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Confirmed</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span
+                                        class="bg-sky-950/60 text-sky-400 border border-sky-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Paid</span>
+                                </td>
+                                <td class="py-4 px-6 font-bold text-white text-sm">$350.00</td>
+                                <td class="py-4 px-6 text-center">
+                                    <button
+                                        class="text-gray-500 hover:text-white text-lg font-bold p-1 rounded hover:bg-white/5 transition-all w-8 h-8">⋮</button>
+                                </td>
+                            </tr>
+
+
+                            <!-- Row Item 4 -->
+                            <tr class="hover:bg-white/1 transition-colors">
+                                <td class="py-4 px-6 font-mono font-bold text-gray-400">#BK1245</td>
+                                <td class="py-4 px-6">
+                                    <div class="font-bold text-white">Soumit Das</div>
+                                    <div class="text-[10px] text-gray-500 font-medium">soumitdas123@gmail.com</div>
+                                </td>
+                                <td class="py-1 px-1">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-20 h-15 overflow-hidden">
+                                            <img src="../img/image84.png" alt="BMW 3 Series Luxury"
+                                                class="w-full h-full object-contain" />
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white">BMW 3 Series</div>
+                                            <div class="text-[10px] text-gray-500 font-medium">Luxury</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 24, 2026<br><span
+                                        class="text-[10px] text-gray-500">2:00 PM</span></td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 26, 2026<br><span
+                                        class="text-[10px] text-gray-500">2:00 PM</span></td>
+                                <td class="py-4 px-2">
+                                    <span
+                                        class="bg-emerald-950/60 text-emerald-400 border border-emerald-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Confirmed</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span
+                                        class="bg-sky-950/60 text-sky-400 border border-sky-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Paid</span>
+                                </td>
+                                <td class="py-4 px-6 font-bold text-white text-sm">$350.00</td>
+                                <td class="py-4 px-6 text-center">
+                                    <button
+                                        class="text-gray-500 hover:text-white text-lg font-bold p-1 rounded hover:bg-white/5 transition-all w-8 h-8">⋮</button>
+                                </td>
+                            </tr>
+
+                            <!-- Row Item 5 -->
+                            <tr class="hover:bg-white/1 transition-colors">
+                                <td class="py-4 px-6 font-mono font-bold text-gray-400">#BK1245</td>
+                                <td class="py-4 px-6">
+                                    <div class="font-bold text-white">Soumit Das</div>
+                                    <div class="text-[10px] text-gray-500 font-medium">soumitdas123@gmail.com</div>
+                                </td>
+                                <td class="px-1 py-1">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-20 h-15 overflow-hidden">
+                                            <img src="../img/image85.png" alt="BMW 3 Series Luxury"
+                                                class="w-full h-full object-contain" />
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-white">BMW 3 Series</div>
+                                            <div class="text-[10px] text-gray-500 font-medium">Luxury</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 24, 2026<br><span
+                                        class="text-[10px] text-gray-500">2:00 PM</span></td>
+                                <td class="py-4 px-6 text-gray-300 font-medium">April 26, 2026<br><span
+                                        class="text-[10px] text-gray-500">2:00 PM</span></td>
+                                <td class="py-4 px-2">
+                                    <span
+                                        class="bg-emerald-950/60 text-emerald-400 border border-emerald-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Confirmed</span>
+                                </td>
+                                <td class="py-4 px-6">
+                                    <span
+                                        class="bg-sky-950/60 text-sky-400 border border-sky-800/30 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Paid</span>
+                                </td>
+                                <td class="py-4 px-6 font-bold text-white text-sm">$350.00</td>
+                                <td class="py-4 px-6 text-center">
+                                    <button
+                                        class="text-gray-500 hover:text-white text-lg font-bold p-1 rounded hover:bg-white/5 transition-all w-8 h-8">⋮</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- DATAGRID PAGINATION FOOTER ROW -->
+                <div
+                    class="p-4 bg-black/5 border-t border-white/5 flex items-center justify-between text-xs text-gray-400 font-medium">
+                    <span>Showing 3 of 1245 entries</span>
+                    <div class="flex items-center gap-1">
+                        <button
+                            class="p-2 rounded bg-white/5 hover:bg-white/10 text-gray-300 transition-all border border-white/5"><img src="../img/Vector234534.png" alt="left"></button>
+                        <button class="px-3 py-1.5 rounded bg-[#0082C4] text-white font-bold">1</button>
+                        <button class="px-3 py-1.5 rounded hover:bg-white/5 transition-all">2</button>
+                        <button class="px-3 py-1.5 rounded hover:bg-white/5 transition-all">3</button>
+                        <button
+                            class="p-2 rounded bg-white/5 hover:bg-white/10 text-gray-300 transition-all border border-white/5"><img src="../img/Vector532.png" alt="right"></button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+</head>
+
+<body>
+    <div class="min-h-screen bg-[#000000] text-white flex items-center justify-center p-0 md:p-6 lg:p-8 font-sans">
+        <div
+            class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-12 bg-[#0C0C0C] lg:bg-transparent min-h-screen lg:min-h-[unset]">
+
+            <div
+                class="md:flex flex-col justify-between relative overflow-hidden rounded-none lg:rounded-3xl p-8 lg:p-12 lg:min-h-175 w-full min-h-125 bg-[url('../img/Rectangle6.png')] bg-cover bg-center bg-no-repeat text-white">
+
+                <div class="z-10">
+                    <div class="flex items-center gap-2">
+                        <div class="  tracking-wide flex items-center gap-1">
+                            <img src="../img/bg_logo.png" alt="logo" class="h-12 w-auto object-contain">
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="z-10 text-center flex flex-col items-center space-y-4">
+                    <div class="space-y-1">
+                        <h2 class="text-2xl lg:text-3xl font-bold tracking-wider uppercase">Ride Your Way</h2>
+                        <p class="text-xs text-gray-400 tracking-wide">Affordable cars for your daily drives</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-2">
+                        <span class="w-6 h-1 rounded-full bg-white/40"></span>
+                        <span class="w-6 h-1 rounded-full bg-white/40"></span>
+                        <span class="w-8 h-1 rounded-full bg-white"></span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="flex flex-col justify-center px-6 py-12 md:px-16 lg:px-4 max-w-xl mx-auto w-full">
+
+                <div class="space-y-2 mb-8">
+                    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight">Create an Account</h1>
+                    <p class="text-sm text-gray-400 font-medium">
+                        Already have an account?
+                        <a href="./sign_in.html" class="text-sky-500 hover:text-sky-400 transition-colors font-semibold ml-1">Sign
+                        In</a>
+                    </p>
+                </div>
+
+                <form class="space-y-4" onsubmit="event.preventDefault();">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <input type="text" placeholder="First Name"
+                                class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-colors" />
+                        </div>
+                        <div class="space-y-1">
+                            <input type="text" placeholder="Last Name"
+                                class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-colors" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <input type="email" placeholder="Email"
+                            class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-colors" />
+                    </div>
+
+                    <div class="space-y-1">
+                        <input type="password" placeholder="Password"
+                            class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-colors" />
+                    </div>
+
+                    <div class="space-y-1">
+                        <input type="password" placeholder="Confirm Password"
+                            class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-colors" />
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-1 pb-3">
+                        <input type="checkbox" id="terms"
+                            class="w-4 h-4 accent-sky-500 bg-[#1A1A1A] border border-white/10 rounded cursor-pointer" />
+                        <label id="terms-label" for="terms"
+                            class="text-xs text-sky-500 font-medium cursor-pointer select-none hover:text-sky-400 transition-colors">
+                            Accept terms & Conditions
+                        </label>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-[#0082C4] hover:bg-[#0072ad] text-white text-sm font-semibold py-3.5 rounded-xl transition-colors shadow-lg shadow-sky-500/10 cursor-pointer">
+                        Sign Up
+                    </button>
+
+                </form>
+
+                <div class="relative flex py-6 items-center">
+                    <div class="grow border-t border-white/5"></div>
+                    <span class="shrink mx-4 text-[10px] text-gray-500 uppercase font-bold tracking-widest">Or Sign
+                        In With</span>
+                    <div class="grow border-t border-white/5"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                        class="flex items-center justify-center gap-2.5 bg-transparent border border-white/10 hover:bg-white/5 text-xs text-gray-300 font-medium py-3 rounded-xl transition-colors cursor-pointer">
+                        <img src="../img/google.png" alt="google">
+                        Continue with Google
+                    </button>
+
+                    <button
+                        class="flex items-center justify-center gap-2.5 bg-transparent border border-white/10 hover:bg-white/5 text-xs text-gray-300 font-medium py-3 rounded-xl transition-colors cursor-pointer">
+                        <img src="../img/apple.png" alt="apple_logo">
+                        Continue with Apple
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

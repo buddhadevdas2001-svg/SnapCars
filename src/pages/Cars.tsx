@@ -8,7 +8,7 @@ interface CarsPageProps {
   onSignUpClick: () => void;
 }
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 3;
 
 const PRICE_RANGES = [
   { label: 'All', min: 0, max: Infinity },
@@ -25,17 +25,19 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
   const [currentPage, setCurrentPage] = useState(1);
   const [sortBy, setSortBy] = useState('Recommended');
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const fetchVehicles = async () => {
+      setLoading(true);
       try {
-      
-        const includeAll = typeof import.meta !== 'undefined' && (import.meta as any).env?.DEV;
-        const res = await vehicleService.getVehicles(undefined, includeAll);
+        const res = await vehicleService.getVehicles(undefined, true);
         if (res.success) {
           setVehicles(res.data);
         }
       } catch (err) {
         console.error("Failed to fetch vehicles:", err);
+      } finally {
+        setLoading(false);
       }
     };
     fetchVehicles();
@@ -96,7 +98,8 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
   });
 
   const totalPages = Math.ceil(sorted.length / ITEMS_PER_PAGE);
-  const paginated = sorted.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
+  const activePage = Math.min(currentPage, totalPages || 1);
+  const paginated = sorted.slice((activePage - 1) * ITEMS_PER_PAGE, activePage * ITEMS_PER_PAGE);
 
   const CheckboxGroup = ({
     options, selected, onChange
@@ -139,7 +142,7 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
                   onClick={() => onNavigate(page)}
                   className={page === 'cars'
                     ? 'text-[#0080B4] border-b-2 border-[#0080B4] pb-1'
-                    : 'text-gray-300 hover:text-white transition-colors'}
+                    : 'text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors'}
                 >
                   {page === 'my_booking' ? 'My Booking' : page.charAt(0).toUpperCase() + page.slice(1)}
                 </button>
@@ -234,7 +237,7 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
               <div className="border-b border-gray-700 pb-5 mb-5 text-[11px]">
                 <h3 className="font-semibold text-white mb-5">Vehicle Type</h3>
                 <CheckboxGroup
-                  options={['All', 'SUV', 'Sedan', 'Hatchback']}
+                  options={['All', 'SUV', 'Sedan', 'Hatchback', 'Luxury Car']}
                   selected={selectedVehicleTypes}
                   onChange={(v) => { toggleCheckbox(v, selectedVehicleTypes, setSelectedVehicleTypes); setCurrentPage(1); }}
                 />
@@ -289,20 +292,22 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
             {/* ── CONTENT ── */}
             <div className="flex-1 p-5 lg:p-10">
               {/* Breadcrumb + Sort */}
-              <div className="flex flex-col md:flex-row justify-between gap-5 mb-10">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5 mb-10">
                 <div>
                   <p className="text-sm text-gray-500">
                     Home &gt; <span className="text-cyan-400">Cars</span>
                   </p>
-                  <h1 className="text-4xl mt-2">Car List</h1>
+                  <h1 className="text-4xl mt-2 text-white">
+                    Car <span className="text-cyan-400">List</span>
+                  </h1>
                   <p className="text-gray-500 mt-2 text-sm">
-                    Showing {Math.min((currentPage - 1) * ITEMS_PER_PAGE + 1, sorted.length)}–{Math.min(currentPage * ITEMS_PER_PAGE, sorted.length)} of {sorted.length} matching your filters
+                    Showing {sorted.length === 0 ? 0 : Math.min((activePage - 1) * ITEMS_PER_PAGE + 1, sorted.length)}–{Math.min(activePage * ITEMS_PER_PAGE, sorted.length)} of {sorted.length} matching your filters
                   </p>
                 </div>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="bg-transparent border border-gray-600 rounded-lg text-sm px-4 py-2 w-max text-white cursor-pointer focus:outline-none focus:border-cyan-500"
+                  className="bg-transparent border border-gray-600 rounded-lg text-sm px-4 py-2 w-max h-fit text-white cursor-pointer focus:outline-none focus:border-cyan-500"
                 >
                   <option className="bg-gray-900">Recommended</option>
                   <option className="bg-gray-900">Price: Low to High</option>
@@ -312,7 +317,33 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
               </div>
 
               {/* Car Cards Grid */}
-              {paginated.length === 0 ? (
+              {loading ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {[1, 2, 3].map(n => (
+                    <div key={n} className="w-full h-[380px] bg-slate-900/40 border border-white/5 rounded-2xl p-5 flex flex-col justify-between animate-skeleton">
+                      <div className="space-y-3">
+                        <div className="h-6 bg-slate-800 rounded w-2/3"></div>
+                        <div className="flex gap-2">
+                          <div className="h-4 bg-slate-800 rounded w-16"></div>
+                          <div className="h-4 bg-slate-800 rounded w-24"></div>
+                        </div>
+                      </div>
+                      <div className="space-y-4">
+                        <div className="h-4 bg-slate-800 rounded w-1/4"></div>
+                        <div className="flex justify-between items-center">
+                          <div className="h-6 bg-slate-800 rounded w-20"></div>
+                          <div className="h-8 bg-slate-800 rounded w-20"></div>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2">
+                          <div className="h-8 bg-slate-800 rounded"></div>
+                          <div className="h-8 bg-slate-800 rounded"></div>
+                          <div className="h-8 bg-slate-800 rounded"></div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : paginated.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-64 text-center">
                   <p className="text-gray-400 text-lg mb-4">No cars match your filters.</p>
                   <button onClick={clearFilters} className="px-6 py-3 bg-cyan-500 text-white rounded-lg text-sm hover:bg-cyan-400 transition-colors">Clear Filters</button>
@@ -407,7 +438,7 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
                 <div className="flex justify-center gap-2 mt-12 flex-wrap">
                   <button
                     onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                    disabled={currentPage === 1}
+                    disabled={activePage === 1}
                     className="w-10 h-10 border border-gray-600 rounded text-sm hover:border-cyan-500 transition-colors disabled:opacity-30"
                   >
                     &lt;
@@ -416,7 +447,7 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
                     <button
                       key={page}
                       onClick={() => setCurrentPage(page)}
-                      className={`w-10 h-10 rounded text-[11px] font-bold transition-colors ${currentPage === page
+                      className={`w-10 h-10 rounded text-[11px] font-bold transition-colors ${activePage === page
                         ? 'bg-cyan-500 text-white'
                         : 'border border-gray-600 hover:border-cyan-500'}`}
                     >
@@ -425,7 +456,7 @@ const CarsPage: React.FC<CarsPageProps> = ({ onNavigate, onLoginClick, onSignUpC
                   ))}
                   <button
                     onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                    disabled={currentPage === totalPages}
+                    disabled={activePage === totalPages}
                     className="w-10 h-10 border border-gray-600 rounded text-sm hover:border-cyan-500 transition-colors disabled:opacity-30"
                   >
                     &gt;

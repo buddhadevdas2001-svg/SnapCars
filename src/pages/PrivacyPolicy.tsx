@@ -36,7 +36,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate, isLog
                 <button
                   key={page}
                   onClick={() => onNavigate(page)}
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors"
                 >
                   {page === 'my_booking'
                     ? 'My Booking'

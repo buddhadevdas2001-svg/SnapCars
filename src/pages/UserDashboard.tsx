@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { authService, bookingService, Booking as APIBooking } from '../services/api';
+import { useToast } from '../context/ToastContext';
 
 interface UserDashboardProps {
   userEmail?: string;
@@ -34,8 +35,40 @@ function formatDate(dateStr: string): string {
   }
 }
 
+function AnimatedCounter({ value, duration = 800, formatter = (v: number) => String(v) }: { value: number; duration?: number; formatter?: (v: number) => string }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let start = 0;
+    const end = value;
+    if (start === end) {
+      setCount(end);
+      return;
+    }
+
+    const totalMiliseconds = duration;
+    const incrementTime = Math.max(Math.floor(totalMiliseconds / Math.max(end, 1)), 15);
+    const step = Math.max(Math.ceil(end / (totalMiliseconds / incrementTime)), 1);
+    
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= end) {
+        clearInterval(timer);
+        setCount(end);
+      } else {
+        setCount(start);
+      }
+    }, incrementTime);
+
+    return () => clearInterval(timer);
+  }, [value, duration]);
+
+  return <span>{formatter(count)}</span>;
+}
+
 export default function UserDashboard({ onBackToHome }: UserDashboardProps) {
   const { user, logout } = useAuth();
+  const { showToast } = useToast();
 
   // 1. Navigation tabs state
   const [activeTab, setActiveTab] = useState<'dashboard' | 'bookings' | 'reviews' | 'wishlist' | 'wallet' | 'payments' | 'messages' | 'settings'>('dashboard');
@@ -98,9 +131,9 @@ export default function UserDashboard({ onBackToHome }: UserDashboardProps) {
     try {
       await bookingService.cancelBooking(id);
       setBookings(prev => prev.map(b => b._id === id ? { ...b, status: 'cancelled' } : b));
-      alert(`Booking for ${vehicleName} cancelled successfully.`);
+      showToast(`Booking for ${vehicleName} cancelled successfully.`, 'success');
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'Failed to cancel booking.');
+      showToast(err?.response?.data?.message || 'Failed to cancel booking.', 'error');
     } finally {
       setCancellingId(null);
     }
@@ -108,8 +141,8 @@ export default function UserDashboard({ onBackToHome }: UserDashboardProps) {
 
   const handleLicenseUpload = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!licenseFile) { alert('Please select a license file.'); return; }
-    if (!licenseNumber.trim()) { alert('Please enter your license number.'); return; }
+    if (!licenseFile) { showToast('Please select a license file.', 'error'); return; }
+    if (!licenseNumber.trim()) { showToast('Please enter your license number.', 'error'); return; }
 
     setUploadingLicense(true);
     setUploadMsg(null);
@@ -293,7 +326,9 @@ export default function UserDashboard({ onBackToHome }: UserDashboardProps) {
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-sm text-slate-300 font-medium mb-1">Total Bookings</p>
-                    <h3 className="text-2xl text-[#00A3FF] font-bold">{bookings.length}</h3>
+                    <h3 className="text-2xl text-[#00A3FF] font-bold">
+                      <AnimatedCounter value={bookings.length} />
+                    </h3>
                   </div>
                   <svg className="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -310,7 +345,9 @@ export default function UserDashboard({ onBackToHome }: UserDashboardProps) {
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-sm text-slate-300 font-medium mb-1">Upcoming</p>
-                    <h3 className="text-2xl text-[#00A3FF] font-bold">{confirmedCount}</h3>
+                    <h3 className="text-2xl text-[#00A3FF] font-bold">
+                      <AnimatedCounter value={confirmedCount} />
+                    </h3>
                   </div>
                   <svg className="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -325,7 +362,9 @@ export default function UserDashboard({ onBackToHome }: UserDashboardProps) {
                 <div className="flex justify-between items-start">
                   <div>
                     <p className="text-sm text-slate-300 font-medium mb-1">Completed</p>
-                    <h3 className="text-2xl text-[#00A3FF] font-bold">{completedCount}</h3>
+                    <h3 className="text-2xl text-[#00A3FF] font-bold">
+                      <AnimatedCounter value={completedCount} />
+                    </h3>
                   </div>
                   <svg className="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -341,7 +380,7 @@ export default function UserDashboard({ onBackToHome }: UserDashboardProps) {
                   <div>
                     <p className="text-sm text-slate-300 font-medium mb-1">Total Spent</p>
                     <h3 className="text-xl text-[#00A3FF] font-bold">
-                      ₹{bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0).toLocaleString('en-IN')}
+                      ₹<AnimatedCounter value={bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0)} formatter={(v) => v.toLocaleString('en-IN')} />
                     </h3>
                   </div>
                   <svg className="w-6 h-6 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -600,7 +639,7 @@ export default function UserDashboard({ onBackToHome }: UserDashboardProps) {
   ];
 
   return (
-    <div className="flex h-screen overflow-hidden relative bg-[#0A0F16] text-slate-300 font-sans antialiased">
+    <div className="page-transition flex h-screen overflow-hidden relative bg-[#0A0F16] text-slate-300 font-sans antialiased">
       {/* Sidebar Mobile Backdrop */}
       {isSidebarOpen && (
         <div

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP</title>
+
+    <!-- title img -->
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+</head>
+
+<body>
+    <!-- VERIFY OTP PAGE CONTAINER -->
+    <div class="min-h-screen bg-[#000000] text-white flex items-center justify-center p-0 md:p-6 lg:p-8 font-sans">
+        <div
+            class="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-12 bg-[#0C0C0C] lg:bg-transparent min-h-screen lg:min-h-[unset]">
+
+             
+            <div
+                class="md:flex flex-col justify-between relative overflow-hidden rounded-none lg:rounded-3xl p-8 lg:p-12 lg:min-h-175 w-full min-h-125 bg-[url('../img/Rectangle11.png')] bg-cover bg-center bg-no-repeat text-white">
+
+                <div class="z-10">
+                    <div class="flex items-center gap-2">
+                        <div class="  tracking-wide flex items-center gap-1">
+                            <img src="../img/bg_logo.png" alt="logo" class="h-12 w-auto object-contain">
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Headline and Carousel Indicator Sliders -->
+                <div class="z-10 text-center flex flex-col items-center space-y-4">
+                    <div class="space-y-1">
+                        <h2 class="text-2xl lg:text-3xl font-bold tracking-wider uppercase">Ride Your Way</h2>
+                        <p class="text-xs text-gray-400 tracking-wide">Affordable cars for your daily drives</p>
+                    </div>
+
+                    <!-- Slider Indicators (Active slide on the right to match image_1f5043.jpg) -->
+                    <div class="flex items-center gap-2 pt-2">
+                        <span class="w-6 h-1 rounded-full bg-white/40"></span>
+                        <span class="w-6 h-1 rounded-full bg-white/40"></span>
+                        <span class="w-8 h-1 rounded-full bg-white"></span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- RIGHT SIDE: OTP VERIFICATION FORM (Fully Responsive) -->
+            <div class="flex flex-col justify-center px-6 py-12 md:px-16 lg:px-4 max-w-xl mx-auto w-full">
+
+                <!-- Form Header -->
+                <div class="space-y-2 mb-8">
+                    <h1 class="text-3xl lg:text-4xl font-bold tracking-tight">Verify OTP</h1>
+                    <p class="text-xs md:text-sm text-gray-400 leading-relaxed font-medium">
+                        We've sent a 6 digit verification code to your email
+                        <span class="text-white font-semibold">r***t@gmail.com</span>, Please enter it below
+                    </p>
+                </div>
+
+                <!-- OTP Entry Form -->
+                <form class="space-y-6" onsubmit="event.preventDefault();">
+
+                    <!-- 6-Digit OTP Box Layout (Responsive sizing ensures it doesn't break on narrow screens) -->
+                    <div class="grid grid-cols-6 gap-2 sm:gap-3">
+                        <input type="text" maxLength="1"
+                            class="w-full h-12 sm:h-14 bg-[#1A1A1A] border border-white/10 rounded-xl text-center text-lg font-semibold text-white focus:outline-none focus:border-sky-500/50 transition-colors" />
+                        <input type="text" maxLength="1"
+                            class="w-full h-12 sm:h-14 bg-[#1A1A1A] border border-white/10 rounded-xl text-center text-lg font-semibold text-white focus:outline-none focus:border-sky-500/50 transition-colors" />
+                        <input type="text" maxLength="1"
+                            class="w-full h-12 sm:h-14 bg-[#1A1A1A] border border-white/10 rounded-xl text-center text-lg font-semibold text-white focus:outline-none focus:border-sky-500/50 transition-colors" />
+                        <input type="text" maxLength="1"
+                            class="w-full h-12 sm:h-14 bg-[#1A1A1A] border border-white/10 rounded-xl text-center text-lg font-semibold text-white focus:outline-none focus:border-sky-500/50 transition-colors" />
+                        <input type="text" maxLength="1"
+                            class="w-full h-12 sm:h-14 bg-[#1A1A1A] border border-white/10 rounded-xl text-center text-lg font-semibold text-white focus:outline-none focus:border-sky-500/50 transition-colors" />
+                        <input type="text" maxLength="1"
+                            class="w-full h-12 sm:h-14 bg-[#1A1A1A] border border-white/10 rounded-xl text-center text-lg font-semibold text-white focus:outline-none focus:border-sky-500/50 transition-colors" />
+                    </div>
+
+                    <!-- Submission Action Button -->
+                    <button type="submit"
+                        class="w-full bg-[#0082C4] hover:bg-[#0072ad] text-white text-sm font-semibold py-3.5 rounded-xl transition-colors shadow-lg shadow-sky-500/10 cursor-pointer">
+                        Verify & Continue
+                    </button>
+
+                    <!-- Resend Code Options Footer Link -->
+                    <div class="pt-2">
+                        <p class="text-xs text-gray-400 font-medium">
+                            Didn't receive the code?
+                            <a href="#"
+                                class="text-sky-500 hover:text-sky-400 transition-colors font-semibold ml-1">Resend
+                                Code</a>
+                        </p>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

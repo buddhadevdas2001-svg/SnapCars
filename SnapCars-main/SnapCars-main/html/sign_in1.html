@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-black">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snap Cars - Portal Selection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+
+</head>
+
+<body class="min-h-full flex items-center justify-center p-4 sm:p-6 md:p-8 text-white font-sans bg-black">
+
+    <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+
+        <div
+                class="md:flex flex-col justify-between relative overflow-hidden rounded-none lg:rounded-3xl p-8 lg:p-12 lg:min-h-175 w-full min-h-125 bg-[url('../img/Rectangle6.png')] bg-cover bg-center bg-no-repeat text-white">
+
+                <div class="z-10">
+                    <div class="flex items-center gap-2">
+                        <div class="  tracking-wide flex items-center gap-1">
+                            <img src="../img/bg_logo.png" alt="logo" class="h-12 w-auto object-contain">
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="z-10 text-center flex flex-col items-center space-y-4">
+                    <div class="space-y-1">
+                        <h2 class="text-2xl lg:text-3xl font-bold tracking-wider uppercase">Ride Your Way</h2>
+                        <p class="text-xs text-gray-400 tracking-wide">Affordable cars for your daily drives</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 pt-2">
+                        <span class="w-6 h-1 rounded-full bg-white/40"></span>
+                        <span class="w-6 h-1 rounded-full bg-white/40"></span>
+                        <span class="w-8 h-1 rounded-full bg-white"></span>
+                    </div>
+                </div>
+            </div>
+
+        <div
+            class="w-full max-w-md mx-auto lg:max-w-none bg-zinc-950/40 border border-zinc-900 rounded-3xl p-6 sm:p-10 lg:p-12 space-y-12 shadow-xl backdrop-blur-sm">
+
+            <a href="./user_dasboard.html"
+                class="block group relative space-y-3 p-4 rounded-2xl hover:bg-zinc-900/30 border border-transparent hover:border-zinc-800/40 transition-all duration-300">
+                <div class="space-y-1 text-center">
+                    <span
+                        class="text-xs font-bold tracking-widest text-sky-400 uppercase block group-hover:scale-105 transition-transform duration-300">
+                        User Portal
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-medium tracking-wide text-gray-300">
+                        For Become a <span
+                            class="font-bold text-white group-hover:text-sky-400 transition-colors">Customer</span>
+                    </h3>
+                </div>
+                <div
+                    class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 text-sky-400 text-lg hidden sm:block">
+                </div>
+            </a>
+
+            <div class="relative flex py-2 items-center">
+                <div class="grow border-t border-zinc-800/60"></div>
+                <span class="shrink mx-4 text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">OR</span>
+                <div class="grow border-t border-zinc-800/60"></div>
+            </div>
+
+            <a href="./admin_dashboard.html"
+                class="block group relative space-y-3 p-4 rounded-2xl hover:bg-zinc-900/30 border border-transparent hover:border-zinc-800/40 transition-all duration-300">
+                <div class="space-y-1 text-center">
+                    <span
+                        class="text-xs font-bold tracking-widest text-sky-400 uppercase block group-hover:scale-105 transition-transform duration-300">
+                        Admin Portal
+                    </span>
+                    <h3 class="text-xl sm:text-2xl font-medium tracking-wide text-gray-300">
+                        For Become a <span
+                            class="font-bold text-white group-hover:text-sky-400 transition-colors">Host</span>
+                    </h3>
+                </div>
+                <div
+                    class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-300 text-sky-400 text-lg hidden sm:block">
+                </div>
+            </a>
+
+        </div>
+
+    </main>
+</body>
+
+</html>

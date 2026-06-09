@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car details</title>
+
+    <!-- title img -->
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+</head>
+
+<body>
+    <!-- header part start -->
+    <header>
+        <!-- NAVBAR -->
+        <nav class="bg-black fixed z-50 w-full shadow-lg shadow-white/10">
+            <div class="mx-6 sm:mx-6 md:mx-6 lg:mx-6 xl:mx-6 ">
+
+                <div class="flex items-center justify-between h-16">
+
+                    <!-- LEFT: LOGO -->
+                    <div class="logo">
+                        <a href="#Home">
+                            <img src="../img/logo.png" alt="logo" class="h-12 w-auto object-contain">
+                        </a>
+                    </div>
+
+                    <!-- CENTER: MENU -->
+                    <div class="hidden md:flex space-x-8 text-[11px]">
+                        <a href="../index.html" class="text-gray-300 hover:text-white">Home</a>
+                        <a href="./cars.html" class="text-gray-300 hover:text-white">Cars</a>
+                        <a href="./my_booking.html" class="text-[#0080B4] border-b-2 border-[#0080B4] pb-1">My
+                            Booking</a>
+                        <a href="./contact.html" class="text-gray-300 hover:text-white">Contact</a>
+                        <a href="./about.html" class="text-gray-300 hover:text-white">About</a>
+                    </div>
+
+                    <!-- RIGHT: ACTIONS -->
+                    <div class="hidden md:flex items-center space-x-4 pr-2">
+
+                        <!-- SEARCH ICON -->
+                        <button class="text-white text-lg">
+                            <img src="../img/search.png" alt="Search" class="h-6 w-6">
+                        </button>
+
+                        <!-- LOGIN -->
+                        <a href="#"
+                            class="border border-white text-white px-4 py-2 rounded-md hover:bg-white hover:text-black transition text-[11px]">
+                            Log In
+                        </a>
+
+                        <!-- SIGN UP -->
+                        <a href="#"
+                            class="bg-white text-black px-4 py-2 rounded-md hover:bg-gray-200 transition text-[11px] shadow-lg shadow-white/20">
+                            Sign Up
+                        </a>
+                    </div>
+
+                    <!-- MOBILE MENU BUTTON -->
+                    <div class="md:hidden">
+                        <button id="menu-btn" class="text-white text-2xl">
+                            ☰
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MOBILE MENU -->
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-3 bg-black">
+                <a href="#" class="block text-[#0080B4]">Home</a>
+                <a href="#" class="block text-gray-300">Cars</a>
+                <a href="#" class="block text-gray-300">My Booking</a>
+                <a href="#" class="block text-gray-300">Contact</a>
+                <a href="#" class="block text-gray-300">About</a>
+
+                <div class="pt-3 space-y-2">
+                    <a href="#" class="block border border-white text-white text-center py-2 rounded-md">Log In</a>
+                    <a href="#" class="block bg-white text-black text-center py-2 rounded-md">Sign Up</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- TOGGLE SCRIPT -->
+        <script>
+            const btn = document.getElementById('menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        </script>
+    </header>
+    <!-- header part end -->
+
+    <!-- main part start -->
+    <main>
+        <!-- CAR DETAILS & BOOKING PROFILE CARD SECTION -->
+        <section class="w-full bg-[#000000] py-8 px-4 sm:px-6 lg:px-8 text-white font-sans pt-20">
+            <div class="max-w-7xl mx-auto space-y-6">
+
+                <!-- 1. BREADCRUMBS LAYER -->
+                <nav class="flex items-center gap-2 text-xs font-medium text-gray-400 select-none">
+                    <a href="../index.html" class="hover:text-white transition-colors">Home</a>
+                    <img src="../img/weui_arrow-outlined.png" alt="corser" class="h-4 w-2">
+                    <a href="./cars.html" class="hover:text-white transition-colors">Cars</a>
+                    <img src="../img/weui_arrow-outlined.png" alt="corser" class="h-4 w-2">
+                    <span class="text-[#0082C4] font-semibold">Car details</span>
+                </nav>
+
+                <!-- 2. MAIN VEHICLE TYPOGRAPHY HEADER -->
+                <div class="space-y-2.5">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">Tata Nexon</h1>
+
+                    <!-- Meta Badges & Class Specs -->
+                    <div class="flex flex-wrap items-center gap-3 text-xs">
+                        <!-- Star Rating Capsule -->
+                        <div
+                            class="bg-white/10 text-white border border-white/10 rounded-full px-2.5 py-1 flex items-center gap-1 font-medium">
+                            <img src="../img/material-symbols_star.png" alt="star" class="h-4 w-4">
+                            <span class="text-[#0080B4] font-bold">4.9</span>
+                            <span class="text-gray-400">(129 reviews)</span>
+                        </div>
+
+                        <span class="text-gray-500 font-bold text-[10px]">•</span>
+                        <span class="text-[#0082C4] font-bold uppercase tracking-wider text-[11px]">Premium Class</span>
+                        <span class="text-gray-500 font-bold text-[10px]">•</span>
+                        <span class="text-[#0082C4] font-bold uppercase tracking-wider text-[11px]">2024 Model</span>
+                    </div>
+                </div>
+
+                <!-- 3. SPLIT WORKSPACE: MEDIA STUDIO VS BOOKING CONTAINER -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
+
+                    <!-- LEFT WORKSPACE: MEDIA PRESENTATION STUDIO (Takes 7/12 layout width) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <!-- Large Spotlight Frame Hero Hero Image -->
+                        <div class="w-full rounded-2xl overflow-hidden border border-white/5 bg-[#0a1120] relative aspect-16/10 shadow-2xl">
+  <img src="../img/Rectangle15.png" alt="Tata Nexon Hero Spotlight View"
+    class="w-full h-full object-cover object-center filter brightness-95" />
+  <!-- Headlight overlays -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-[30%] left-[25%] w-2 h-2 bg-white rounded-full opacity-80 shadow-xl"></div>
+    <div class="absolute top-[30%] right-[25%] w-2 h-2 bg-white rounded-full opacity-80 shadow-xl"></div>
+    <div class="absolute top-[35%] left-[25%] w-8 h-1 bg-white/30 rounded-sm blur-sm"></div>
+    <div class="absolute top-[35%] right-[25%] w-8 h-1 bg-white/30 rounded-sm blur-sm"></div>
+  </div>
+</div>
+
+                        <!-- Horizontal Multi-Angle Media Preview Thumbnails Track -->
+                        <div class="grid grid-cols-4 gap-3">
+                            <div
+                                class="aspect-video rounded-xl overflow-hidden border-2 border-cyan-500 bg-[#0a1120] cursor-pointer shadow-md">
+                                <img src="../img/Rectangle23.png" class="w-full h-full object-cover"
+                                    alt="Interior Cluster Preview" />
+                            </div>
+                            <div
+                                class="aspect-video rounded-xl overflow-hidden border border-white/10 bg-[#0a1120] hover:border-white/30 transition-colors cursor-pointer shadow-md">
+                                <img src="../img/Rectangle24.png" class="w-full h-full object-cover"
+                                    alt="Steering Setup Preview" />
+                            </div>
+                            <div
+                                class="aspect-video rounded-xl overflow-hidden border border-white/10 bg-[#0a1120] hover:border-white/30 transition-colors cursor-pointer shadow-md">
+                                <img src="../img/Rectangle25.png" class="w-full h-full object-cover"
+                                    alt="Console Console Preview" />
+                            </div>
+                            <div
+                                class="aspect-video rounded-xl overflow-hidden border border-white/10 bg-[#0a1120] hover:border-white/30 transition-colors cursor-pointer shadow-md">
+                                <img src="../img/Rectangle26.png" class="w-full h-full object-cover"
+                                    alt="Rear Backrest Premium Preview" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT WORKSPACE: LIGHT INTERACTIVE BOOKING PANEL (Takes 5/12 layout width) -->
+                    <div
+                        class="lg:col-span-5 bg-white text-[#1a1a1a] rounded-2xl p-6 sm:p-8 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] border border-gray-100 flex flex-col justify-between min-h-120">
+                        <div class="space-y-5">
+
+                            <!-- Pricing & Real-time Availability Header Block -->
+                            <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-3xl font-bold text-gray-900 tracking-tight">₹ 1750</span>
+                                    <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">/per
+                                        day</span>
+                                </div>
+                                <!-- Status Pill -->
+                                <div
+                                    class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#6ADEA6] bg-green-50 px-2.5 py-1 rounded-md uppercase tracking-wider border border-green-100">
+                                    <img src="../img/lsicon_check-correct-filled.png" alt="check">
+                                    Available
+                                </div>
+                            </div>
+
+                            <!-- Form Input Fields Stack -->
+                            <div class="space-y-4">
+                                <!-- Input 1: Pickup Location -->
+                                <div class="space-y-1.5">
+                                    <label class="text-xs font-bold text-gray-600 uppercase tracking-wide block">Pickup
+                                        location</label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-3.5 flex items-center text-gray-400">
+                                            <img src="../img/boxicons_location.png" alt="location" class="h-4 w-4">
+                                        </span>
+                                        <input type="text" value="Salt Lake , Sector 5, Kolkata" readonly
+                                            class="w-full bg-[#D9D9D9] text-gray-800 font-semibold text-sm rounded-xl pl-10 pr-4 py-3 border border-transparent focus:outline-none cursor-not-allowed" />
+                                    </div>
+                                </div>
+
+                                <!-- Date Split Input Matrix Grid -->
+                                <div class="grid grid-cols-2 gap-4">
+                                    <!-- Input 2a: Pick-Up Date -->
+                                    <div class="space-y-1.5">
+                                        <label
+                                            class="text-xs font-bold text-gray-600 uppercase tracking-wide block">Pick-Up
+                                            Date</label>
+                                        <input type="text" value="11/09/2026" readonly
+                                            class="w-full bg-[#D9D9D9] text-gray-800 font-semibold text-sm rounded-xl px-4 py-3 border border-transparent focus:outline-none cursor-not-allowed" />
+                                    </div>
+                                    <!-- Input 2b: Drop-off Date -->
+                                    <div class="space-y-1.5">
+                                        <label
+                                            class="text-xs font-bold text-gray-600 uppercase tracking-wide block">Drop-off
+                                            Date</label>
+                                        <input type="text" value="12/09/2026" readonly
+                                            class="w-full bg-[#D9D9D9] text-gray-800 font-semibold text-sm rounded-xl px-4 py-3 border border-transparent focus:outline-none cursor-not-allowed" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Total Aggregation Line Pricing Recapitulation Card Box -->
+                            <div
+                                class="bg-[#D9D9D9]/70 border border-gray-200/40 rounded-xl p-4 space-y-2.5 text-xs font-semibold text-gray-700">
+                                <div class="flex justify-between items-center">
+                                    <span>5 Days rental</span>
+                                    <span class="text-gray-900 font-bold">₹ 8750</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span>Insurance Premium</span>
+                                    <span class="text-gray-900 font-bold">₹ 1420</span>
+                                </div>
+                                <div
+                                    class="border-t border-gray-300 pt-2.5 mt-1 flex justify-between items-center text-sm font-black text-gray-900">
+                                    <span class="uppercase tracking-wide text-xs text-gray-600">Total Price</span>
+                                    <span class="text-base font-black">₹ 10,170</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Action Submit Trigger Button Layer -->
+                        <div class="pt-5">
+                            <button type="submit"
+                                class="w-full bg-[#0080B4] hover:bg-[#0072ad] text-white font-bold text-sm sm:text-base py-3.5 rounded-xl transition-colors shadow-lg shadow-sky-500/10 inline-flex items-center justify-center gap-2 cursor-pointer">
+                                Confirm Booking
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VEHICLE SPECIFICATIONS & ABOUT SECTION -->
+        <section class="w-full bg-[#000000] py-16 px-4 sm:px-6 lg:px-8 text-white font-sans selection:bg-[#0082C4]/30">
+            <div class="max-w-7xl mx-auto space-y-12">
+
+                <!-- SECTION 1: VEHICLE SPECIFICATIONS METRICS -->
+                <div class="space-y-5">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
+                        Vehicle Specifications
+                    </h2>
+
+                    <!-- Specification Highlight Cards Grid Layout -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+
+                        <!-- Spec Card 1: Transmission -->
+                        <div
+                            class="bg-white text-[#1a1a1a] rounded-xl p-5 flex flex-col items-center justify-center text-center space-y-2.5 shadow-lg transform transition-all hover:-translate-y-1 duration-300">
+                            <div class="text-[#0082C4]">
+                                <!-- Gearbox/Transmission Icon -->
+                                <img src="../img/fluent_transmission-20-filled.png" alt="gear">
+                            </div>
+                            <div class="space-y-0.5">
+                                <span
+                                    class="block text-[10px] font-bold text-gray-500 uppercase tracking-widest">Transmission</span>
+                                <span
+                                    class="block text-xs sm:text-sm font-black text-gray-900 uppercase tracking-tight">9-Speed
+                                    Auto</span>
+                            </div>
+                        </div>
+
+                        <!-- Spec Card 2: Seats -->
+                        <div
+                            class="bg-white text-[#1a1a1a] rounded-xl p-5 flex flex-col items-center justify-center text-center space-y-2.5 shadow-lg transform transition-all hover:-translate-y-1 duration-300">
+                            <div class="text-[#0082C4]">
+                                <!-- Passenger Seat Icon -->
+                                <img src="../img/mingcute_seat-line.png" alt="seat">
+                            </div>
+                            <div class="space-y-0.5">
+                                <span
+                                    class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest">Seats</span>
+                                <span
+                                    class="block text-xs sm:text-sm font-black text-gray-900 uppercase tracking-tight">5
+                                    Passengers</span>
+                            </div>
+                        </div>
+
+                        <!-- Spec Card 3: Fuel -->
+                        <div
+                            class="bg-white text-[#1a1a1a] rounded-xl p-5 flex flex-col items-center justify-center text-center space-y-2.5 shadow-lg transform transition-all hover:-translate-y-1 duration-300">
+                            <div class="text-[#0082C4]">
+                                <!-- Fuel Station Icon -->
+                                <img src="../img/lucide_fuel.png" alt="fuel">
+                            </div>
+                            <div class="space-y-0.5">
+                                <span
+                                    class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest">Fuel</span>
+                                <span
+                                    class="block text-xs sm:text-sm font-black text-gray-900 uppercase tracking-tight">Hybrid
+                                    Efficiency</span>
+                            </div>
+                        </div>
+
+                        <!-- Spec Card 4: Engine -->
+                        <div
+                            class="bg-white text-[#1a1a1a] rounded-xl p-5 flex flex-col items-center justify-center text-center space-y-2.5 shadow-lg transform transition-all hover:-translate-y-1 duration-300">
+                            <div class="text-[#0082C4]">
+                                <!-- Engine Cylinder Block Icon -->
+                                <img src="../img/tabler_engine.png" alt="engine">
+                            </div>
+                            <div class="space-y-0.5">
+                                <span
+                                    class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest">Engine</span>
+                                <span
+                                    class="block text-xs sm:text-sm font-black text-gray-900 uppercase tracking-tight">3.0L
+                                    W16 Turbo</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- REUSABLE HORIZONTAL DIVIDER BAR -->
+                <hr class="border-white/5" />
+
+                <!-- SECTION 2: ABOUT THIS VEHICLE -->
+                <div class="space-y-4 max-w-4xl">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
+                        About This Vehicle
+                    </h2>
+                    <p
+                        class="text-xs sm:text-sm text-gray-400 font-normal leading-relaxed text-justify sm:text-left tracking-wide">
+                        Experience the pinnacle of automotive engineering with the 2024 Executive Apex. Designed for
+                        those who demand uncompromising performance and unparalleled comfort, this luxury sedan features
+                        a whisper-quiet cabin lined with premium Nappa leather and real walnut trim. Equipped with the
+                        latest safety assistance systems and a panoramic glass roof, it transforms every journey into a
+                        first-class experience.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VERIFIED REVIEWS / TESTIMONIALS SECTION -->
+        <section class="w-full bg-[#000000] py-16 px-4 sm:px-6 lg:px-8 text-white font-sans overflow-hidden">
+            <div class="max-w-7xl mx-auto space-y-10">
+
+                <!-- HEADER BAR: TITLE & INTERACTIVE CTA -->
+                <div class="flex items-center justify-between border-b border-white/5 pb-5">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white">
+                        Verified Reviews
+                    </h2>
+                    <a href="#"
+                        class="text-xs sm:text-sm font-semibold text-[#0082C4] hover:text-[#0072ad] transition-colors tracking-wide decoration-2  cursor-pointer">
+                        Write a review
+                    </a>
+                </div>
+
+                <!-- RESPONSIVE REVIEWS GRID / FLEX TRACK -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Review Card 1 -->
+                    <div class="bg-white p-4 rounded-2xl flex flex-col justify-between shadow-xl">
+                        <div>
+
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <img src="../img/img.png" alt="Sarah Johnson"
+                                        class="w-12 h-12 rounded-full object-cover border-2 border-gray-100" />
+                                    <div>
+                                        <h4 class="text-gray-900 font-bold text-xs">Sarah Johnson</h4>
+                                        <p class="text-gray-500 text-[11px]">Verified Customer</p>
+                                    </div>
+                                </div>
+                                <div class="flex">
+                                    <img src="../img/5star.png" alt="5 star" class="h-4 w-20 " />
+                                </div>
+                            </div>
+
+                            <span
+                                class="inline-block px-3 py-1 bg-sky-50 text-sky-600 rounded-full text-[10px] font-bold mb-4 uppercase tracking-wider">Tata
+                                Nexon Rental
+                            </span>
+
+                            <!-- review content -->
+                            <p class="text-gray-600 text-[11px] leading-relaxed mb-4 italic">
+                                “I booked a Tata Nexon from Snap Car for a short family trip in Kolkata, and the
+                                experience was excellent. The car was spotless, comfortable, and drove smoothly
+                                throughout the journey. I liked the clear pricing policy with zero surprise charges, and
+                                the booking process was quick and very convenient.”
+                            </p>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 text-[11px]">10 days ago</span>
+                            <div class="flex items-center gap-4 text-gray-400">
+                                <button
+                                    class="flex items-center gap-1.5 text-[11px] hover:text-sky-500 transition-colors">
+                                    <img src="../img/Frame(1).png" alt="like" class="h-5 w-3" />
+                                    24
+                                </button>
+                                <button
+                                    class="flex items-center gap-1.5 text-[11px] hover:text-sky-500 transition-colors">
+                                    <img src="../img/svg.png" alt="replay" class="h-3 w-3" />
+                                    Reply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review Card 2 -->
+                    <div class="bg-white p-4 rounded-2xl flex flex-col justify-between shadow-xl">
+                        <div>
+
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <img src="../img/img.png" alt="Sarah Johnson"
+                                        class="w-12 h-12 rounded-full object-cover border-2 border-gray-100" />
+                                    <div>
+                                        <h4 class="text-gray-900 font-bold text-xs">Sarah Johnson</h4>
+                                        <p class="text-gray-500 text-[11px]">Verified Customer</p>
+                                    </div>
+                                </div>
+                                <div class="flex">
+                                    <img src="../img/5star.png" alt="5 star" class="h-4 w-20 " />
+                                </div>
+                            </div>
+
+                            <span
+                                class="inline-block px-3 py-1 bg-sky-50 text-sky-600 rounded-full text-[10px] font-bold mb-4 uppercase tracking-wider">Tata
+                                Nexon Rental
+                            </span>
+
+                            <!-- review content -->
+                            <p class="text-gray-600 text-[11px] leading-relaxed mb-4 italic">
+                                “Excellent experience with Snap Car’s Tata Nexon rental option. The SUV was extremely
+                                well-maintained and drove smoothly through busy city roads. Pickup was punctual,
+                                paperwork was completed quickly, and fuel efficiency was great for long journeys.
+                                Strongly recommended for anyone searching for a dependable self-drive SUV.”
+                            </p>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 text-[11px]">3 days ago</span>
+                            <div class="flex items-center gap-4 text-gray-400">
+                                <button
+                                    class="flex items-center gap-1.5 text-[11px] hover:text-sky-500 transition-colors">
+                                    <img src="../img/Frame(1).png" alt="like" class="h-5 w-3" />
+                                    24
+                                </button>
+                                <button
+                                    class="flex items-center gap-1.5 text-[11px] hover:text-sky-500 transition-colors">
+                                    <img src="../img/svg.png" alt="replay" class="h-3 w-3" />
+                                    Reply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review Card 3 -->
+                    <div class="bg-white p-4 rounded-2xl flex flex-col justify-between shadow-xl">
+                        <div>
+
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex items-center gap-3">
+                                    <img src="../img/img.png" alt="Sarah Johnson"
+                                        class="w-12 h-12 rounded-full object-cover border-2 border-gray-100" />
+                                    <div>
+                                        <h4 class="text-gray-900 font-bold text-xs">Sarah Johnson</h4>
+                                        <p class="text-gray-500 text-[11px]">Verified Customer</p>
+                                    </div>
+                                </div>
+                                <div class="flex">
+                                    <img src="../img/5star.png" alt="5 star" class="h-4 w-20 " />
+                                </div>
+                            </div>
+
+                            <span
+                                class="inline-block px-3 py-1 bg-sky-50 text-sky-600 rounded-full text-[10px] font-bold mb-4 uppercase tracking-wider">Tata
+                                Nexon Rental
+                            </span>
+
+                            <!-- review content -->
+                            <p class="text-gray-600 text-[11px] leading-relaxed mb-4 italic">
+                                “Great experience with Snap Car’s Tata Nexon rental service. The vehicle felt almost
+                                brand new and handled city traffic really well. Delivery was on time, documents were
+                                ready, and the mileage was impressive for a long drive. Highly recommended for anyone
+                                looking for a reliable self-drive SUV.”
+                            </p>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400 text-[11px]">1 month ago</span>
+                            <div class="flex items-center gap-4 text-gray-400">
+                                <button
+                                    class="flex items-center gap-1.5 text-[11px] hover:text-sky-500 transition-colors">
+                                    <img src="../img/Frame(1).png" alt="like" class="h-5 w-3" />
+                                    24
+                                </button>
+                                <button
+                                    class="flex items-center gap-1.5 text-[11px] hover:text-sky-500 transition-colors">
+                                    <img src="../img/svg.png" alt="replay" class="h-3 w-3" />
+                                    Reply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- REFINED ALTERNATIVES CAR RECOMMENDATION SECTION -->
+        <section class="w-full bg-[#000000] py-16 px-4 sm:px-6 lg:px-8 text-white font-sans overflow-hidden">
+            <div class="max-w-7xl mx-auto space-y-8">
+
+                <!-- SECTION TITLE -->
+                <div class="border-b border-white/5 pb-4">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-[#0082C4]">
+                        Refined Alternatives
+                    </h2>
+                </div>
+
+                <!-- TOUCH CAROUSEL SCROLL TRACK (Swipes on mobile, expands on desktop) -->
+                <div
+                    class="overflow-x-auto pb-6 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 scrollbar-thin scroll-smooth snap-x snap-mandatory">
+
+                    <div class="flex overflow-x-auto md:grid md:grid-cols-4 gap-8 pb-8 scroll-smooth scrollbar-hide cursor-grab
+                        active:cursor-grabbing ">
+
+                        <div class="flex gap-4 w-max min-w-[320px]">
+
+                            <!-- cart 1 -->
+                            <div
+                                class="w-max min-w-75 h-95 bg-linear-to-b from-white/5 to-transparent border border-white/10 rounded-2xl p-5 flex flex-col justify-between snap-center hover:border-sky-500/30 transition-all group  relative overflow-hidden">
+
+                                <!-- BACKGROUND IMAGE -->
+                                <img src="../img/card.png" class="absolute inset-0 w-full h-full object-cover"
+                                    alt=" tata nexon">
+
+                                <div class="flex justify-between items-start  relative z-10">
+                                    <div>
+                                        <h3 class="text-2xl font-semibold tracking-tight">Tata Nexon</h3>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span
+                                                class="bg-white/5 text-gray-300 text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Luxury
+                                                SUV</span>
+                                            <span
+                                                class="bg-[#097E11] text-white text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Available
+                                                now</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class=" hover:scale-[1.2] transition-transform duration-500 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                                        <img src="../img/love.png" alt="Love" class="h-8 w-8 object-contain">
+                                    </button>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <div class="flex items-center gap-1 mb-2">
+                                        <img src="../img/star-icon.png" alt="star" class="h-4 w-4">
+                                        <span class="text-sm font-semibold text-gray-300">4.5</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center pb-1 mb-1">
+                                        <div>
+                                            <span class="text-xl font-bold">₹2,200</span>
+                                            <span class="text-[11px] text-gray-400">/day</span>
+                                        </div>
+
+                                        <a href="#" class="text-[10px] text-white hover:underline">View Details</a>
+
+                                        <button class=" bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold py-2 px-3 rounded-lg transition-all shadow-lg shadow-sky-500/20">
+                                            Book Now
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-gray-400">
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/f7_person-2.png" alt="person"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">5 Seats</span>
+
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/streamline_gas-station-fuel.png" alt="gas"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Petrol</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/gear.png" alt="gear" class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Manual</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- cart 2 -->
+                            <div
+                                class="w-max min-w-75 h-95 bg-linear-to-b from-white/5 to-transparent border border-white/10 rounded-2xl p-5 flex flex-col justify-between snap-center hover:border-sky-500/30 transition-all group  relative overflow-hidden">
+
+                                <!-- BACKGROUND IMAGE -->
+                                <img src="../img/card(1).png" class="absolute inset-0 w-full h-full object-cover"
+                                    alt=" tata nexon">
+
+                                <div class="flex justify-between items-start  relative z-10">
+                                    <div>
+                                        <h3 class="text-2xl font-semibold tracking-tight">Maruti Suzuki Swift</h3>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span
+                                                class="bg-white/5 text-gray-300 text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Hatchback</span>
+                                            <span
+                                                class="bg-[#ff0000] text-white text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Only
+                                                2 left</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class=" hover:scale-[1.2] transition-transform duration-500 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                                        <img src="../img/love.png" alt="Love" class="h-8 w-8 object-contain">
+                                    </button>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <div class="flex items-center gap-1 mb-2">
+                                        <img src="../img/star-icon.png" alt="star" class="h-4 w-4">
+                                        <span class="text-sm font-semibold text-gray-300">4.2</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center pb-1 mb-1">
+                                        <div>
+                                            <span class="text-xl font-bold">₹1,200</span>
+                                            <span class="text-[11px] text-gray-400">/day</span>
+                                        </div>
+
+                                        <a href="#" class="text-[10px] text-white hover:underline">View Details</a>
+
+                                        <button
+                                            class=" bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold py-2 px-3 rounded-lg transition-all shadow-lg shadow-sky-500/20">
+                                            Book Now
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-gray-400">
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/f7_person-2.png" alt="person"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">5 Seats</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/streamline_gas-station-fuel.png" alt="gas"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Petrol</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/gear.png" alt="gear" class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Manual</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- cart 3 -->
+                            <div
+                                class=" w-max min-w-75 h-95 bg-linear-to-b from-white/5 to-transparent border border-white/10 rounded-2xl p-5 flex flex-col justify-between snap-center hover:border-sky-500/30 transition-all group  relative overflow-hidden">
+
+                                <!-- BACKGROUND IMAGE -->
+                                <img src="../img/card(2).png" class="absolute inset-0 w-full h-full object-cover"
+                                    alt=" tata nexon">
+
+                                <div class="flex justify-between items-start  relative z-10">
+                                    <div>
+                                        <h3 class="text-2xl font-semibold tracking-tight">Honda City</h3>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span
+                                                class="bg-white/5 text-gray-300 text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Sedan</span>
+                                            <span
+                                                class="bg-[#097E11] text-white text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Available
+                                                now</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class=" hover:scale-[1.2] transition-transform duration-500 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                                        <img src="../img/love.png" alt="Love" class="h-8 w-8 object-contain">
+                                    </button>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <div class="flex items-center gap-1 mb-2">
+                                        <img src="../img/star-icon.png" alt="star" class="h-4 w-4">
+                                        <span class="text-sm font-semibold text-gray-300">4.6</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center pb-1 mb-1">
+                                        <div>
+                                            <span class="text-xl font-bold">₹2,500</span>
+                                            <span class="text-[11px] text-gray-400">/day</span>
+                                        </div>
+
+                                        <a href="#" class="text-[10px] text-white hover:underline">View Details</a>
+
+                                        <button
+                                            class=" bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold py-2 px-3 rounded-lg transition-all shadow-lg shadow-sky-500/20">
+                                            Book Now
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-gray-400">
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/f7_person-2.png" alt="person"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">5 Seats</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/streamline_gas-station-fuel.png" alt="gas"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Petrol</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/gear.png" alt="gear" class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Manual</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- cart 4 -->
+                            <div
+                                class="w-max min-w-75 h-95 bg-linear-to-b from-white/5 to-transparent border border-white/10 rounded-2xl p-5 flex flex-col justify-between snap-center hover:border-sky-500/30 transition-all group  relative overflow-hidden">
+
+                                <!-- BACKGROUND IMAGE -->
+                                <img src="../img/card.png" class="absolute inset-0 w-full h-full object-cover"
+                                    alt=" tata nexon">
+
+                                <div class="flex justify-between items-start  relative z-10">
+                                    <div>
+                                        <h3 class="text-2xl font-semibold tracking-tight">Hyundai Creta</h3>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span
+                                                class="bg-white/5 text-gray-300 text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Luxury
+                                                SUV</span>
+                                            <span
+                                                class="bg-[#097E11] text-white text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Available
+                                                now</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class=" hover:scale-[1.2] transition-transform duration-500 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                                        <img src="../img/love.png" alt="Love" class="h-8 w-8 object-contain">
+                                    </button>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <div class="flex items-center gap-1 mb-2">
+                                        <img src="../img/star-icon.png" alt="star" class="h-4 w-4">
+                                        <span class="text-sm font-semibold text-gray-300">4.6</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center pb-1 mb-1">
+                                        <div>
+                                            <span class="text-xl font-bold">₹2,500</span>
+                                            <span class="text-[11px] text-gray-400">/day</span>
+                                        </div>
+
+                                        <a href="#" class="text-[10px] text-white hover:underline">View Details</a>
+
+                                        <button
+                                            class=" bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold py-2 px-3 rounded-lg transition-all shadow-lg shadow-sky-500/20">
+                                            Book Now
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-gray-400">
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/f7_person-2.png" alt="person"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">5 Seats</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/streamline_gas-station-fuel.png" alt="gas"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Petrol</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/gear.png" alt="gear" class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Manual</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- cart 5 -->
+                            <div
+                                class="w-max min-w-75 h-95 bg-linear-to-b from-white/5 to-transparent border border-white/10 rounded-2xl p-5 flex flex-col justify-between snap-center hover:border-sky-500/30 transition-all group  relative overflow-hidden">
+
+                                <!-- BACKGROUND IMAGE -->
+                                <img src="../img/card.png" class="absolute inset-0 w-full h-full object-cover"
+                                    alt=" tata nexon">
+
+                                <div class="flex justify-between items-start  relative z-10">
+                                    <div>
+                                        <h3 class="text-2xl font-semibold tracking-tight">Tata Altroz</h3>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span
+                                                class="bg-white/5 text-gray-300 text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Hatchback</span>
+                                            <span
+                                                class="bg-[#097E11] text-white text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Available
+                                                now</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class=" hover:scale-[1.2] transition-transform duration-500 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                                        <img src="../img/love.png" alt="Love" class="h-8 w-8 object-contain">
+                                    </button>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <div class="flex items-center gap-1 mb-2">
+                                        <img src="../img/star-icon.png" alt="star" class="h-4 w-4">
+                                        <span class="text-sm font-semibold text-gray-300">4.4</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center pb-1 mb-1">
+                                        <div>
+                                            <span class="text-xl font-bold">₹1,300</span>
+                                            <span class="text-[11px] text-gray-400">/day</span>
+                                        </div>
+
+                                        <a href="#" class="text-[10px] text-white hover:underline">View Details</a>
+
+                                        <button
+                                            class=" bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold py-2 px-3 rounded-lg transition-all shadow-lg shadow-sky-500/20">
+                                            Book Now
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-gray-400">
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/f7_person-2.png" alt="person"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">5 Seats</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/streamline_gas-station-fuel.png" alt="gas"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Petrol</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/gear.png" alt="gear" class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Manual</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- cart 6 -->
+                            <div
+                                class="w-max min-w-75 h-95 bg-linear-to-b from-white/5 to-transparent border border-white/10 rounded-2xl p-5 flex flex-col justify-between snap-center hover:border-sky-500/30 transition-all group  relative overflow-hidden">
+
+                                <!-- BACKGROUND IMAGE -->
+                                <img src="../img/card.png" class="absolute inset-0 w-full h-full object-cover"
+                                    alt=" tata nexon">
+
+                                <div class="flex justify-between items-start  relative z-10">
+                                    <div>
+                                        <h3 class="text-2xl font-semibold tracking-tight">Tata Nexon</h3>
+                                        <div class="flex items-center gap-2 mt-2">
+                                            <span
+                                                class="bg-white/5 text-gray-300 text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Luxury
+                                                SUV</span>
+                                            <span
+                                                class="bg-[#097E11] text-white text-[10px] font-bold px-2 py-1 rounded-md border border-white/10">Available
+                                                now</span>
+                                        </div>
+                                    </div>
+                                    <button
+                                        class=" hover:scale-[1.2] transition-transform duration-500 drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+                                        <img src="../img/love.png" alt="Love" class="h-8 w-8 object-contain">
+                                    </button>
+                                </div>
+
+                                <div class="relative z-10">
+                                    <div class="flex items-center gap-1 mb-2">
+                                        <img src="../img/star-icon.png" alt="star" class="h-4 w-4">
+                                        <span class="text-sm font-semibold text-gray-300">4.5</span>
+                                    </div>
+
+                                    <div class="flex justify-between items-center pb-1 mb-1">
+                                        <div>
+                                            <span class="text-xl font-bold">₹2,200</span>
+                                            <span class="text-[11px] text-gray-400">/day</span>
+                                        </div>
+
+                                        <a href="#" class="text-[10px] text-white hover:underline">View Details</a>
+
+                                        <button
+                                            class=" bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold py-2 px-3 rounded-lg transition-all shadow-lg shadow-sky-500/20">
+                                            Book Now
+                                        </button>
+                                    </div>
+
+                                    <div class="grid grid-cols-3 gap-2 text-center text-[10px] text-gray-400">
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/f7_person-2.png" alt="person"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">5 Seats</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 p-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/streamline_gas-station-fuel.png" alt="gas"
+                                                class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Petrol</span>
+                                        </div>
+                                        <div
+                                            class="bg-white/5 py-2 rounded-lg border border-white/5 flex flex-row justify-center items-center gap-1">
+                                            <img src="../img/gear.png" alt="gear" class="w-4 h-4 object-contain">
+                                            <span class="font-semibold text-gray-200">Manual</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MINIMAL SCROLLBAR SYSTEM FOR TRACK -->
+        <style>
+            .scrollbar-thin::-webkit-scrollbar {
+                height: 5px;
+            }
+
+            .scrollbar-thin::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.02);
+                border-radius: 99px;
+            }
+
+            .scrollbar-thin::-webkit-scrollbar-thumb {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 99px;
+            }
+
+            .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+                background: #0082C4;
+            }
+        </style>
+    </main>
+    <!-- main part end -->
+
+    <!-- footer part start -->
+    <footer class="bg-[#000000] text-gray-400 text-xs font-semibold font-sans relative overflow-hidden">
+
+        <div class="absolute bottom-0 left-1/2 
+              w-300 h-40 bg-[#0080B4] 
+              opacity-15 blur-3xl 
+              rounded-full -translate-x-1/2 my-15">
+        </div>
+
+        <div class=" w-full px-6 md:px-8 lg:px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-6  relative z-10">
+
+            <div class="flex flex-col space-y-8">
+                <a href="#" class="text-white text-2xl font-black tracking-wider flex items-center gap-1">
+                    <img src="../img/logo.png" alt="SnapCars" class="w-30 h-15">
+                </a>
+                <p class="text-gray-400 leading-relaxed max-w-xs">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas diam nisi, commodo quis orci
+                    quis, iaculis porta felis.
+                </p>
+            </div>
+
+
+            <div class="flex flex-col space-y-6 pl-0 md:pl-0 lg:pl-20">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Quick Link</h3>
+                <ul class="space-y-3">
+                    <li><a href="../index.html" class="hover:text-white transition-colors text-xs">Home</a></li>
+                    <li><a href="./cars.html" class="hover:text-white transition-colors text-xs">Cars</a></li>
+                    <li><a href="./my_booking.html" class="hover:text-white transition-colors text-xs whitespace-nowrap">My booking</a>
+                    </li>
+                    <li><a href="./contact.html" class="hover:text-white transition-colors text-xs">Contact</a></li>
+                    <li><a href="./about.html" class="hover:text-white transition-colors text-xs">About</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Contact Us</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <img src="../img/typcn_location.png" alt="location" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs leading-relaxed whitespace-nowrap">45 Park Street,<br
+                                class="hidden md:block lg:hidden"> Kolkata - 700016</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/ic_baseline-phone.png" alt="phone" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">+91 9123456789</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/mingcute_mail-line.png" alt="mail" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">first@lane.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Follow Us</h3>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://www.facebook.com/" class="duration-300">
+                        <img src="./img/uil_facebook.png" alt="facebook" class="h-6 w-6">
+                    </a>
+                    <a href="https://x.com/" class="duration-300">
+                        <img src="./img/Vector2.png" alt="twitter" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.linkedin.com/" class="duration-300">
+                        <img src="./img/Vector(1).png" alt="linkedin" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.instagram.com/" class="duration-300">
+                        <img src="./img/Vector(2).png" alt="insta" class="h-6 w-6">
+                    </a>
+                </div>
+
+                <form class="flex gap-2">
+                    <div class="relative max-w-sm">
+                        <input type="email" placeholder="Join Our newsletter"
+                            class="w-full bg-[#111827] border border-white/10 rounded-lg py-2.5 px-4 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-all" />
+                    </div>
+                    <button type="submit"
+                        class="px-3 py-2.5 bg-[#0080B4] text-white font-medium text-xs rounded-lg hover:bg-sky-500 transition-colors duration-300 shadow-lg">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-[#0080B4] flex justify-between px-6 md:px-8 lg:px-6">
+            <div class="text-white text-center py-4 text-xs">
+                &copy; 2026 <a href="#">SnapCars. </a> All rights reserved.
+            </div>
+            <div class="text-white text-center py-4 text-xs flex gap-2">
+                <a href="./html/privacy_policy.html" class="flex whitespace-nowrap gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Privacy Policy</a>
+                <a href="./html/about.html#blog" class="flex gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Blogs</a>
+            </div>
+        </div>
+    </footer>
+    <!-- footer part end -->
+</body>
+
+</html>

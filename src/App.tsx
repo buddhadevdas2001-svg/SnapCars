@@ -46,7 +46,7 @@ interface Review {
 }
 
 export default function App() {
-  const { isLoggedIn, user, logout } = useAuth();
+  const { isLoggedIn, user, logout, isAdmin } = useAuth();
   const userEmail = user?.email || '';
   const [selectedVehicleId, setSelectedVehicleId] = useState<string | null>(null);
 
@@ -73,7 +73,7 @@ export default function App() {
   }, [isLoggedIn]);
 
   // 1b. Search Box Selection States
-  const [selectedLocation, setSelectedLocation] = useState('Kolkata, WestBengal');
+  const [selectedLocation, setSelectedLocation] = useState('');
   const [isLocationDropdownOpen, setIsLocationDropdownOpen] = useState(false);
   const LOCATIONS_DATA = [
     'Kolkata, WestBengal',
@@ -91,24 +91,15 @@ export default function App() {
     return `${d.getFullYear()}-${month}-${day}`;
   };
 
-  // Helper to get a future date (days ahead) in local YYYY-MM-DD
-  const getFutureDateString = (daysAhead: number) => {
-    const d = new Date();
-    d.setDate(d.getDate() + daysAhead);
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${d.getFullYear()}-${month}-${day}`;
-  };
-
-  const [pickupDate, setPickupDate] = useState(getTodayString());
-  const [returnDate, setReturnDate] = useState(getFutureDateString(4));
+  const [pickupDate, setPickupDate] = useState('');
+  const [returnDate, setReturnDate] = useState('');
 
   const pickupDateRef = useRef<HTMLInputElement>(null);
   const returnDateRef = useRef<HTMLInputElement>(null);
 
   const handlePickupDateChange = (val: string) => {
     setPickupDate(val);
-    if (returnDate < val) {
+    if (returnDate && returnDate < val) {
       setReturnDate(val);
     }
   };
@@ -117,7 +108,7 @@ export default function App() {
     const today = getTodayString();
     if (val < today) {
       setReturnDate(today);
-    } else if (val < pickupDate) {
+    } else if (pickupDate && val < pickupDate) {
       setReturnDate(pickupDate);
     } else {
       setReturnDate(val);
@@ -126,6 +117,18 @@ export default function App() {
 
   const handleSearchClick = () => {
     const today = getTodayString();
+    if (!selectedLocation) {
+      alert('Please choose a location.');
+      return;
+    }
+    if (!pickupDate) {
+      alert('Please choose a pick-up date.');
+      return;
+    }
+    if (!returnDate) {
+      alert('Please choose a return date.');
+      return;
+    }
     if (pickupDate < today) {
       alert('Pick-up date cannot be in the past.');
       return;
@@ -425,9 +428,18 @@ export default function App() {
     alert('Thank you for subscribing to SnapCars newsletter!');
   };
 
+  const handleNavigation = (page: string, id?: string) => {
+    if (id) setSelectedVehicleId(id);
+    if (page === 'dashboard' && (isAdmin || user?.role === 'admin')) {
+      setCurrentPage('admin_dashboard');
+    } else {
+      setCurrentPage(page as any);
+    }
+  };
+
   const handleBookNow = (carId?: string | number) => {
     if (carId) setSelectedVehicleId(String(carId));
-    setCurrentPage('car_booking');
+    handleNavigation('car_booking');
   };
 
   if (currentPage === 'signup') {
@@ -503,10 +515,7 @@ export default function App() {
   if (currentPage === 'cars') {
     return (
       <CarsPage
-        onNavigate={(page, id) => {
-          if (id) setSelectedVehicleId(id);
-          setCurrentPage(page as any);
-        }}
+        onNavigate={handleNavigation}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
       />
@@ -516,7 +525,7 @@ export default function App() {
   if (currentPage === 'my_booking') {
     return (
       <MyBookingPage
-        onNavigate={(page) => setCurrentPage(page as any)}
+        onNavigate={handleNavigation}
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
@@ -528,7 +537,7 @@ export default function App() {
   if (currentPage === 'my_booking2') {
     return (
       <MyBookingPage
-        onNavigate={(page) => setCurrentPage(page as any)}
+        onNavigate={handleNavigation}
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
@@ -540,7 +549,7 @@ export default function App() {
   if (currentPage === 'my_booking3') {
     return (
       <MyBookingPage
-        onNavigate={(page) => setCurrentPage(page as any)}
+        onNavigate={handleNavigation}
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
@@ -552,7 +561,7 @@ export default function App() {
   if (currentPage === 'contact') {
     return (
       <ContactPage
-        onNavigate={(page) => setCurrentPage(page as any)}
+        onNavigate={handleNavigation}
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
@@ -563,7 +572,7 @@ export default function App() {
   if (currentPage === 'about') {
     return (
       <AboutUsPage
-        onNavigate={(page) => setCurrentPage(page as any)}
+        onNavigate={handleNavigation}
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
@@ -574,7 +583,7 @@ export default function App() {
   if (currentPage === 'privacy') {
     return (
       <PrivacyPolicyPage
-        onNavigate={(page) => setCurrentPage(page as any)}
+        onNavigate={handleNavigation}
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
@@ -586,10 +595,7 @@ export default function App() {
     return (
       <CarBookingPage
         vehicleId={selectedVehicleId}
-        onNavigate={(page, id) => {
-          if (id) setSelectedVehicleId(id);
-          setCurrentPage(page as any);
-        }}
+        onNavigate={handleNavigation}
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
@@ -601,10 +607,7 @@ export default function App() {
     return (
       <CarDetailsPage
         vehicleId={selectedVehicleId}
-        onNavigate={(page, id) => {
-          if (id) setSelectedVehicleId(id);
-          setCurrentPage(page as any);
-        }}
+        onNavigate={handleNavigation}
         isLoggedIn={isLoggedIn}
         onLoginClick={() => setCurrentPage('signin')}
         onSignUpClick={() => setCurrentPage('signup')}
@@ -626,11 +629,11 @@ export default function App() {
 
 
   return (
-    <div className="scrollbar-hide bg-black text-white min-h-screen">
+    <div className="bg-black text-white min-h-screen">
       {/* HEADER SECTION */}
       <header>
         <nav className="bg-black fixed z-50 w-full shadow-lg shadow-white/10">
-          <div className="mx-6 sm:mx-6 md:mx-6 lg:mx-6 xl:mx-6">
+          <div className="mx-6">
             <div className="flex items-center justify-between h-16">
               {/* LEFT: LOGO */}
               <div className="logo">
@@ -644,16 +647,16 @@ export default function App() {
                 <button onClick={() => setCurrentPage('home')} className="text-[#0080B4] border-b-2 border-[#0080B4] pb-1">
                   Home
                 </button>
-                <button onClick={() => setCurrentPage('cars')} className="text-gray-300 hover:text-white">
+                <button onClick={() => setCurrentPage('cars')} className="text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors">
                   Cars
                 </button>
-                <button onClick={() => setCurrentPage('my_booking')} className="text-gray-300 hover:text-white">
+                <button onClick={() => setCurrentPage('my_booking')} className="text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors">
                   My Booking
                 </button>
-                <button onClick={() => setCurrentPage('contact')} className="text-gray-300 hover:text-white">
+                <button onClick={() => setCurrentPage('contact')} className="text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors">
                   Contact
                 </button>
-                <button onClick={() => setCurrentPage('about')} className="text-gray-300 hover:text-white">
+                <button onClick={() => setCurrentPage('about')} className="text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors">
                   About
                 </button>
               </div>
@@ -707,7 +710,7 @@ export default function App() {
                     <button
                       onClick={(e) => {
                         e.preventDefault();
-                        setCurrentPage('dashboard');
+                        handleNavigation('dashboard');
                       }}
                       className="bg-white hover:bg-slate-200 text-black text-[11px] font-bold py-2.5 px-4 rounded-xl transition-all shadow-lg shadow-white/10 cursor-pointer"
                     >
@@ -799,7 +802,7 @@ export default function App() {
                   <button
                     onClick={(e) => {
                       e.preventDefault();
-                      setCurrentPage('dashboard');
+                      handleNavigation('dashboard');
                       setIsMobileMenuOpen(false);
                     }}
                     className="block w-full bg-white text-black text-center py-2 rounded-md font-bold text-[11px] cursor-pointer"
@@ -871,7 +874,9 @@ export default function App() {
                     <p className="text-[10px] text-[#8b8d91] mb-1 font-medium">Choose a Location</p>
                     <div className="flex items-center gap-1.5">
                       <img src="./img/map-pin.png" alt="map" className="w-3.5 h-3.5 object-contain flex-shrink-0" />
-                      <span className="text-[11px] font-medium truncate">{selectedLocation}</span>
+                      <span className={`text-[11px] font-medium truncate ${selectedLocation ? 'text-white' : 'text-gray-400'}`}>
+                        {selectedLocation || 'Choose location'}
+                      </span>
                       <img src="./img/chevron-down.png" alt="chevron" className="w-3.5 h-3.5 object-contain flex-shrink-0 ml-auto" />
                     </div>
                     {/* Dropdown */}
@@ -928,7 +933,7 @@ export default function App() {
                         ref={returnDateRef}
                         type="date"
                         value={returnDate}
-                        min={pickupDate}
+                        min={pickupDate || getTodayString()}
                         onChange={(e) => handleReturnDateChange(e.target.value)}
                         onClick={(e) => e.stopPropagation()}
                         style={{ colorScheme: 'dark' }}

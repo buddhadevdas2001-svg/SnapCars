@@ -56,7 +56,7 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ onNavigate, isLoggedIn, onLog
                   onClick={() => onNavigate(page)}
                   className={page === 'about'
                     ? 'text-[#0080B4] border-b-2 border-[#0080B4] pb-1'
-                    : 'text-gray-300 hover:text-white transition-colors'}
+                    : 'text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors'}
                 >
                   {page === 'my_booking'
                     ? 'My Booking'

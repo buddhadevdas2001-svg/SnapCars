@@ -1,0 +1,25 @@
+MONGODB_URL=mongodb+srv://ghoshabhirup465_db_user:Vqs9VfIv4XiELOWK@cluster0.sdjzupc.mongodb.net/SDLC-Car_Rental_System
+
+PORT=4009
+
+# Cloudinary
+CLOUDINARY_CLOUD_NAME=abhirup2000
+CLOUDINARY_API_KEY=189166139856686
+CLOUDINARY_API_SECRET=y-OaUm7TZDwKzUuexL2UMY1YNTw
+
+# JWT
+JWT_SECRET_KEY=nodejs@dev.abhirup2000
+JWT_REFRESH_SECRET_KEY=nodejs@refreshtoken.abhirup2026
+
+# Email (Gmail SMTP)
+EMAIL_HOST=smtp.gmail.com
+EMAIL_PORT=587
+EMAIL_USER=ghoshabhirup29@gmail.com
+EMAIL_PASS=bfmr bppe muce mbdi
+EMAIL_FROM=ghoshabhirup29@gmail.com
+
+# Session
+SESSION_SECRET=carrentalsessionsecret2026
+
+# OTP Expiry (minutes)
+OTP_EXPIRY_MINUTES=10

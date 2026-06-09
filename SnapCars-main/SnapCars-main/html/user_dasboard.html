@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snap Cars - Arpita Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0A0F16',
+                        panel: '#111822',
+                        border: '#1E293B',
+                        accent: '#00A3FF'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbars */
+        .scrollbar-hide::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar-track {
+            background: #0A0F16;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+
+        .scrollbar-hide::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-slate-300 font-sans antialiased">
+
+    <div class="flex h-screen overflow-hidden relative">
+
+        <div id="sidebar-backdrop"
+            class="fixed inset-0 bg-[#000000] z-40 hidden lg:hidden backdrop-blur-sm transition-opacity"></div>
+
+        <aside id="sidebar"
+            class="absolute lg:static z-50 inset-y-0 left-0 w-60 bg-[#000000] border-r border-border shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col h-full overflow-y-auto">
+            <div class="p-8 flex items-center">
+                <img src="../img/Picsart_26.png" alt="Logo" class="h-12 w-auto object-contain">
+            </div>
+
+            <nav class="flex-1 px-4 py-4 space-y-1">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 bg-accent text-white rounded-lg">
+                    <img src="../img/Vector24.png" alt="Dashboard_img" class="h-5 w-5">
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors">
+                    <img src="../img/Header_Icon.png" alt="Bookings_img" class="h-5 w-5">
+                    <span class="text-sm font-medium">My Bookings</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors">
+                    <img src="../img/HeaderIcon(1).png" alt="Reviews_img" class="h-5 w-5">
+                    <span class="text-sm font-medium">Reviews</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors">
+                    <img src="../img/HeaderIcon(2).png" alt="Wishlist_img" class="h-5 w-5">
+                    <span class="text-sm font-medium">Wishlist</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors">
+                    <img src="../img/HeaderIcon(3)1.png" alt="Wallet_img" class="h-5 w-5">
+                    <span class="text-sm font-medium">My Wallet</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors">
+                    <img src="../img/HeaderIcon(4)2.png" alt="Payments_img" class="h-5 w-5">
+                    <span class="text-sm font-medium">Payments</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors">
+                    <img src="../img/HeaderIcon(5)3.png" alt="Messages_img" class="h-5 w-5">
+                    <span class="text-sm font-medium">Messages</span>
+                </a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors mt-auto">
+                    <img src="../img/HeaderIcon(6)4.png" alt="Settings_img" class="h-5 w-5">
+                    <span class="text-sm font-medium">Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col h-full overflow-hidden w-full relative ">
+
+            <header class="flex items-center justify-between px-4 sm:px-12.5 py-4 bg-[#000000] z-30 relative ">
+                <div class="flex items-center gap-4 flex-1 ">
+                    <button id="menu-btn" class="lg:hidden text-white hover:text-accent transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                    <div class="relative w-full max-w-md hidden sm:block">
+                        <svg class="w-4 h-4 absolute left-4 top-2.5 text-slate-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                        <input type="text" placeholder="Search cars for bookings..."
+                            class="w-full bg-white text-sm text-slate-800 placeholder-slate-400 rounded-full pl-10 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-accent">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5">
+                    <button class="text-slate-300 hover:text-white transition-colors relative">
+                        <img src="../img/Vectort534.png" alt="notification">
+                    </button>
+                    <img src="../img/Ellipse18.png" alt="Profile"
+                        class="w-9 h-9 rounded-full border border-border cursor-pointer">
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto px-4 sm:px-12.5 pb-10 scrollbar-hide bg-[#000000]">
+                <div class="max-w-455 mx-auto w-full pt-4">
+
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl text-white font-semibold">Welcome back, Arpita.</h2>
+                            <p class="text-sm text-slate-400 mt-1">Your executive sedan is ready for Pickup in Kolkata.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex items-center gap-2 text-slate-300 text-sm">
+                                <img src="../img/typcn_location.png" alt="location">
+                                Kolkata
+                            </div>
+                            <button
+                                class="bg-white text-slate-900 px-4 py-2 rounded-full text-sm font-semibold hover:bg-slate-200 transition-colors">
+                                Change Location
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col xl:flex-row gap-6 mb-6">
+
+                        <div
+                            class="flex-1 bg-[#01141C] border border-border rounded-2xl p-6 relative overflow-hidden flex flex-col md:flex-row items-center gap-6 shadow-lg shadow-black/20">
+                            <div class="absolute -top-24 -left-24 w-64 h-64 bg-accent/10 rounded-full blur-3xl"></div>
+
+                            <div class="w-full md:w-1/2 flex justify-center relative z-10">
+                                <img src="../img/image51.png" alt="car"
+                                    class="w-full max-w-sm object-contain drop-shadow-2xl rounded-lg mix-blend-lighten opacity-100">
+                            </div>
+
+                            <div class="w-full md:w-1/2 flex flex-col z-10">
+                                <div
+                                    class="inline-block px-3 py-1 bg-white text-black text-xs font-bold rounded-full w-max mb-3">
+                                    UPCOMING BOOKING
+                                </div>
+                                <h3 class="text-2xl text-white font-bold mb-2">Honda Amaze - S Class</h3>
+                                <div class="flex items-center gap-2 mb-6">
+                                    <span
+                                        class="inline-block px-3 py-1 bg-white text-black text-xs font-bold rounded-full w-max mb-3">2023</span>
+                                    <span
+                                        class="flex gap-1 px-2 py-1 bg-white text-black text-xs font-bold rounded w-max mb-3">4.8
+                                        <img src="../img/Star2.png" alt="star">    
+                                    </span>
+                                </div>
+
+                                <div class="space-y-4 mb-6 text-sm">
+                                    <div class="flex items-start gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center shrink-0">
+                                            <img src="../img/Container67.png" alt="location" class="h-4 w-4">
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-slate-500 uppercase tracking-wider">Pickup Point</p>
+                                            <p class="text-white">Sealdah Railway Station- Gate No. 2</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center shrink-0">
+                                            <img src="../img/Container(2)69.png" alt="clock" class="h-4 w-4">
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-slate-500 uppercase tracking-wider">Date & Time</p>
+                                            <p class="text-white">14th June, 2026 • 18:00 PM</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center shrink-0">
+                                            <img src="../img/Container(2)69.png" alt="clock" class="h-4 w-4">
+                                        </div>
+                                        <div>
+                                            <p class="text-xs text-slate-500 uppercase tracking-wider">Booking</p>
+                                            <p class="text-white">For 2 Days</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-6 mt-auto">
+                                    <div class="text-xl text-white font-bold text-accent">Rs. 1900<span
+                                            class="text-sm text-slate-500 font-normal">/Day</span></div>
+                                    <div class="flex items-center gap-3 ml-auto">
+                                        <button
+                                            class="px-6 py-2.5 bg-accent hover:bg-sky-500 text-white text-sm font-semibold rounded-lg transition-colors shadow-lg shadow-accent/20">Modify</button>
+                                        <button
+                                            class="px-6 py-2.5 bg-transparent border border-border hover:bg-slate-800 text-slate-300 text-sm font-semibold rounded-lg transition-colors">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="xl:w-100 bg-[#01141C] border border-border rounded-2xl p-8 grid grid-cols-2 gap-y-10 gap-x-4">
+
+                            <button class="flex flex-col items-center justify-center gap-4 group">
+                                <div
+                                    class="w-18.75 h-18.75 rounded-[10px] bg-[#007BB5] flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-[#007BB5]/20">
+                                    <img src="../img/Vector46.png" alt="car" class="h-14 w-14">
+                                </div>
+                                <span class="text-white text-[15px] font-medium tracking-wide">Book a Car</span>
+                            </button>
+
+                            <button class="flex flex-col items-center justify-center gap-4 group">
+                                <div
+                                    class="w-18.75 h-18.75 rounded-[10px] bg-[#007BB5] flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-[#007BB5]/20">
+                                    <img src="../img/Vector(1)70.png" alt="calander" class="h-14 w-14">
+                                </div>
+                                <span class="text-white text-[15px] font-medium tracking-wide">My Bookings</span>
+                            </button>
+
+                            <button class="flex flex-col items-center justify-center gap-4 group">
+                                <div
+                                    class="w-18.75 h-18.75 rounded-[10px] bg-[#007BB5] flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-[#007BB5]/20">
+                                    <img src="../img/Vector(2)71.png" alt="wishlist" class="h-14 w-14">
+                                </div>
+                                <span class="text-white text-[15px] font-medium tracking-wide">My Wishlist</span>
+                            </button>
+
+                            <button class="flex flex-col items-center justify-center gap-4 group">
+                                <div
+                                    class="w-18.75 h-18.75 rounded-[10px] bg-[#007BB5] flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-[#007BB5]/20">
+                                    <img src="../img/Vector(3).png" alt="saport" class="h-14 w-14">
+                                </div>
+                                <span class="text-white text-[15px] font-medium tracking-wide">Support</span>
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-[#01141C] border border-border rounded-xl p-5 flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-lg text-slate-300 font-medium mb-1">Wishlist Cars</p>
+                                    <h3 class="text-2xl text-accent font-bold">24</h3>
+                                </div>
+                                <img src="../img/Black.png" alt="car">
+                            </div>
+                            <div class="border-t border-border mt-auto pt-3">
+                                <a href="#" class="text-lg text-slate-400 hover:text-white flex items-center gap-1">Go
+                                    to Wishlist &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="bg-[#01141C] border border-border rounded-xl p-5 flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-lg text-slate-300 font-medium mb-1">Wallet Balance</p>
+                                    <h3 class="text-2xl text-accent font-bold">Rs. 24,665</h3>
+                                </div>
+                                <img src="../img/Black(1).png" alt="wallet">
+                            </div>
+                            <div class="border-t border-border mt-auto pt-3">
+                                <a href="#" class="text-lg text-slate-400 hover:text-white flex items-center gap-1">View
+                                    Balance &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="bg-[#01141C] border border-border rounded-xl p-5 flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-lg text-slate-300 font-medium mb-1">Total Transactions</p>
+                                    <h3 class="text-2xl text-accent font-bold">Rs. 15,210</h3>
+                                </div>
+                                <img src="../img/Black(2).png" alt="Transactions">
+                            </div>
+                            <div class="border-t border-border mt-auto pt-3">
+                                <a href="#" class="text-lg text-slate-400 hover:text-white flex items-center gap-1">View
+                                    all Transactions &rarr;</a>
+                            </div>
+                        </div>
+                        <div class="bg-[#01141C] border border-border rounded-xl p-5 flex flex-col">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <p class="text-lg text-slate-300 font-medium mb-1">My Bookings</p>
+                                    <h3 class="text-2xl text-accent font-bold">450</h3>
+                                </div>
+                                <img src="../img/Black(3).png" alt="">
+                            </div>
+                            <div class="border-t border-border mt-auto pt-3">
+                                <a href="#" class="text-lg text-slate-400 hover:text-white flex items-center gap-1">View
+                                    all Bookings &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+                        <div class="xl:col-span-2 bg-[#01141C] border border-border rounded-xl p-6 flex flex-col">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg text-white font-semibold">Latest Bookings</h3>
+                                <div class="flex items-center gap-3">
+                                    <select
+                                        class="bg-dark text-slate-300 text-sm border border-border rounded-md px-3 py-1.5 focus:outline-none focus:border-accent">
+                                        <option>Last 7 Days</option>
+                                        <option>Last 30 Days</option>
+                                    </select>
+                                    <a href="#" class="text-sm text-slate-400 hover:text-white underline">View all</a>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto scrollbar-hide">
+                                <div class="min-w-175 flex flex-col space-y-4">
+                                    <div
+                                        class="flex items-center justify-between hover:bg-slate-800/30 p-2 -mx-2 rounded-lg transition-colors">
+                                        <div class="flex items-center gap-3 w-1/4">
+                                            <div
+                                                class="w-12 h-10 shrink-0 overflow-hidden flex items-center justify-center p-1">
+                                                <img src="../img/BookingImage.png"
+                                                    class="w-full h-full object-cover rounded-sm" alt="Kia Soul">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Kia Soul 2016</p>
+                                                <p class="text-xs text-slate-500">Rent Type : Hourly</p>
+                                            </div>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">Start date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">End Date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-[10%]">
+                                            <p class="text-xs text-slate-500 mb-0.5">Price</p>
+                                            <p class="text-sm text-accent font-medium">Rs. 2000</p>
+                                        </div>
+                                        <div class="w-[15%] text-right">
+                                            <span
+                                                class="inline-flex px-3 py-1 bg-white text-yellow-400 border border-yellow-500/20 text-xs rounded-full font-medium">Upcoming</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between hover:bg-slate-800/30 p-2 -mx-2 rounded-lg transition-colors">
+                                        <div class="flex items-center gap-3 w-1/4">
+                                            <div
+                                                class="w-12 h-10 shrink-0 overflow-hidden flex items-center justify-center p-1">
+                                                <img src="../img/BookingImage(1).png"
+                                                    class="w-full h-full object-cover rounded-sm" alt="Toyota Camry">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Toyota Camry 2025</p>
+                                                <p class="text-xs text-slate-500">Rent Type : Day</p>
+                                            </div>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">Start date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">End Date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-[10%]">
+                                            <p class="text-xs text-slate-500 mb-0.5">Price</p>
+                                            <p class="text-sm text-accent font-medium">Rs. 2000</p>
+                                        </div>
+                                        <div class="w-[15%] text-right">
+                                            <span
+                                                class="inline-flex px-3 py-1 bg-white text-black border border-slate-300 text-xs rounded-full font-medium">In
+                                                progress</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between hover:bg-slate-800/30 p-2 -mx-2 rounded-lg transition-colors">
+                                        <div class="flex items-center gap-3 w-1/4">
+                                            <div
+                                                class="w-12 h-10 shrink-0 overflow-hidden flex items-center justify-center p-1">
+                                                <img src="../img/BookingImage(2).png"
+                                                    class="w-full h-full object-cover rounded-sm" alt="Tata Nexon">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Tata Nexon 2022</p>
+                                                <p class="text-xs text-slate-500">Rent Type : Monthly</p>
+                                            </div>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">Start date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">End Date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-[10%]">
+                                            <p class="text-xs text-slate-500 mb-0.5">Price</p>
+                                            <p class="text-sm text-accent font-medium">Rs. 2000</p>
+                                        </div>
+                                        <div class="w-[15%] text-right">
+                                            <span
+                                                class="inline-flex px-3 py-1 bg-white text-red-400 border border-red-500/20 text-xs rounded-full font-medium">Cancelled</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between hover:bg-slate-800/30 p-2 -mx-2 rounded-lg transition-colors">
+                                        <div class="flex items-center gap-3 w-1/4">
+                                            <div
+                                                class="w-12 h-10 shrink-0 overflow-hidden flex items-center justify-center p-1">
+                                                <img src="../img/BookingImage(3).png"
+                                                    class="w-full h-full object-cover rounded-sm" alt="Tata Punch">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Tata Punch 2025</p>
+                                                <p class="text-xs text-slate-500">Rent Type : Hourly</p>
+                                            </div>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">Start date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">End Date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-[10%]">
+                                            <p class="text-xs text-slate-500 mb-0.5">Price</p>
+                                            <p class="text-sm text-accent font-medium">Rs. 2000</p>
+                                        </div>
+                                        <div class="w-[15%] text-right">
+                                            <span
+                                                class="inline-flex px-3 py-1 bg-white text-green-400 border border-green-500/20 text-xs rounded-full font-medium">Completed</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between hover:bg-slate-800/30 p-2 -mx-2 rounded-lg transition-colors">
+                                        <div class="flex items-center gap-3 w-1/4">
+                                            <div
+                                                class="w-12 h-10 shrink-0 overflow-hidden flex items-center justify-center p-1">
+                                                <img src="../img/BookingImage(4).png"
+                                                    class="w-full h-full object-cover rounded-sm" alt="Hyundai Creta">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Hyundai Creta 2022</p>
+                                                <p class="text-xs text-slate-500">Rent Type : Weekly</p>
+                                            </div>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">Start date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">End Date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-[10%]">
+                                            <p class="text-xs text-slate-500 mb-0.5">Price</p>
+                                            <p class="text-sm text-accent font-medium">Rs. 2000</p>
+                                        </div>
+                                        <div class="w-[15%] text-right">
+                                            <span
+                                                class="inline-flex px-3 py-1 bg-white text-green-400 border border-green-500/20 text-xs rounded-full font-medium">Completed</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between hover:bg-slate-800/30 p-2 -mx-2 rounded-lg transition-colors">
+                                        <div class="flex items-center gap-3 w-1/4">
+                                            <div
+                                                class="w-12 h-10 shrink-0 overflow-hidden flex items-center justify-center p-1">
+                                                <img src="../img/BookingImage(4).png"
+                                                    class="w-full h-full object-cover rounded-sm" alt="Hyundai Creta">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Hyundai Creta 2022</p>
+                                                <p class="text-xs text-slate-500">Rent Type : Weekly</p>
+                                            </div>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">Start date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-1/5">
+                                            <p class="text-xs text-slate-500 mb-0.5">End Date</p>
+                                            <p class="text-sm text-slate-300">15 April 2026, 11:30 PM</p>
+                                        </div>
+                                        <div class="w-[10%]">
+                                            <p class="text-xs text-slate-500 mb-0.5">Price</p>
+                                            <p class="text-sm text-accent font-medium">Rs. 2000</p>
+                                        </div>
+                                        <div class="w-[15%] text-right">
+                                            <span
+                                                class="inline-flex px-3 py-1 bg-white text-green-400 border border-green-500/20 text-xs rounded-full font-medium">Completed</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#01141C] border border-border rounded-xl p-6 flex flex-col">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-lg text-white font-semibold">Recent Transaction</h3>
+                                <select
+                                    class="bg-dark text-slate-300 text-sm border border-border rounded-md px-3 py-1.5 focus:outline-none focus:border-accent">
+                                    <option>Last 30 Days</option>
+                                </select>
+                            </div>
+
+                            <div class="flex flex-col space-y-5">
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-8 overflow-hidden shrink-0">
+                                                <img src="../img/TransactionImage.png"
+                                                    class="w-full h-full object-cover" alt="Car">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Hyundai Creta 2022</p>
+                                                <p class="text-xs text-slate-500">Rent For 2 Days</p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="inline-flex px-2.5 py-0.5 bg-white text-green-400 border border-green-500/20 text-xs rounded-full font-medium">Completed</span>
+                                    </div>
+                                    <div class="bg-dark rounded-md px-3 py-2 text-xs text-slate-500">
+                                        Status : On 20 Dec 2024, 05:20 PM
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-8 overflow-hidden shrink-0">
+                                                <img src="../img/TransactionImage(1).png"
+                                                    class="w-full h-full object-cover" alt="Car">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Kia Soul 2016</p>
+                                                <p class="text-xs text-slate-500">Rent For 4 Days</p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="inline-flex px-2.5 py-0.5 bg-white text-black border border-slate-300 text-xs rounded-full font-medium">Refund</span>
+                                    </div>
+                                    <div class="bg-dark rounded-md px-3 py-2 text-xs text-slate-500">
+                                        Status : Yet to recieve
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-8 overflow-hidden shrink-0">
+                                                <img src="../img/TransactionImage(2).png"
+                                                    class="w-full h-full object-cover" alt="Car">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Toyota Camry SE 350</p>
+                                                <p class="text-xs text-slate-500">Rent For 2 Days</p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="inline-flex px-2.5 py-0.5 bg-white text-green-400 border border-green-500/20 text-xs rounded-full font-medium">Completed</span>
+                                    </div>
+                                    <div class="bg-dark rounded-md px-3 py-2 text-xs text-slate-500">
+                                        Status : On 15 Sep 2024, 11:30 PM
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-10 h-8 overflow-hidden shrink-0">
+                                                <img src="../img/TransactionImage(3).png"
+                                                    class="w-full h-full object-cover" alt="Car">
+                                            </div>
+                                            <div>
+                                                <p class="text-sm text-white font-medium">Toyota Tacoma 4WD</p>
+                                                <p class="text-xs text-slate-500">Rent For 7 Days</p>
+                                            </div>
+                                        </div>
+                                        <span
+                                            class="inline-flex px-2.5 py-0.5 bg-white text-red-400 border border-red-500/20 text-xs rounded-full font-medium">Cancelled</span>
+                                    </div>
+                                    <div class="bg-dark rounded-md px-3 py-2 text-xs text-slate-500">
+                                        Status : Yet to recieve
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html> 

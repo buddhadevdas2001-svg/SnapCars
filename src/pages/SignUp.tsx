@@ -101,7 +101,7 @@ export default function SignUp({ onBackToHome, onSignInClick, onSignUpSuccess }:
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0C0C] text-white flex justify-center p-0 md:p-6 lg:p-8 font-sans">
+    <div className="page-transition min-h-screen bg-[#0C0C0C] text-white flex justify-center p-0 md:p-6 lg:p-8 font-sans">
       <div className="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-2 gap-0 lg:gap-12 bg-[#0C0C0C] lg:bg-transparent my-auto">
         
         {/* LEFT COLUMN: BRAND CAROUSEL SHOWCASE */}

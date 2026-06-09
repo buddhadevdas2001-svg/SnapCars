@@ -1,0 +1,46 @@
+[
+  {
+    "_id": "3fe4cf16728322cf5993c8ba",
+    "userId": "d452e3dbd948df5774c205c1",
+    "vehicleId": "car_1",
+    "startDate": "2026-06-10T04:30:00.000Z",
+    "endDate": "2026-06-13T04:30:00.000Z",
+    "totalAmount": 6600,
+    "status": "cancelled",
+    "createdAt": "2026-06-09T05:23:16.185Z",
+    "updatedAt": "2026-06-09T05:23:16.185Z"
+  },
+  {
+    "_id": "28d870d1a7e765ce63cb31a6",
+    "userId": "d452e3dbd948df5774c205c1",
+    "vehicleId": "car_2",
+    "startDate": "2026-06-10T04:30:00.000Z",
+    "endDate": "2026-06-13T04:30:00.000Z",
+    "totalAmount": 3600,
+    "status": "confirmed",
+    "createdAt": "2026-06-09T05:44:16.678Z",
+    "updatedAt": "2026-06-09T05:44:16.678Z"
+  },
+  {
+    "_id": "4993363ca55226154e83e288",
+    "userId": "d452e3dbd948df5774c205c1",
+    "vehicleId": "car_5",
+    "startDate": "2026-06-10T04:30:00.000Z",
+    "endDate": "2026-06-13T04:30:00.000Z",
+    "totalAmount": 3900,
+    "status": "confirmed",
+    "createdAt": "2026-06-09T05:55:43.766Z",
+    "updatedAt": "2026-06-09T05:55:43.766Z"
+  },
+  {
+    "_id": "c5a0a3d7673bebec84a5ab37",
+    "userId": "18570daa4dc0ae8f1c3955c1",
+    "vehicleId": "car_4",
+    "startDate": "2026-06-10T04:30:00.000Z",
+    "endDate": "2026-06-13T04:30:00.000Z",
+    "totalAmount": 7500,
+    "status": "confirmed",
+    "createdAt": "2026-06-09T10:55:36.390Z",
+    "updatedAt": "2026-06-09T10:55:36.390Z"
+  }
+]

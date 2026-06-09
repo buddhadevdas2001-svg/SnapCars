@@ -1,29 +1,33 @@
 import React, { useState, useEffect } from 'react';
 import { bookingService, Booking as APIBooking } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 
 type TabType = 'upcoming' | 'completed' | 'cancelled';
 
 interface MyBookingPageProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: string, id?: string) => void;
   isLoggedIn: boolean;
   onLoginClick: () => void;
   onSignUpClick: () => void;
   initialTab?: TabType;
 }
 
-const STATUS_CONFIG: Record<string, { bg: string; text: string }> = {
-  confirmed:  { bg: 'bg-green-700',  text: 'text-white' },
-  completed:  { bg: 'bg-blue-600',   text: 'text-white' },
-  cancelled:  { bg: 'bg-red-700',    text: 'text-white' },
-};
+
 
 function formatDate(dateStr: string): string {
   try {
     const d = new Date(dateStr);
-    return d.toLocaleDateString('en-IN', {
-      day: 'numeric', month: 'short', year: 'numeric',
-    }) + ', ' + d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    const day = d.getDate();
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const month = months[d.getMonth()];
+    const year = d.getFullYear();
+    let hours = d.getHours();
+    const minutes = String(d.getMinutes()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12; // 0 should be 12
+    return `${day} ${month} ${year} , ${hours}:${minutes}${ampm}`;
   } catch {
     return dateStr;
   }
@@ -36,7 +40,8 @@ const MyBookingPage: React.FC<MyBookingPageProps> = ({
   onSignUpClick,
   initialTab = 'upcoming',
 }) => {
-  const { isLoggedIn: authLoggedIn } = useAuth();
+  const { isLoggedIn: authLoggedIn, isAdmin } = useAuth();
+  const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState<TabType>(initialTab);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [bookings, setBookings] = useState<APIBooking[]>([]);
@@ -47,7 +52,7 @@ const MyBookingPage: React.FC<MyBookingPageProps> = ({
   const effectivelyLoggedIn = isLoggedIn || authLoggedIn;
 
   useEffect(() => {
-    if (!effectivelyLoggedIn) return;
+    if (!effectivelyLoggedIn || isAdmin) return;
     setLoading(true);
     setError(null);
     bookingService.getMyBookings()
@@ -80,9 +85,9 @@ const MyBookingPage: React.FC<MyBookingPageProps> = ({
     try {
       await bookingService.cancelBooking(id);
       setBookings(prev => prev.map(b => b._id === id ? { ...b, status: 'cancelled' } : b));
-      alert('Booking cancelled successfully.');
+      showToast('Booking cancelled successfully.', 'success');
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'Failed to cancel booking. Please try again.');
+      showToast(err?.response?.data?.message || 'Failed to cancel booking. Please try again.', 'error');
     } finally {
       setCancellingId(null);
     }
@@ -111,7 +116,7 @@ const MyBookingPage: React.FC<MyBookingPageProps> = ({
                   onClick={() => onNavigate(page)}
                   className={page === 'my_booking'
                     ? 'text-[#0080B4] border-b-2 border-[#0080B4] pb-1'
-                    : 'text-gray-300 hover:text-white transition-colors'}
+                    : 'text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors'}
                 >
                   {page === 'my_booking' ? 'My Booking' : page.charAt(0).toUpperCase() + page.slice(1)}
                 </button>
@@ -162,12 +167,12 @@ const MyBookingPage: React.FC<MyBookingPageProps> = ({
             <div className="mb-2 flex items-center gap-2 text-[11px] text-white/50">
               <button onClick={() => onNavigate('home')} className="hover:text-white transition-colors">Home</button>
               <span>&gt;</span>
-              <span className="text-sky-500">My Booking</span>
+              <span className="text-[#3f97cf]">My Booking</span>
             </div>
 
             {/* Heading */}
             <h1 className="mb-6 text-[22px] font-bold tracking-[0.08em] sm:text-[32px] lg:text-[42px]">
-              My <span className="text-sky-500">bookings :</span>
+              My <span className="text-[#3f97cf]">bookings :</span>
             </h1>
 
             {/* Not logged in state */}
@@ -178,22 +183,30 @@ const MyBookingPage: React.FC<MyBookingPageProps> = ({
               </div>
             )}
 
-            {effectivelyLoggedIn && (
+            {effectivelyLoggedIn && isAdmin && (
+              <div className="flex flex-col items-center justify-center py-24 text-center">
+                <p className="text-gray-400 text-lg mb-2">Admin accounts cannot view or create customer bookings.</p>
+                <p className="text-gray-500 text-sm mb-4">Please log in with a customer account to use this feature.</p>
+                <button onClick={onLoginClick} className="mt-4 px-6 py-3 bg-sky-500 text-white rounded-lg text-sm hover:bg-sky-400 transition-colors">Log In as Customer</button>
+              </div>
+            )}
+
+            {effectivelyLoggedIn && !isAdmin && (
               <>
                 {/* Tabs */}
-                <div className="mb-8 flex flex-wrap gap-3">
+                <div className="mb-8 flex flex-wrap gap-4">
                   {tabs.map(tab => (
                     <button
                       key={tab.key}
                       onClick={() => setActiveTab(tab.key)}
-                      className={`flex h-10 items-center gap-2 rounded-md px-5 font-medium text-white sm:px-6 text-sm transition-all duration-200 ${
+                      className={`flex h-[42px] items-center gap-2 rounded px-5 font-medium text-[13px] transition-all duration-200 ${
                         activeTab === tab.key
-                          ? 'bg-sky-500 shadow-lg shadow-sky-500/25'
-                          : 'border border-white/25 hover:border-sky-500/50'
+                          ? 'bg-[#3f97cf] text-white border border-[#3f97cf]'
+                          : 'bg-transparent border border-gray-600 text-gray-300 hover:border-gray-400'
                       }`}
                     >
-                      <img src={tab.icon} alt={tab.label} className="w-5 h-auto" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-                      {tab.label} ({tab.count})
+                      <img src={tab.icon} alt={tab.label} className="w-[18px] h-auto opacity-80" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                      {tab.label}({tab.count})
                     </button>
                   ))}
                 </div>
@@ -210,7 +223,7 @@ const MyBookingPage: React.FC<MyBookingPageProps> = ({
                 {!loading && error && (
                   <div className="flex flex-col items-center justify-center py-16 text-center">
                     <p className="text-red-400 text-lg mb-2">{error}</p>
-                    <button onClick={() => window.location.reload()} className="mt-4 px-6 py-3 bg-sky-500 text-white rounded-lg text-sm hover:bg-sky-400 transition-colors">Retry</button>
+                    <button onClick={() => window.location.reload()} className="mt-4 px-6 py-3 bg-[#3f97cf] text-white rounded text-sm hover:bg-sky-400 transition-colors">Retry</button>
                   </div>
                 )}
 
@@ -220,128 +233,139 @@ const MyBookingPage: React.FC<MyBookingPageProps> = ({
                     {visibleBookings.length === 0 ? (
                       <div className="flex flex-col items-center justify-center py-24 text-center">
                         <p className="text-gray-400 text-lg mb-2">No {activeTab} bookings found.</p>
-                        <button onClick={() => onNavigate('cars')} className="mt-4 px-6 py-3 bg-sky-500 text-white rounded-lg text-sm hover:bg-sky-400 transition-colors">Browse Cars</button>
+                        <button onClick={() => onNavigate('cars')} className="mt-4 px-6 py-3 bg-[#3f97cf] text-white rounded text-sm hover:bg-sky-400 transition-colors">Browse Cars</button>
                       </div>
                     ) : (
                       visibleBookings.map(booking => {
-                        const statusCfg = STATUS_CONFIG[booking.status] || { bg: 'bg-gray-700', text: 'text-white' };
                         const vehicleName = booking.vehicle
                           ? `${booking.vehicle.make} ${booking.vehicle.model}`
                           : 'Vehicle';
                         const vehicleType = booking.vehicle?.type || 'Car';
-                        const vehicleLocation = booking.vehicle?.location || 'N/A';
+                        const vehicleLocation = booking.vehicle?.location || 'Salt Lake , Kolkata';
                         const vehicleImage = booking.vehicle?.vehicleImage || './img/cardbook.png';
-                        const dailyRate = booking.vehicle ? `₹${(booking as any).vehicle.dailyRate?.toLocaleString('en-IN') || '—'}` : '₹—';
-                        const displayStatus = booking.status.charAt(0).toUpperCase() + booking.status.slice(1);
+                        const dailyRate = booking.vehicle ? `₹ ${(booking as any).vehicle.dailyRate?.toLocaleString('en-IN') || '—'}` : '₹ —';
+                        
+                        const statusColors = {
+                          confirmed: { bg: 'bg-[#0a3a14]', text: 'text-[#2eb645]', label: 'Upcoming' },
+                          completed: { bg: 'bg-[#1a3854]', text: 'text-[#4ba3e3]', label: 'Completed' },
+                          cancelled: { bg: 'bg-[#4a1a1a]', text: 'text-[#e35b5b]', label: 'Cancelled' },
+                        };
+                        const statusStyle = statusColors[booking.status as keyof typeof statusColors] || statusColors.confirmed;
 
                         return (
-                          <div key={booking._id} className="overflow-hidden rounded-xl border border-sky-500/60 mb-6 relative group hover:border-sky-400/80 transition-colors duration-300">
-                            {/* Glow */}
-                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1/2 bg-[#0080B4] opacity-30 blur-2xl pointer-events-none" />
-
-                            <div className="grid grid-cols-1 lg:grid-cols-12 relative z-10">
-                              {/* Car Image */}
-                              <div className="lg:col-span-4 relative overflow-hidden">
+                          <div key={booking._id} className="overflow-hidden rounded-md border border-[#1e3448] bg-gradient-to-b from-[#0e1823] to-[#070b11] shadow-[0_0_15px_rgba(30,52,72,0.3)] group hover:border-[#2a4a68] transition-colors duration-300">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 relative">
+                              
+                              {/* Car Image (Left) */}
+                              <div className="lg:col-span-4 relative overflow-hidden bg-gradient-to-br from-[#122436] to-[#081018]">
+                                <div className="absolute inset-0 bg-[#0080B4]/5 blur-3xl rounded-full mix-blend-screen transform scale-150"></div>
                                 <img
                                   src={vehicleImage}
                                   alt={vehicleName}
-                                  className="h-56 w-full object-cover sm:h-72 lg:h-full group-hover:scale-105 transition-transform duration-500"
+                                  className="w-full h-[240px] lg:h-full object-cover sm:object-contain lg:object-cover relative z-10 p-4"
                                   onError={(e) => {
                                     const el = e.target as HTMLImageElement;
-                                    el.style.background = 'linear-gradient(135deg, #0a1628, #0080B4)';
-                                    el.style.minHeight = '200px';
                                     el.src = './img/cardbook.png';
                                   }}
                                 />
-                                {/* Status badge */}
-                                <div className={`absolute top-3 left-3 ${statusCfg.bg} ${statusCfg.text} text-xs font-bold px-3 py-1 rounded-full`}>
-                                  {displayStatus}
-                                </div>
                               </div>
 
-                              {/* Content */}
-                              <div className="border-white/10 p-5 sm:p-6 lg:col-span-5 lg:border-l lg:p-8">
-                                <h3 className="mb-4 text-2xl font-medium sm:text-3xl">{vehicleName}</h3>
-
-                                <div className="mb-5 flex flex-wrap gap-2">
-                                  <span className="rounded-md border border-white/25 px-3 py-1 text-sm text-white/90">{vehicleType}</span>
-                                </div>
-
-                                <div className="mb-5 flex items-start gap-3">
-                                  <div className="mt-1 h-5 w-5 shrink-0">
-                                    <img src="./img/map-pin.png" alt="location" className="w-full h-full object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-                                  </div>
-                                  <div>
-                                    <p className="text-sm text-white/60">Pickup Location</p>
-                                    <p className="text-xl sm:text-2xl">{vehicleLocation}</p>
-                                  </div>
-                                </div>
-
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                                  <div className="flex items-start gap-3">
-                                    <div className="mt-1 h-5 w-5 shrink-0">
-                                      <img src="./img/calendar-days.png" alt="calendar" className="w-full h-full object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-                                    </div>
-                                    <div>
-                                      <p className="text-sm text-white/60">Pickup Date &amp; time</p>
-                                      <p className="text-base sm:text-lg">{formatDate(booking.startDate)}</p>
-                                    </div>
-                                  </div>
-                                  <div className="flex items-start gap-3">
-                                    <div className="mt-1 h-5 w-5 shrink-0">
-                                      <img src="./img/calendar-days.png" alt="calendar" className="w-full h-full object-contain" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
-                                    </div>
-                                    <div>
-                                      <p className="text-sm text-white/60">Return Date &amp; time</p>
-                                      <p className="text-base sm:text-lg">{formatDate(booking.endDate)}</p>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-
-                              {/* Price + Actions */}
-                              <div className="border-t border-white/10 p-5 sm:p-6 lg:col-span-3 lg:border-t-0 lg:border-l lg:p-8 flex flex-col justify-between">
+                              {/* Content (Middle) */}
+                              <div className="p-6 lg:col-span-5 lg:p-8 flex flex-col justify-between">
                                 <div>
-                                  <p className="text-2xl font-semibold sm:text-3xl mb-1">
-                                    {dailyRate}<span className="text-base font-normal text-white/60">/day</span>
-                                  </p>
-                                  <p className="mb-4 text-sm text-white/85">Total: ₹{booking.totalAmount?.toLocaleString('en-IN')}</p>
+                                  <h3 className="mb-4 text-[26px] font-medium tracking-wide text-white">{vehicleName}</h3>
+
+                                  {/* Badges: Type | Fuel | Status */}
+                                  <div className="mb-8 flex flex-wrap gap-2.5 text-[11px]">
+                                    <span className="rounded border border-gray-500 px-3 py-1.5 text-gray-300 bg-transparent">{vehicleType}</span>
+                                    <span className="rounded border border-gray-500 px-3 py-1.5 text-gray-300 bg-transparent">{booking.vehicle?.fuelType || 'Petrol'}</span>
+                                    <span className={`rounded px-3 py-1.5 font-medium ${statusStyle.bg} ${statusStyle.text}`}>
+                                      {statusStyle.label}
+                                    </span>
+                                  </div>
+
+                                  {/* Location */}
+                                  <div className="mb-8 flex items-start gap-3">
+                                    <div className="mt-0.5 shrink-0">
+                                      <img src="./img/map-pin.png" alt="location" className="w-[18px] h-[18px] opacity-70" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                                    </div>
+                                    <div>
+                                      <p className="text-[11px] text-gray-400 mb-1">Pickup Location</p>
+                                      <p className="text-[14px] text-white">{vehicleLocation}</p>
+                                    </div>
+                                  </div>
                                 </div>
 
-                                <div className="space-y-3">
+                                {/* Pickup & Return times */}
+                                <div className="flex flex-col sm:flex-row items-stretch mt-auto">
+                                  <div className="flex items-start gap-3 flex-1">
+                                    <div className="mt-0.5 shrink-0">
+                                      <img src="./img/calendar-days.png" alt="calendar" className="w-[18px] h-[18px] opacity-70" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                                    </div>
+                                    <div>
+                                      <p className="text-[11px] text-gray-400 mb-1">Pickup Date & time</p>
+                                      <p className="text-[13px] text-white">{formatDate(booking.startDate)}</p>
+                                    </div>
+                                  </div>
+                                  
+                                  {/* Vertical separator */}
+                                  <div className="hidden sm:block w-px bg-gray-600 mx-6"></div>
+                                  
+                                  <div className="flex items-start gap-3 flex-1 mt-4 sm:mt-0">
+                                    <div className="mt-0.5 shrink-0">
+                                      <img src="./img/calendar-days.png" alt="calendar" className="w-[18px] h-[18px] opacity-70" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+                                    </div>
+                                    <div>
+                                      <p className="text-[11px] text-gray-400 mb-1">Return Date & time</p>
+                                      <p className="text-[13px] text-white">{formatDate(booking.endDate)}</p>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Price & Actions (Right) */}
+                              <div className="p-6 lg:col-span-3 lg:border-l border-gray-700/50 lg:p-8 flex flex-col justify-between">
+                                <div>
+                                  <div className="flex items-baseline gap-1.5 mb-1.5">
+                                    <span className="text-[28px] text-white font-medium">{dailyRate}</span>
+                                    <span className="text-[11px] text-gray-400">/day</span>
+                                  </div>
+                                  <p className="text-[13px] text-white mb-6">Total: ₹ {booking.totalAmount?.toLocaleString('en-IN')}</p>
+                                  
+                                  <span className={`inline-block px-4 py-1.5 rounded text-[11px] font-medium ${statusStyle.bg} ${statusStyle.text}`}>
+                                    {statusStyle.label}
+                                  </span>
+                                </div>
+
+                                <div className="flex flex-col gap-3 mt-8 lg:mt-0">
                                   <button
-                                    onClick={() => onNavigate('car_details')}
-                                    className="flex h-12 w-full items-center justify-center rounded-md bg-sky-500 hover:bg-sky-400 text-sm font-medium text-white transition-colors duration-200 shadow-lg shadow-sky-500/20"
+                                    onClick={() => onNavigate('car_details', booking.vehicleId || booking.vehicle?._id)}
+                                    className="flex h-10 w-full items-center justify-center gap-2 rounded bg-[#3f97cf] hover:bg-sky-500 text-[13px] font-medium text-white transition-colors duration-200"
                                   >
-                                    View Details
+                                    View Details <span>→</span>
                                   </button>
 
                                   {booking.status === 'confirmed' && (
                                     <button
                                       onClick={() => handleCancel(booking._id)}
                                       disabled={cancellingId === booking._id}
-                                      className="h-12 w-full rounded-md border border-red-500 text-sm font-medium text-red-400 hover:bg-red-500 hover:text-white transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                                      className="h-10 w-full rounded border border-[#cf4b3f]/70 text-[#cf4b3f] hover:bg-[#cf4b3f]/10 text-[13px] font-medium transition-colors duration-200"
                                     >
                                       {cancellingId === booking._id ? 'Cancelling...' : 'Cancel Booking'}
                                     </button>
                                   )}
-
+                                  
                                   {booking.status === 'completed' && (
                                     <button
                                       onClick={() => onNavigate('cars')}
-                                      className="h-12 w-full rounded-md border border-green-500 text-sm font-medium text-green-400 hover:bg-green-600 hover:text-white transition-colors duration-200"
+                                      className="h-10 w-full rounded border border-[#4ba3e3]/70 text-[#4ba3e3] hover:bg-[#4ba3e3]/10 text-[13px] font-medium transition-colors duration-200"
                                     >
                                       Book Again
                                     </button>
                                   )}
-
-                                  {booking.status === 'cancelled' && (
-                                    <div className="h-12 w-full flex items-center justify-center rounded-md border border-white/15 text-sm text-white/40 cursor-not-allowed">
-                                      Booking Cancelled
-                                    </div>
-                                  )}
                                 </div>
                               </div>
+                              
                             </div>
                           </div>
                         );

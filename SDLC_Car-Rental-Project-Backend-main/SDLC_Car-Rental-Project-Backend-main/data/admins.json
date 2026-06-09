@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "admin_1",
+    "adminName": "Test Admin",
+    "email": "admin@carrental.com",
+    "password": "$2b$10$bTdrYrbHUeQVia8Xkeq8VumS7CbdkmK85wqMlX94P4t.4e4dwQX/S",
+    "phone": "9876543210",
+    "role": "admin",
+    "isActive": "Active",
+    "createdAt": "2026-06-05T13:24:49.071Z",
+    "updatedAt": "2026-06-05T13:24:49.071Z",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJhZG1pbl8xIiwiaWF0IjoxNzgxMDAzODM2LCJleHAiOjE3ODE2MDg2MzZ9.WRRzlbgJT3iifzjcUdSSQwPpAQAYIt7F2L0fQCq0Jjw"
+  }
+]

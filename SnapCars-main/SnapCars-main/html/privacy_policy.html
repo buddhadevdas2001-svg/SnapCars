@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy</title>
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+
+
+</head>
+
+<body>
+    <!-- header part start -->
+    <header>
+        <!-- NAVBAR -->
+        <nav class="bg-black fixed z-50 w-full shadow-lg">
+            <div class="mx-6 sm:mx-6 md:mx-6 lg:mx-6 xl:mx-6 ">
+
+                <div class="flex items-center justify-between h-16">
+
+                    <!-- LEFT: LOGO -->
+                    <div class="logo">
+                        <a href="#Home">
+                            <img src="../img/logo.png" alt="logo" class="h-12 w-auto object-contain">
+                        </a>
+                    </div>
+
+                    <!-- CENTER: MENU -->
+                    <div class="hidden md:flex space-x-8 text-[11px]">
+                        <a href="../index.html" class="text-gray-300 hover:text-white">Home</a>
+                        <a href="./html/cars.html" class="text-gray-300 hover:text-white">Cars</a>
+                        <a href="./html/my_booking.html" class="text-gray-300 hover:text-white">My Booking</a>
+                        <a href="./html/contact.html" class="text-gray-300 hover:text-white">Contact</a>
+                        <a href="./html/about.html" class="text-gray-300 hover:text-white">About</a>
+                    </div>
+
+                    <!-- RIGHT: ACTIONS -->
+                    <div class="hidden md:flex items-center space-x-4 pr-2">
+
+                        <!-- SEARCH ICON -->
+                        <button class="text-white text-lg">
+                            <img src="../img/search.png" alt="Search" class="h-6 w-6">
+                        </button>
+
+                        <!-- LOGIN -->
+                        <a href="#"
+                            class="border border-white text-white px-4 py-2 rounded-md hover:bg-white hover:text-black transition text-[11px]">
+                            Log In
+                        </a>
+
+                        <!-- SIGN UP -->
+                        <a href="#"
+                            class="bg-white text-black px-4 py-2 rounded-md hover:bg-gray-200 transition text-[11px] shadow-lg shadow-white/20">
+                            Sign Up
+                        </a>
+                    </div>
+
+                    <!-- MOBILE MENU BUTTON -->
+                    <div class="md:hidden">
+                        <button id="menu-btn" class="text-white text-2xl">
+                            ☰
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MOBILE MENU -->
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-3 bg-black">
+                <a href="#" class="block text-[#0080B4]">Home</a>
+                <a href="#" class="block text-gray-300">Cars</a>
+                <a href="#" class="block text-gray-300">My Booking</a>
+                <a href="#" class="block text-gray-300">Contact</a>
+                <a href="#" class="block text-gray-300">About</a>
+
+                <div class="pt-3 space-y-2">
+                    <a href="#" class="block border border-white text-white text-center py-2 rounded-md">Log In</a>
+                    <a href="#" class="block bg-white text-black text-center py-2 rounded-md">Sign Up</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- TOGGLE SCRIPT -->
+        <script>
+            const btn = document.getElementById('menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        </script>
+    </header>
+    <!-- header part end -->
+
+    <!-- main part start -->
+    <main class="pt-16">
+        <!-- Privacy Policy Hero -->
+        <section class="relative">
+
+            <!-- Background Image -->
+            <div class="relative h-62.5 sm:h-87.5 lg:h-70 overflow-hidden">
+
+                <img src="../img/image_pp.png" alt="Privacy Policy Banner" class="w- h- object-cover">
+
+
+
+                <!-- Blue Glow -->
+                <div class="absolute bottom-0 left-0 right-0 h-24 bg-cyan-500/20 blur-3xl"></div>
+
+                <!-- Title -->
+                <div class="absolute inset-0 flex items-center justify-center">
+
+                    <h1 class="text-4xl sm:text-4xl lg:text-4xl font-bold tracking-wide">
+
+                        <span class="text-white">Privacy</span>
+
+                        <span class="text-cyan-500"> Policy</span>
+
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Privacy Content -->
+        <section class="bg-black text-white">
+
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 lg:py-16">
+
+                <!-- Heading -->
+                <h2 class="text-2xl sm:text-2xl lg:text-3xl font-bold leading-tight max-w-4xl">
+
+                    Privacy Policy for
+
+                    <span class="text-cyan-500">
+                        Snapcars
+                    </span>
+
+                    Car <br> Rental Services
+
+                </h2>
+
+                <!-- Paragraph 1 -->
+                <p class="mt-8 text-gray-300 text-sm sm:text-sm leading-6">
+
+                    This Privacy Policy ("Policy") outlines how snapcar, a self-drive
+                    car rental service ("snapcars", "we", "us", or "our"),
+                    collects, uses, shares, and protects personal information
+                    provided by users ("you", "your") when accessing or using
+                    our website, services, and vehicles.
+                </p>
+
+                <!-- Paragraph 2 -->
+                <p class="mt-4 text-gray-300 text-sm sm:text-sm leading-6">
+
+                    We value your privacy and are committed to protecting your
+                    personal information in compliance with applicable laws and
+                    industry standards. Please read this Policy carefully.
+
+                </p>
+
+                <!-- Main Heading -->
+                <h2 class="text-cyan-500 text-2xl md:text-3xl font-semibold mb-6">
+                    Information We Collect
+                </h2>
+
+                <!-- Intro Text -->
+                <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-10">
+                    Welcome to snapcars, your trusted partner in car rentals. Since our founding,
+                    we have been committed to providing our customers with a seamless and reliable
+                    car rental experience. Whether you're planning a business trip, a family vacation,
+                    or just need a vehicle for everyday use, we offer a wide range of vehicles
+                    to meet your needs.
+                </p>
+
+                <!-- Section 1 -->
+                <div class="mb-12">
+
+                    <h3 class="text-cyan-500 text-xl md:text-2xl font-medium mb-6">
+                        1. Personal Information
+                    </h3>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-8">
+                        Welcome to snapcars, your trusted partner in car rentals. Since when you
+                        create an account, book a vehicle, or contact us, we may collect the
+                        following personal data:
+                    </p>
+
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li>Full name</li>
+                        <li>Full contact number</li>
+                        <li>Residential and billing address</li>
+                        <li>Email address</li>
+                        <li>Date and place of birth</li>
+                        <li>Government-issued ID details (as required by law)</li>
+                        <li>Payment details</li>
+                    </ul>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mt-8">
+                        Providing this information is voluntary but required to access our services.
+                    </p>
+
+                </div>
+
+                <!-- Section 2 -->
+                <div>
+
+                    <h3 class="text-cyan-500 text-xl md:text-2xl font-medium mb-6">
+                        2. Vehicle Use Data
+                    </h3>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        All snapcars vehicles are equipped with technology that tracks:
+                    </p>
+
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li>Driving behavior and usage patterns</li>
+                        <li>Fuel levels, speed, mileage</li>
+                        <li>Lock/unlock events and other system diagnostics</li>
+                        <li>Location data is not shared publicly but may be disclosed to authorities when legally
+                            required.</li>
+                    </ul>
+                </div>
+
+                <!-- Section 3 -->
+                <div>
+
+                    <h3 class="text-cyan-500 text-xl md:text-2xl font-medium mb-6">
+                        3. Non-Personal Data
+                    </h3>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        We automatically collect anonymous data such as:
+                    </p>
+
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li>IP address</li>
+                        <li>Browser type</li>
+                        <li>Device identifiers</li>
+                        <li>Website usage statistics</li>
+                    </ul>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        This information helps us understand user behavior and improve our services.
+                    </p>
+
+                </div>
+
+                <!-- Section 4 -->
+                <div>
+
+                    <h3 class="text-cyan-500 text-xl md:text-2xl font-medium mb-6">
+                        4.Use of Information
+                    </h3>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        We use the collected information to:
+                    </p>
+
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li>Verify user identity and manage accounts</li>
+                        <li>Ensure safety and security of users and vehicles</li>
+                        <li>Analyze usage patterns and improve services</li>
+                        <li>Communicate with users for support, surveys, and promotional offers</li>
+                        <li>Comply with legal and regulatory obligations</li>
+                    </ul>
+                </div>
+
+                <!-- Section 5 -->
+                <div>
+
+                    <h3 class="text-cyan-500 text-xl md:text-2xl font-medium mb-6">
+                        5.Sharing of Information
+                    </h3>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        We do not sell your personal data. However, your information may be shared under the following
+                        circumstances:
+                    </p>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6"><span
+                            class="text-cyan-500">a.</span> With Service Providers:
+                    </p>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        We work with trusted partners who perform services like:
+                    </p>
+
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li>Payment processing</li>
+                        <li>Customer support</li>
+                        <li>Data storage and analysis</li>
+                        <li>Marketing and communication</li>
+                    </ul>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        These partners are bound by confidentiality and security obligations.
+                    </p>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6"><span
+                            class="text-cyan-500">b.</span> Legal Compliance
+                    </p>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        We may disclose your information if required by:
+                    </p>
+
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li>Law enforcement or legal process</li>
+                        <li>Government authorities</li>
+                        <li>Court orders or legal claims</li>
+                        <li>Emergency situations involving potential harm</li>
+                    </ul>
+                </div>
+
+                <!-- Section 6 -->
+                <div>
+
+                    <h3 class="text-cyan-500 text-xl md:text-2xl font-medium mb-6">
+                        6. Data Security
+                    </h3>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        We implement strict security measures including:
+                    </p>
+
+                    <ul class="space-y-4 text-gray-300 text-sm md:text-base">
+                        <li>SSL encryption for data transmission</li>
+                        <li>Password-protected servers</li>
+                        <li>Regular data backups and audits</li>
+                        <li>Access controls and employee confidentiality protocols</li>
+                    </ul>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        Despite our efforts, no system is completely secure. Users are advised to protect their account credentials and report any suspicious activity immediately. 
+                    </p>
+                </div>
+
+                <!-- Section 7 -->
+                <div>
+
+                    <h3 class="text-cyan-500 text-xl md:text-2xl font-medium mb-6">
+                        7. Policy Updates
+                    </h3>
+
+                    <p class="text-gray-300 text-sm md:text-base leading-7 md:leading-8 mb-6">
+                        We may update this Policy periodically. The latest version will always be available on https://snapcars.in/privacy-policy
+                    </p>
+                </div>
+
+
+            </div>
+
+        </section>
+    </main>
+    <!-- main part end -->
+
+    <!-- footer part start -->
+    <footer class="bg-[#000000] text-gray-400 text-xs font-semibold font-sans  relative overflow-hidden">
+
+        <div class="absolute bottom-0 left-1/2 
+              w-300 h-40 bg-[#0080B4] 
+              opacity-15 blur-3xl 
+              rounded-full -translate-x-1/2 my-15">
+        </div>
+
+        <div class=" w-full px-6 md:px-8 lg:px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-6  relative z-10">
+
+            <div class="flex flex-col space-y-8">
+                <a href="#" class="text-white text-2xl font-black tracking-wider flex items-center gap-1">
+                    <img src="../img/logo.png" alt="SnapCars" class="w-30 h-15">
+                </a>
+                <p class="text-gray-400 leading-relaxed max-w-xs">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas diam nisi, commodo quis orci
+                    quis, iaculis porta felis.
+                </p>
+            </div>
+
+
+            <div class="flex flex-col space-y-6 pl-0 md:pl-0 lg:pl-20">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Quick Link</h3>
+                <ul class="space-y-3">
+                    <li><a href="#" class="hover:text-white transition-colors text-xs">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors text-xs">Cars</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors text-xs whitespace-nowrap">My booking</a>
+                    </li>
+                    <li><a href="#" class="hover:text-white transition-colors text-xs">Contact</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors text-xs">About</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Contact Us</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <img src="../img/typcn_location.png" alt="location" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs leading-relaxed whitespace-nowrap">45 Park Street,<br
+                                class="hidden md:block lg:hidden"> Kolkata - 700016</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/ic_baseline-phone.png" alt="phone" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">+91 9123456789</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/mingcute_mail-line.png" alt="mail" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">first@lane.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Follow Us</h3>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://www.facebook.com/" class="duration-300">
+                        <img src="./img/uil_facebook.png" alt="facebook" class="h-6 w-6">
+                    </a>
+                    <a href="https://x.com/" class="duration-300">
+                        <img src="./img/Vector2.png" alt="twitter" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.linkedin.com/" class="duration-300">
+                        <img src="./img/Vector(1).png" alt="linkedin" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.instagram.com/" class="duration-300">
+                        <img src="./img/Vector(2).png" alt="insta" class="h-6 w-6">
+                    </a>
+                </div>
+
+                <form class="flex gap-2">
+                    <div class="relative max-w-sm">
+                        <input type="email" placeholder="Join Our newsletter"
+                            class="w-full bg-[#111827] border border-white/10 rounded-lg py-2.5 px-4 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-all" />
+                    </div>
+                    <button type="submit"
+                        class="px-3 py-2.5 bg-[#0080B4] text-white font-medium text-xs rounded-lg hover:bg-sky-500 transition-colors duration-300 shadow-lg">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-[#0080B4] flex justify-between px-6 md:px-8 lg:px-6">
+            <div class="text-white text-center py-4 text-xs">
+                &copy; 2026 <a href="#">SnapCars. </a> All rights reserved.
+            </div>
+            <div class="text-white text-center py-4 text-xs flex gap-2">
+                <a href="./html/privacy_policy.html" class="flex whitespace-nowrap gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Privacy Policy</a>
+                <a href="./html/about.html#blog" class="flex gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Blogs</a>
+            </div>
+        </div>
+    </footer>
+    <!-- footer part end -->
+</body>
+
+</html>

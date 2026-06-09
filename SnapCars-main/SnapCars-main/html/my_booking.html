@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Booking</title>
+
+
+    <!-- title img -->
+
+    <!-- link css -->
+    <link rel="stylesheet" href="../output/style.css">
+
+    <!-- canonical tag -->
+     <link rel="canonical" href="https://www.snapcars.in/">
+
+
+     <script type="application/ld+json">
+{
+  "@context": "https://schema.org/", 
+  "@type": "BreadcrumbList", 
+  "itemListElement": [{
+    "@type": "ListItem", 
+    "position": 1, 
+    "name": "HOME PAGE:",
+    "item": "https://www.snapcars.in/"  
+  },{
+    "@type": "ListItem", 
+    "position": 2, 
+    "name": "ABOUT-US PAGE:",
+    "item": "https://www.snapcars.in/about-us/"  
+  }]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/", 
+  "@type": "BreadcrumbList", 
+  "itemListElement": [{
+    "@type": "ListItem", 
+    "position": 1, 
+    "name": "HOME PAGE:",
+    "item": "https://www.snapcars.in/"  
+  },{
+    "@type": "ListItem", 
+    "position": 2, 
+    "name": "CONTACT PAGE:",
+    "item": "https://www.snapcars.in/contact/"  
+  }]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/", 
+  "@type": "BreadcrumbList", 
+  "itemListElement": [{
+    "@type": "ListItem", 
+    "position": 1, 
+    "name": "HOME PAGE:",
+    "item": "https://www.snapcars.in/"  
+  },{
+    "@type": "ListItem", 
+    "position": 2, 
+    "name": "MY BOOKING PAGE:",
+    "item": "https://www.snapcars.in/my-booking/"  
+  }]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "How can I book a car?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You can easily book a car through the SnapCars website by selecting your location, pickup date, return date, and preferred vehicle, then clicking the 'Book Now' button."
+    }
+  },{
+    "@type": "Question",
+    "name": "What documents are required?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually, you need these documents to book or rent a car:
+Valid Driving License, Government ID proof (Aadhaar, PAN, Passport, Voter ID),
+Address proof (sometimes required), Credit/Debit card for security deposit, Passport & Visa for international travelers."
+    }
+  },{
+    "@type": "Question",
+    "name": "Can I cancel my booking?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, SnapCars allows booking cancellations up to 24–48 hours before the pickup time. 
+Cancellation and refund policies may apply, while late cancellations or no-shows could incur additional charges."
+    }
+  },{
+    "@type": "Question",
+    "name": "Is fuel included in the rental price?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fuel charges are generally not included in the rental price unless specifically mentioned during booking."
+    }
+  },{
+    "@type": "Question",
+    "name": "Do you provide doorstep delivery?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, SnapCars provides doorstep delivery and pickup services for added convenience. Cars can be delivered to your preferred location, including homes, offices, hotels, and airports, depending on service availability."
+    }
+  }]
+}
+</script>
+
+
+</head>
+
+<body>
+    <!-- header part start -->
+    <header>
+        <!-- NAVBAR -->
+        <nav class="bg-black fixed z-50 w-full shadow-lg shadow-white/10">
+            <div class="mx-6 sm:mx-6 md:mx-6 lg:mx-6 xl:mx-6 ">
+
+                <div class="flex items-center justify-between h-16">
+
+                    <!-- LEFT: LOGO -->
+                    <div class="logo">
+                        <a href="#Home">
+                            <img src="../img/logo.png" alt="logo" class="h-12 w-auto object-contain">
+                        </a>
+                    </div>
+
+                    <!-- CENTER: MENU -->
+                    <div class="hidden md:flex space-x-8 text-[11px]">
+                        <a href="../index.html" class="text-gray-300 hover:text-white">Home</a>
+                        <a href="./cars.html" class="text-gray-300 hover:text-white">Cars</a>
+                        <a href="#" class="text-[#0080B4] border-b-2 border-[#0080B4] pb-1">My
+                            Booking</a>
+                        <a href="./contact.html" class="text-gray-300 hover:text-white">Contact</a>
+                        <a href="./about.html" class="text-gray-300 hover:text-white">About</a>
+                    </div>
+
+                    <!-- RIGHT: ACTIONS -->
+                    <div class="hidden md:flex items-center space-x-4 pr-2">
+
+                        <!-- SEARCH ICON -->
+                        <button class="text-white text-lg">
+                            <img src="../img/search.png" alt="Search" class="h-6 w-6">
+                        </button>
+
+                        <!-- LOGIN -->
+                        <a href="#"
+                            class="border border-white text-white px-4 py-2 rounded-md hover:bg-white hover:text-black transition text-[11px]">
+                            Log In
+                        </a>
+
+                        <!-- SIGN UP -->
+                        <a href="#"
+                            class="bg-white text-black px-4 py-2 rounded-md hover:bg-gray-200 transition text-[11px] shadow-lg shadow-white/20">
+                            Sign Up
+                        </a>
+                    </div>
+
+                    <!-- MOBILE MENU BUTTON -->
+                    <div class="md:hidden">
+                        <button id="menu-btn" class="text-white text-2xl">
+                            ☰
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MOBILE MENU -->
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-3 bg-black">
+                <a href="#" class="block text-[#0080B4]">Home</a>
+                <a href="#" class="block text-gray-300">Cars</a>
+                <a href="#" class="block text-gray-300">My Booking</a>
+                <a href="#" class="block text-gray-300">Contact</a>
+                <a href="#" class="block text-gray-300">About</a>
+
+                <div class="pt-3 space-y-2">
+                    <a href="#" class="block border border-white text-white text-center py-2 rounded-md">Log In</a>
+                    <a href="#" class="block bg-white text-black text-center py-2 rounded-md">Sign Up</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- TOGGLE SCRIPT -->
+        <script>
+            const btn = document.getElementById('menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        </script>
+    </header>
+    <!-- header part end -->
+
+    <!-- main part start -->
+    <main class="pt-14">
+        <section class="px-4 py-8 sm:px-6 lg:px-8 bg-[#000000] text-white">
+            <div class="mx-auto max-w-330">
+                <!-- breadcrumb -->
+                <div class=" flex items-center gap-2 text-[11px] text-white/50">
+                    <span>Home</span>
+                    <span>&gt;</span>
+                    <span class="text-sky-500">My booking</span>
+                </div>
+
+                <!-- heading -->
+                <h2 class="mb-6 text-[20px] font-bold tracking-[0.08em] sm:text-[30px] lg:text-[40px]">
+                    My <span class="text-sky-500">bookings :</span>
+                </h2>
+
+                <!-- tabs -->
+                <div class="mb-6 flex flex-wrap gap-3">
+
+                    <a href="#">
+                        <button
+                            class="flex h-10 items-center gap-2 rounded-md bg-sky-500 px-5 text-bold font-medium text-white sm:px-6 sm:text-bold">
+                            <img src="../img/calendar(5)1.png" alt="calander" class="w-5 h-auto">
+                            Upcoming (3)
+                        </button>
+                    </a>
+
+                    <a href="./my_booking2.html">
+                        <button
+                            class="flex h-10 items-center gap-2 rounded-md border border-white/25 px-5 text-bold font-medium text-white sm:px-6 sm:text-bold">
+                            <img src="../img/checkmark(2)1.png" alt="checkmark" class="w-5 h-auto">
+                            Completed (4)
+                        </button>
+                    </a>
+
+                    <a href="./my_booking3.html">
+                        <button
+                            class="flex h-10 items-center gap-2 rounded-md border border-white/25 px-5 text-bold font-medium text-white sm:px-6 sm:text-bold">
+                            <img src="../img/remove1.png" alt="remove" class="w-5 h-auto">
+                            Cancelled (2)
+                        </button>
+                    </a>
+                </div>
+
+                <!-- booking card -->
+
+                <!-- card 1 -->
+                <div class="overflow-hidden rounded-xl border border-sky-500/60 mb-6 relative">
+
+                    <!-- GLOW -->
+                    <div class="absolute left-0 top-1/2 -translate-y-1 w-full h-1/2 bg-[#0080B4] opacity-40 blur-2xl">
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- image -->
+                        <div class="lg:col-span-4 relative">
+                            <img src="../img/cardbook2.png" alt="Maruti Suzuki Swift"
+                                class="h-55 w-full object-cover sm:h-70 lg:h-75" />
+                        </div>
+
+                        <!-- content -->
+                        <div class="border-white/10 p-5 sm:p-6 lg:col-span-5 lg:border-l lg:p-8">
+                            <h3 class="mb-4 text-2xl font-medium sm:text-3xl">
+                                Maruti Suzuki Swift
+                            </h3>
+
+                            <div class="mb-6 flex flex-wrap gap-2">
+                                <span
+                                    class="rounded-md border border-white/25 px-3 py-1 text-sm text-white/90">Hatchback</span>
+                                <span
+                                    class="rounded-md border border-white/25 px-3 py-1 text-sm text-white/90">Petrol</span>
+                                <span class="rounded-md bg-green-700 px-3 py-1 text-sm text-white">Upcoming</span>
+                            </div>
+
+                            <div class="mb-6 flex items-start gap-3">
+                                <div class="mt-1 h-5 w-5 ">
+                                    <img src="../img/map-pin.png" alt="map_pin">
+                                </div>
+                                <div>
+                                    <p class="text-sm text-white/60">Pickup Location</p>
+                                    <p class="text-xl sm:text-2xl">Salt Lake , Kolkata</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 absolute">
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 h-5 w-5">
+                                        <img src="../img/calendar-days.png" alt="calender">
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white/60">Pickup Date & time</p>
+                                        <p class="text-base sm:text-lg">28 May 2026 , 10:00AM</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 h-5 w-5 ">
+                                        <img src="../img/calendar-days.png" alt="calender">
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white/60">Return Date & time</p>
+                                        <p class="text-base sm:text-lg">10 June 2026 , 11:00AM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- price/action -->
+                        <div class="border-t border-white/10 p-5 sm:p-6 lg:col-span-3 lg:border-t-0 lg:border-l lg:p-8">
+                            <div class="mb-2">
+                                <p class="text-2xl font-semibold sm:text-3xl">
+                                    ₹ 1,000<span class="text-base font-normal text-white/60">/day</span>
+                                </p>
+                            </div>
+
+                            <p class="mb-2 text-sm text-white/85 sm:text-sm">Total: ₹ 14,000</p>
+
+                            <div class="mb-5 inline-flex rounded-md bg-green-700 px-4 py-2 text-white text-sm">
+                                Upcoming
+                            </div>
+
+                            <div class="space-y-4 ">
+                                <button
+                                    class="flex h-12 w-50 items-center justify-center rounded-md bg-sky-500 text-sm font-medium text-white sm:text-sm">
+                                    View Details
+                                </button>
+
+                                <button
+                                    class="h-12 w-50 rounded-md border border-red-500 text-sm font-medium text-red-500 sm:text-sm hover:bg-red-500 hover:text-white absolute">
+                                    Cancel Booking
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card 2 -->
+                <div class="overflow-hidden rounded-xl border border-sky-500/60 mb-6 relative">
+
+                    <!-- GLOW -->
+                    <div class="absolute left-0 top-1/2 -translate-y-1 w-full h-1/2 bg-[#0080B4] opacity-40 blur-2xl">
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- image -->
+                        <div class="lg:col-span-4 relative">
+                            <img src="../img/cardbook1.png" alt="Tata Nexon"
+                                class="h-55 w-full object-cover sm:h-70 lg:h-75" />
+                        </div>
+
+                        <!-- content -->
+                        <div class="border-white/10 p-5 sm:p-6 lg:col-span-5 lg:border-l lg:p-8">
+                            <h3 class="mb-4 text-2xl font-medium sm:text-3xl">
+                                Tata Nexon
+                            </h3>
+
+                            <div class="mb-6 flex flex-wrap gap-2">
+                                <span
+                                    class="rounded-md border border-white/25 px-3 py-1 text-sm text-white/90">Suv</span>
+                                <span
+                                    class="rounded-md border border-white/25 px-3 py-1 text-sm text-white/90">Petrol</span>
+                                <span class="rounded-md bg-green-700 px-3 py-1 text-sm text-white">Upcoming</span>
+                            </div>
+
+                            <div class="mb-6 flex items-start gap-3">
+                                <div class="mt-1 h-5 w-5 ">
+                                    <img src="../img/map-pin.png" alt="map_pin">
+                                </div>
+                                <div>
+                                    <p class="text-sm text-white/60">Pickup Location</p>
+                                    <p class="text-xl sm:text-2xl">Salt Lake , Kolkata</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 absolute">
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 h-5 w-5">
+                                        <img src="../img/calendar-days.png" alt="calender">
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white/60">Pickup Date & time</p>
+                                        <p class="text-base sm:text-lg">20 May 2026 , 10:00AM</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 h-5 w-5 ">
+                                        <img src="../img/calendar-days.png" alt="calender">
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white/60">Return Date & time</p>
+                                        <p class="text-base sm:text-lg">30 May 2026 , 11:00AM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- price/action -->
+                        <div class="border-t border-white/10 p-5 sm:p-6 lg:col-span-3 lg:border-t-0 lg:border-l lg:p-8">
+                            <div class="mb-2">
+                                <p class="text-2xl font-semibold sm:text-3xl">
+                                    ₹ 1,000<span class="text-base font-normal text-white/60">/day</span>
+                                </p>
+                            </div>
+
+                            <p class="mb-2 text-sm text-white/85 sm:text-sm">Total: ₹ 14,000</p>
+
+                            <div class="mb-5 inline-flex rounded-md bg-green-700 px-4 py-2 text-white text-sm">
+                                Upcoming
+                            </div>
+
+                            <div class="space-y-4">
+                                <button
+                                    class="flex h-12 w-50 items-center justify-center rounded-md bg-sky-500 text-sm font-medium text-white sm:text-sm">
+                                    View Details
+                                </button>
+
+                                <button
+                                    class="h-12 w-50 rounded-md border border-red-500 text-sm font-medium text-red-500 sm:text-sm absolute hover:bg-red-500 hover:text-white">
+                                    Cancel Booking
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card 3 -->
+                <div class="overflow-hidden rounded-xl border border-sky-500/60 mb-6 relative">
+
+                    <!-- GLOW -->
+                    <div class="absolute left-0 top-1/2 -translate-y-1 w-full h-1/2 bg-[#0080B4] opacity-40 blur-2xl">
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <!-- image -->
+                        <div class="lg:col-span-4 relative">
+                            <img src="../img/cardbook.png" alt="Honda City"
+                                class="h-55 w-full object-cover sm:h-70 lg:h-75"/>
+                        </div>
+
+                        <!-- content -->
+                        <div class="border-white/10 p-5 sm:p-6 lg:col-span-5 lg:border-l lg:p-8">
+                            <h3 class="mb-4 text-2xl font-medium sm:text-3xl">
+                                Honda City
+                            </h3>
+
+                            <div class="mb-6 flex flex-wrap gap-2">
+                                <span
+                                    class="rounded-md border border-white/25 px-3 py-1 text-sm text-white/90">Hatchback</span>
+                                <span
+                                    class="rounded-md border border-white/25 px-3 py-1 text-sm text-white/90">Petrol</span>
+                                <span class="rounded-md bg-green-700 px-3 py-1 text-sm text-white">Upcoming</span>
+                            </div>
+
+                            <div class="mb-6 flex items-start gap-3">
+                                <div class="mt-1 h-5 w-5 ">
+                                    <img src="../img/map-pin.png" alt="map_pin">
+                                </div>
+                                <div>
+                                    <p class="text-sm text-white/60">Pickup Location</p>
+                                    <p class="text-xl sm:text-2xl">Salt Lake , Kolkata</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 absolute">
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 h-5 w-5">
+                                        <img src="../img/calendar-days.png" alt="calender">
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white/60">Pickup Date & time</p>
+                                        <p class="text-base sm:text-lg">30 May 2026 , 10:00AM</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 h-5 w-5 ">
+                                        <img src="../img/calendar-days.png" alt="calender">
+                                    </div>
+                                    <div>
+                                        <p class="text-sm text-white/60">Return Date & time</p>
+                                        <p class="text-base sm:text-lg">10 June 2026 , 11:00AM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- price/action -->
+                        <div class="border-t border-white/10 p-5 sm:p-6 lg:col-span-3 lg:border-t-0 lg:border-l lg:p-8">
+                            <div class="mb-2">
+                                <p class="text-2xl font-semibold sm:text-3xl">
+                                    ₹ 1,200<span class="text-base font-normal text-white/60">/day</span>
+                                </p>
+                            </div>
+
+                            <p class="mb-2 text-sm text-white/85 sm:text-sm">Total: ₹ 26,400</p>
+
+                            <div class="mb-5 inline-flex rounded-md bg-green-700 px-4 py-2 text-white text-sm">
+                                Upcoming
+                            </div>
+
+                            <div class="space-y-4">
+                                <button
+                                    class="flex h-12 w-50 items-center justify-center rounded-md bg-sky-500 text-sm font-medium text-white sm:text-sm">
+                                    View Details
+                                </button>
+
+                                <button
+                                    class="h-12 w-50 rounded-md border border-red-500 text-sm font-medium text-red-500 sm:text-sm absolute hover:bg-red-500 hover:text-white">
+                                    Cancel Booking
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="w-full bg-[#000000] py-6 px-4 sm:px-6 lg:px-0 font-sans">
+                <div
+                    class="max-w-7xl mx-auto rounded-xl border border-cyan-500/20 bg-linear-to-b from-[#000000] to-[#005b80] p-6 lg:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-2xl">
+
+                    <!-- Left Section: Main Support Callout -->
+                    <div class="flex items-start sm:items-center gap-5 lg:w-[40%]">
+                        <!-- Headphones Icon Container -->
+                        <div
+                            class="shrink-0 w-16 h-16 bg-[#112240] rounded-2xl border border-cyan-500/30 flex items-center justify-center shadow-lg shadow-cyan-500/5">
+                            <img src="../img/listening(1)1.png" alt="headphone" class="w-10">
+                        </div>
+
+                        <!-- Text and Link -->
+                        <div class="flex flex-col space-y-1">
+                            <h3 class="text-xl lg:text-2xl font-semibold text-white tracking-tight">
+                                Need Help with your booking?
+                            </h3>
+                            <p class="text-xs text-gray-400 font-normal">
+                                Our support team is available 24/7 to assist you
+                            </p>
+                            <a href="#"
+                                class="inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-cyan-300 transition-colors pt-1 group">
+                                Contact support
+                                <img src="../img/right-arrow(12)1.png" alt="crose"
+                                    class="w-6 h-4 ml-1 transform group-hover:translate-x-1 transition-transform">
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Section: Feature Items Grid -->
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 lg:w-[60%] border-t border-white/5 lg:border-t-0 pt-6 lg:pt-0">
+
+                        <!-- Feature 1: Free Cancellation -->
+                        <div class="flex items-center gap-3.5">
+                            <div
+                                class="shrink-0 w-11 h-11 rounded-full border border-cyan-500/30 flex items-center justify-center bg-cyan-950/20">
+                                <img src="../img/shield-check2.png" alt="shield">
+                            </div>
+                            <div class="flex flex-col">
+                                <h4 class="text-sm font-semibold text-white">Free Cancellation</h4>
+                                <p class="text-[11px] text-gray-400 mt-0.5 leading-tight">Up to 24 hours before pickup
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 2: Best Price Guarantee -->
+                        <div class="flex items-center gap-3.5">
+                            <div
+                                class="shrink-0 w-11 h-11 rounded-full border border-cyan-500/30 flex items-center justify-center bg-cyan-950/20">
+                                <img src="../img/mdi_multiply-circle-outline.png" alt="cros">
+                            </div>
+                            <div class="flex flex-col">
+                                <h4 class="text-sm font-semibold text-white">Best Price Guarantee</h4>
+                                <p class="text-[11px] text-gray-400 mt-0.5 leading-tight">Get the best rates always</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature 3: Secure Booking -->
+                        <div class="flex items-center gap-3.5">
+                            <div
+                                class="shrink-0 w-11 h-11 rounded-full border border-cyan-500/30 flex items-center justify-center bg-cyan-950/20">
+                                <img src="../img/majesticons_settings-cog-check-line.png" alt="seatting">
+                            </div>
+                            <div class="flex flex-col">
+                                <h4 class="text-sm font-semibold text-white">Secure Booking</h4>
+                                <p class="text-[11px] text-gray-400 mt-0.5 leading-tight">100% secure and safe</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- main part end -->
+
+    <!-- footer part start -->
+    <footer class="bg-[#000000] text-gray-400 text-xs font-semibold font-sans relative overflow-hidden">
+
+        <div class="absolute bottom-0 left-1/2 
+              w-300 h-40 bg-[#0080B4] 
+              opacity-15 blur-3xl 
+              rounded-full -translate-x-1/2 my-15">
+        </div>
+
+        <div class=" w-full px-6 md:px-8 lg:px-6 py-10 grid grid-cols-1 md:grid-cols-4 gap-6  relative z-10">
+
+            <div class="flex flex-col space-y-8">
+                <a href="#" class="text-white text-2xl font-black tracking-wider flex items-center gap-1">
+                    <img src="../img/logo.png" alt="SnapCars" class="w-30 h-15">
+                </a>
+                <p class="text-gray-400 leading-relaxed max-w-xs">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas diam nisi, commodo quis orci
+                    quis, iaculis porta felis.
+                </p>
+            </div>
+
+
+            <div class="flex flex-col space-y-6 pl-0 md:pl-0 lg:pl-20">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Quick Link</h3>
+                <ul class="space-y-3">
+                    <li><a href="../index.html" class="hover:text-white transition-colors text-xs">Home</a></li>
+                    <li><a href="./cars.html" class="hover:text-white transition-colors text-xs">Cars</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors text-xs whitespace-nowrap">My booking</a>
+                    </li>
+                    <li><a href="./contact.html" class="hover:text-white transition-colors text-xs">Contact</a></li>
+                    <li><a href="./about.html" class="hover:text-white transition-colors text-xs">About</a></li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Contact Us</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <img src="../img/typcn_location.png" alt="location" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs leading-relaxed whitespace-nowrap">45 Park Street,<br
+                                class="hidden md:block lg:hidden"> Kolkata - 700016</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/ic_baseline-phone.png" alt="phone" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">+91 9123456789</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <img src="../img/mingcute_mail-line.png" alt="mail" class="w-4 h-4">
+                        <span class="text-gray-400 text-xs">first@lane.com</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="flex flex-col space-y-6">
+                <h3 class="text-[#0080B4] font-bold text-base whitespace-nowrap">Follow Us</h3>
+
+                <div class="flex items-center gap-3">
+                    <a href="https://www.facebook.com/" class="duration-300">
+                        <img src="./img/uil_facebook.png" alt="facebook" class="h-6 w-6">
+                    </a>
+                    <a href="https://x.com/" class="duration-300">
+                        <img src="./img/Vector2.png" alt="twitter" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.linkedin.com/" class="duration-300">
+                        <img src="./img/Vector(1).png" alt="linkedin" class="h-6 w-6">
+                    </a>
+                    <a href="https://www.instagram.com/" class="duration-300">
+                        <img src="./img/Vector(2).png" alt="insta" class="h-6 w-6">
+                    </a>
+                </div>
+
+                <form class="flex gap-2">
+                    <div class="relative max-w-sm">
+                        <input type="email" placeholder="Join Our newsletter"
+                            class="w-full bg-[#111827] border border-white/10 rounded-lg py-2.5 px-4 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-sky-500/50 transition-all" />
+                    </div>
+                    <button type="submit"
+                        class="px-3 py-2.5 bg-[#0080B4] text-white font-medium text-xs rounded-lg hover:bg-sky-500 transition-colors duration-300 shadow-lg">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="bg-[#0080B4] flex justify-between px-6 md:px-8 lg:px-6">
+            <div class="text-white text-center py-4 text-xs">
+                &copy; 2026 <a href="#">SnapCars. </a> All rights reserved.
+            </div>
+            <div class="text-white text-center py-4 text-xs flex gap-2">
+                <a href="./html/privacy_policy.html" class="flex whitespace-nowrap gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Privacy Policy</a>
+                <a href="./html/about.html#blog" class="flex gap-1"><img src="./img/Ellipse1.png" alt="dot"
+                        class="h-1.5 w-1.5 mt-1.5">Blogs</a>
+            </div>
+        </div>
+    </footer>
+    <!-- footer part end -->
+</body>
+
+</h

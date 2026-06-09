@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { vehicleService, bookingService, Vehicle } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 
 interface CarBookingPageProps {
   vehicleId?: string | null;
@@ -141,6 +142,7 @@ const CarBookingPage: React.FC<CarBookingPageProps> = ({
   onSignUpClick,
 }) => {
   const { isLoggedIn, user, logout } = useAuth();
+  const { showToast } = useToast();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [selectedAddOns, setSelectedAddOns] = useState<Record<string, boolean>>({});
   const [email, setEmail] = useState('');
@@ -245,7 +247,7 @@ const CarBookingPage: React.FC<CarBookingPageProps> = ({
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     if (email) {
-      alert('Thank you for subscribing to SnapCars newsletter!');
+      showToast('Thank you for subscribing to SnapCars newsletter!', 'success');
       setEmail('');
     }
   };
@@ -253,7 +255,7 @@ const CarBookingPage: React.FC<CarBookingPageProps> = ({
   const handlePayment = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!cardNumber || !cardHolder || !expiry || !cvc) {
-      alert('Please fill in all payment fields.');
+      showToast('Please fill in all payment fields.', 'error');
       return;
     }
     if (!vehicle) return;
@@ -269,14 +271,14 @@ const CarBookingPage: React.FC<CarBookingPageProps> = ({
       });
 
       if (res.success) {
-        alert(`🎉 Booking confirmed! Total: ₹${grandTotal.toLocaleString('en-IN')}.00\nA confirmation has been sent to your email.`);
+        showToast(`🎉 Booking confirmed! Total: ₹${grandTotal.toLocaleString('en-IN')}.00`, 'success');
         onNavigate('my_booking');
       } else {
-        alert('Booking failed: ' + res.message);
+        showToast('Booking failed: ' + res.message, 'error');
       }
     } catch (err: any) {
       console.error(err);
-      alert('Error during booking: ' + (err.response?.data?.message || err.message));
+      showToast('Error during booking: ' + (err.response?.data?.message || err.message), 'error');
     }
   };
 
@@ -289,7 +291,7 @@ const CarBookingPage: React.FC<CarBookingPageProps> = ({
   ];
 
   return (
-    <div className="bg-black text-white min-h-screen font-sans flex flex-col">
+    <div className="page-transition bg-black text-white min-h-screen font-sans flex flex-col">
 
       {/* ── NAVBAR ── */}
       <nav className="bg-black fixed z-50 w-full shadow-lg shadow-white/10">
@@ -310,7 +312,7 @@ const CarBookingPage: React.FC<CarBookingPageProps> = ({
                   className={
                     key === 'my_booking'
                       ? 'text-[#0080B4] border-b-2 border-[#0080B4] pb-1'
-                      : 'text-gray-300 hover:text-white transition-colors'
+                      : 'text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors'
                   }
                 >
                   {label}
@@ -424,7 +426,7 @@ const CarBookingPage: React.FC<CarBookingPageProps> = ({
               <img src="./img/weui_arrow-outlined.png" alt="›" className="h-4 w-2" />
               <button onClick={() => onNavigate('cars')} className="hover:text-white transition-colors">Cars</button>
               <img src="./img/weui_arrow-outlined.png" alt="›" className="h-4 w-2" />
-              <button onClick={() => onNavigate('car_details')} className="hover:text-white transition-colors">Car details</button>
+              <button onClick={() => onNavigate('car_details', vehicleId || undefined)} className="hover:text-white transition-colors">Car details</button>
               <img src="./img/weui_arrow-outlined.png" alt="›" className="h-4 w-2" />
               <span className="text-[#0082C4] font-semibold">Booking</span>
             </nav>

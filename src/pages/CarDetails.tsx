@@ -69,7 +69,7 @@ const INITIAL_REVIEWS: Review[] = [
 ];
 
 interface AltCar {
-  id: number;
+  id: string;
   name: string;
   type: string;
   availLabel: string;
@@ -84,27 +84,27 @@ interface AltCar {
 
 const ALT_CARS: AltCar[] = [
   {
-    id: 1, name: 'Tata Nexon', type: 'Luxury SUV', availLabel: 'Available now', availColor: '#097E11',
+    id: 'car_1', name: 'Tata Nexon', type: 'Luxury SUV', availLabel: 'Available now', availColor: '#097E11',
     rating: '4.5', price: '₹2,200', bgImg: './img/card.png', seats: '5 Seats', fuel: 'Petrol', gear: 'Manual',
   },
   {
-    id: 2, name: 'Maruti Suzuki Swift', type: 'Hatchback', availLabel: 'Only 2 left', availColor: '#ff0000',
+    id: 'car_2', name: 'Maruti Suzuki Swift', type: 'Hatchback', availLabel: 'Only 2 left', availColor: '#ff0000',
     rating: '4.2', price: '₹1,200', bgImg: './img/card(1).png', seats: '5 Seats', fuel: 'Petrol', gear: 'Manual',
   },
   {
-    id: 3, name: 'Honda City', type: 'Sedan', availLabel: 'Available now', availColor: '#097E11',
+    id: 'car_3', name: 'Honda City', type: 'Sedan', availLabel: 'Available now', availColor: '#097E11',
     rating: '4.6', price: '₹2,500', bgImg: './img/card(2).png', seats: '5 Seats', fuel: 'Petrol', gear: 'Manual',
   },
   {
-    id: 4, name: 'Hyundai Creta', type: 'Luxury SUV', availLabel: 'Available now', availColor: '#097E11',
+    id: 'car_4', name: 'Hyundai Creta', type: 'Luxury SUV', availLabel: 'Available now', availColor: '#097E11',
     rating: '4.6', price: '₹2,500', bgImg: './img/card.png', seats: '5 Seats', fuel: 'Petrol', gear: 'Manual',
   },
   {
-    id: 5, name: 'Tata Altroz', type: 'Hatchback', availLabel: 'Available now', availColor: '#097E11',
+    id: 'car_5', name: 'Tata Altroz', type: 'Hatchback', availLabel: 'Available now', availColor: '#097E11',
     rating: '4.4', price: '₹1,300', bgImg: './img/card.png', seats: '5 Seats', fuel: 'Petrol', gear: 'Manual',
   },
   {
-    id: 6, name: 'Tata Nexon', type: 'Luxury SUV', availLabel: 'Available now', availColor: '#097E11',
+    id: 'car_6', name: 'Tata Nexon', type: 'Luxury SUV', availLabel: 'Available now', availColor: '#097E11',
     rating: '4.5', price: '₹2,200', bgImg: './img/card.png', seats: '5 Seats', fuel: 'Petrol', gear: 'Manual',
   },
 ];
@@ -121,7 +121,7 @@ const CarDetailsPage: React.FC<CarDetailsPageProps> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeGallery, setActiveGallery] = useState(0);
   const [reviews, setReviews] = useState<Review[]>(INITIAL_REVIEWS);
-  const [likedCars, setLikedCars] = useState<Record<number, boolean>>({});
+  const [likedCars, setLikedCars] = useState<Record<string, boolean>>({});
   const [email, setEmail] = useState('');
 
   // Carousel drag-scroll
@@ -192,7 +192,7 @@ const CarDetailsPage: React.FC<CarDetailsPageProps> = ({
   ];
 
   return (
-    <div className="bg-black text-white min-h-screen font-sans flex flex-col">
+    <div className="page-transition bg-black text-white min-h-screen font-sans flex flex-col">
       {/* Scrollbar style injected */}
       <style>{`
         .carousel-scroll::-webkit-scrollbar { height: 5px; }
@@ -219,7 +219,7 @@ const CarDetailsPage: React.FC<CarDetailsPageProps> = ({
                   className={
                     key === 'my_booking'
                       ? 'text-[#0080B4] border-b-2 border-[#0080B4] pb-1'
-                      : 'text-gray-300 hover:text-white transition-colors'
+                      : 'text-gray-300 hover:text-white border-b-2 border-transparent pb-1 transition-colors'
                   }
                 >
                   {label}
@@ -336,6 +336,17 @@ const CarDetailsPage: React.FC<CarDetailsPageProps> = ({
                         className="w-full h-full object-cover object-center filter brightness-95 transition-all duration-300"
                         onError={(e) => { (e.target as HTMLImageElement).src = './img/card.png'; }}
                       />
+                      {/* Headlight overlays */}
+                      <div className="absolute inset-0 pointer-events-none">
+                        {/* Left headlight light */}
+                        <div className="absolute top-[30%] left-[25%] w-2 h-2 bg-white rounded-full opacity-80 shadow-xl"></div>
+                        {/* Right headlight light */}
+                        <div className="absolute top-[30%] right-[25%] w-2 h-2 bg-white rounded-full opacity-80 shadow-xl"></div>
+                        {/* Left LED panel */}
+                        <div className="absolute top-[35%] left-[25%] w-8 h-1 bg-white/30 rounded-sm blur-sm"></div>
+                        {/* Right LED panel */}
+                        <div className="absolute top-[35%] right-[25%] w-8 h-1 bg-white/30 rounded-sm blur-sm"></div>
+                      </div>
                     </div>
 
                     {/* Thumbnails */}
@@ -432,7 +443,7 @@ const CarDetailsPage: React.FC<CarDetailsPageProps> = ({
                     {/* CTA */}
                     <div className="pt-5">
                       <button
-                        onClick={() => onNavigate('car_booking')}
+                        onClick={() => onNavigate('car_booking', vehicle._id)}
                         className="w-full bg-[#0080B4] hover:bg-[#0072ad] text-white font-bold text-sm sm:text-base py-3.5 rounded-xl transition-colors shadow-lg shadow-sky-500/10 inline-flex items-center justify-center gap-2 cursor-pointer"
                       >
                         Confirm Booking
@@ -614,9 +625,9 @@ const CarDetailsPage: React.FC<CarDetailsPageProps> = ({
                             <span className="text-xl font-bold">{car.price}</span>
                             <span className="text-[11px] text-gray-400">/day</span>
                           </div>
-                          <button onClick={() => onNavigate('car_details')} className="text-[10px] text-white hover:underline">View Details</button>
+                          <button onClick={() => onNavigate('car_details', String(car.id))} className="text-[10px] text-white hover:underline">View Details</button>
                           <button
-                            onClick={() => onNavigate('car_booking')}
+                            onClick={() => onNavigate('car_booking', String(car.id))}
                             className="bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-bold py-2 px-3 rounded-lg transition-all shadow-lg shadow-sky-500/20"
                           >
                             Book Now

@@ -1,122 +1,11 @@
-import axios from 'axios';
-
-const API_BASE_URL = 'http://localhost:4009/api/v1';
-
-export const api = axios.create({
-  baseURL: API_BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
-
-// Interceptor to inject the JWT accessToken
-api.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('accessToken');
-    if (token && config.headers) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => Promise.reject(error)
-);
-
-// Flag to prevent infinite loops during token refreshing
-let isRefreshing = false;
-let failedQueue: any[] = [];
-
-const processQueue = (error: any, token: string | null = null) => {
-  failedQueue.forEach((prom) => {
-    if (error) {
-      prom.reject(error);
-    } else {
-      prom.resolve(token);
-    }
-  });
-  failedQueue = [];
-};
-
-// Response interceptor for token refresh
-api.interceptors.response.use(
-  (response) => response,
-  async (error) => {
-    const originalRequest = error.config;
-
-    // If request failed with 401 Unauthorized and was not a login/refresh request
-    if (
-      error.response?.status === 401 &&
-      !originalRequest._retry &&
-      !originalRequest.url?.includes('/login') &&
-      !originalRequest.url?.includes('/refresh-token') &&
-      !originalRequest.url?.includes('/register')
-    ) {
-      if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          failedQueue.push({ resolve, reject });
-        })
-          .then((token) => {
-            originalRequest.headers.Authorization = `Bearer ${token}`;
-            return api(originalRequest);
-          })
-          .catch((err) => Promise.reject(err));
-      }
-
-      originalRequest._retry = true;
-      isRefreshing = true;
-
-      const refreshToken = localStorage.getItem('refreshToken');
-      const role = localStorage.getItem('userRole'); // 'customer' or 'admin'
-
-      if (!refreshToken) {
-        isRefreshing = false;
-        logoutUser();
-        return Promise.reject(error);
-      }
-
-      try {
-        const refreshEndpoint = role === 'admin' ? '/admin/refresh-token' : '/user/refresh-token';
-        const response = await axios.post(`${API_BASE_URL}${refreshEndpoint}`, {
-          refreshToken,
-        });
-
-        const newAccessToken = response.data.accessToken;
-        localStorage.setItem('accessToken', newAccessToken);
-
-        // Update default headers
-        api.defaults.headers.common['Authorization'] = `Bearer ${newAccessToken}`;
-        originalRequest.headers['Authorization'] = `Bearer ${newAccessToken}`;
-
-        processQueue(null, newAccessToken);
-        isRefreshing = false;
-
-        return api(originalRequest);
-      } catch (refreshError) {
-        processQueue(refreshError, null);
-        isRefreshing = false;
-        logoutUser();
-        return Promise.reject(refreshError);
-      }
-    }
-
-    return Promise.reject(error);
-  }
-);
-
-// Clear storage and trigger a logout custom event so App.tsx can handle state changes
-export const logoutUser = () => {
-  localStorage.removeItem('accessToken');
-  localStorage.removeItem('refreshToken');
-  localStorage.removeItem('userRole');
-  localStorage.removeItem('userData');
-  window.dispatchEvent(new Event('auth_logout'));
-};
+import { apiClient, logoutUser } from './apiClient';
 
 // Types & Interfaces
 export interface Vehicle {
   _id: string;
   make: string;
   model: string;
-  type: 'SUV' | 'Sedan' | 'Hatchback' | 'Bike';
+  type: 'SUV' | 'Sedan' | 'Hatchback' | 'Bike' | 'Luxury Car';
   year: number;
   vehicleImage: string;
   fuelType: string;
@@ -159,8 +48,10 @@ export interface Booking {
     type: string;
     location: string;
     vehicleImage?: string;
+    dailyRate?: number;
+    fuelType?: string;
   };
-  vehicleId?: string; // fallback if aggregate is not done
+  vehicleId?: string;
 }
 
 export interface DashboardStats {
@@ -172,107 +63,137 @@ export interface DashboardStats {
   recentBookings: any[];
 }
 
-// User Endpoints
+export { logoutUser };
+
+// User Auth Endpoints
 export const authService = {
   register: async (registerData: any) => {
-    const response = await api.post('/user/register', registerData);
+    const response = await apiClient.post('/user/register', registerData);
     return response.data;
   },
+
   verifyOtp: async (email: string, otp: string) => {
-    const response = await api.post('/user/verify-otp', { email, otp });
+    const response = await apiClient.post('/user/verify-otp', { email, otp });
     return response.data;
   },
+
   resendOtp: async (email: string) => {
-    const response = await api.post('/user/resend-otp', { email });
+    const response = await apiClient.post('/user/resend-otp', { email });
     return response.data;
   },
+
   login: async (credentials: any) => {
-    const response = await api.post('/user/login', credentials);
+    const response = await apiClient.post('/user/login', credentials);
+    const { tokens, data } = response.data;
+    localStorage.setItem('accessToken', tokens.accessToken);
+    localStorage.setItem('refreshToken', tokens.refreshToken);
+    localStorage.setItem('userRole', data.role);
+    localStorage.setItem('userData', JSON.stringify(data));
     return response.data;
   },
+
   getProfile: async () => {
-    const response = await api.get('/user/profile');
+    const response = await apiClient.get('/user/profile');
     return response.data;
   },
+
   uploadLicense: async (formData: FormData) => {
-    const response = await api.post('/user/upload-license', formData, {
+    const response = await apiClient.post('/user/upload-license', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
     });
     return response.data;
-  },
+  }
 };
 
 // Admin Endpoints
 export const adminService = {
   login: async (credentials: any) => {
-    const response = await api.post('/admin/login', credentials);
+    const response = await apiClient.post('/admin/login', credentials);
+    const { tokens, data } = response.data;
+    localStorage.setItem('accessToken', tokens.accessToken);
+    localStorage.setItem('refreshToken', tokens.refreshToken);
+    localStorage.setItem('userRole', data.role);
+    localStorage.setItem('userData', JSON.stringify(data));
     return response.data;
   },
+
   getDashboardStats: async () => {
-    const response = await api.get('/admin/dashboard');
+    const response = await apiClient.get('/admin/dashboard');
     return response.data;
   },
+
   getUsers: async () => {
-    const response = await api.get('/admin/users');
+    const response = await apiClient.get('/admin/users');
     return response.data;
   },
+
   getUser: async (id: string) => {
-    const response = await api.get(`/admin/users/${id}`);
+    const response = await apiClient.get(`/admin/users/${id}`);
     return response.data;
   },
+
   verifyUserLicense: async (id: string) => {
-    const response = await api.patch(`/admin/users/${id}/verify-license`);
+    const response = await apiClient.patch(`/admin/users/${id}/verify-license`);
     return response.data;
   },
+
   toggleUserStatus: async (id: string) => {
-    const response = await api.patch(`/admin/users/${id}/toggle-status`);
+    const response = await apiClient.patch(`/admin/users/${id}/toggle-status`);
     return response.data;
   },
+
   getVehicles: async (filters?: any) => {
-    const response = await api.get('/admin/vehicles', { params: filters });
+    const response = await apiClient.get('/admin/vehicles', { params: filters });
     return response.data;
   },
+
   getVehicle: async (id: string) => {
-    const response = await api.get(`/admin/vehicles/${id}`);
+    const response = await apiClient.get(`/admin/vehicles/${id}`);
     return response.data;
   },
+
   addVehicle: async (formData: FormData) => {
-    const response = await api.post('/admin/vehicles', formData, {
+    const response = await apiClient.post('/admin/vehicles', formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
     });
     return response.data;
   },
+
   updateVehicle: async (id: string, formData: FormData) => {
-    const response = await api.put(`/admin/vehicles/${id}`, formData, {
+    const response = await apiClient.put(`/admin/vehicles/${id}`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
     });
     return response.data;
   },
+
   deleteVehicle: async (id: string) => {
-    const response = await api.delete(`/admin/vehicles/${id}`);
+    const response = await apiClient.delete(`/admin/vehicles/${id}`);
     return response.data;
   },
+
   toggleVehicleAvailability: async (id: string) => {
-    const response = await api.patch(`/admin/vehicles/${id}/toggle-availability`);
+    const response = await apiClient.patch(`/admin/vehicles/${id}/toggle-availability`);
     return response.data;
   },
+
   getBookings: async (status?: string) => {
-    const response = await api.get('/admin/bookings', { params: { status } });
+    const response = await apiClient.get('/admin/bookings', { params: { status } });
     return response.data;
   },
+
   updateBookingStatus: async (id: string, status: string) => {
-    const response = await api.patch(`/admin/bookings/${id}/status`, { status });
+    const response = await apiClient.patch(`/admin/bookings/${id}/status`, { status });
     return response.data;
-  },
+  }
 };
 
-// Vehicles Endpoints for Customers
+// Customer Vehicle Endpoints
 export const vehicleService = {
   getVehicles: async (filters?: {
     type?: string;
@@ -280,34 +201,47 @@ export const vehicleService = {
     fuelType?: string;
     minRate?: number;
     maxRate?: number;
+    startDate?: string;
+    endDate?: string;
   }, includeAll?: boolean) => {
-    const params: any = { ...(filters || {}) };
-    if (includeAll) params.includeAll = true;
-    const response = await api.get('/user/vehicles', { params });
+    const params: any = { ...filters };
+    if (params.type === 'All') {
+      delete params.type;
+    }
+    if (params.fuelType === 'All') {
+      delete params.fuelType;
+    }
+    if (includeAll) {
+      params.includeAll = 'true';
+    }
+    const response = await apiClient.get('/user/vehicles', { params });
     return response.data;
   },
+
   getVehicleById: async (id: string) => {
-    const response = await api.get(`/user/vehicles/${id}`);
+    const response = await apiClient.get(`/user/vehicles/${id}`);
     return response.data;
-  },
+  }
 };
 
-// Bookings Endpoints for Customers
+// Customer Booking Endpoints
 export const bookingService = {
   createBooking: async (bookingData: {
     vehicleId: string;
     startDate: string;
     endDate: string;
-  }) => {
-    const response = await api.post('/user/bookings', bookingData);
+  }): Promise<any> => {
+    const response = await apiClient.post('/user/bookings', bookingData);
     return response.data;
   },
+
   getMyBookings: async () => {
-    const response = await api.get('/user/bookings');
+    const response = await apiClient.get('/user/bookings');
     return response.data;
   },
+
   cancelBooking: async (id: string) => {
-    const response = await api.patch(`/user/bookings/${id}/cancel`);
+    const response = await apiClient.patch(`/user/bookings/${id}/cancel`);
     return response.data;
-  },
+  }
 };
